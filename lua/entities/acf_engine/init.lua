@@ -201,7 +201,29 @@ do
 		if not IsValid( Engine ) then return false end
 
 		if not ACE.CheckEngine( Id ) then
-			Id = BackComp[Id] or "5.7-V8"
+			--[[
+				Old dupes carry ids the namespace corrections renamed: the displacement gained an
+				L (1.9-I4 became 1.9L-I4). Try the id with the L added and removed before falling
+				back, and say what happened: the plain fallback pasted a V8 into every legacy
+				drivetrain with no hint anything was wrong.
+			]]
+			local Fixed = BackComp[Id]
+			if not Fixed and isstring(Id) then
+				local WithL = string.gsub(Id, "^(%d+%.?%d*)-(%u)", "%1L-%2")
+				local WithoutL = string.gsub(Id, "^(%d+%.?%d*)L-(%u)", "%1-%2")
+				if WithL ~= Id and ACE.CheckEngine(WithL) then
+					Fixed = WithL
+				elseif WithoutL ~= Id and ACE.CheckEngine(WithoutL) then
+					Fixed = WithoutL
+				end
+			end
+			if Fixed then
+				Owner:PrintMessage(HUD_PRINTTALK, "ACE: engine id \"" .. tostring(Id) .. "\" no longer exists; using " .. Fixed .. " instead.")
+				Id = Fixed
+			else
+				Owner:PrintMessage(HUD_PRINTTALK, "ACE: engine id \"" .. tostring(Id) .. "\" no longer exists; using 5.7-V8 instead.")
+				Id = "5.7-V8"
+			end
 		end
 
 		Engine:SetAngles(Angle)

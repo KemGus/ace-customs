@@ -830,8 +830,12 @@ function ENT:MobilityControl(Dt)
 		synchromesh and no driver clutch to wait for; the friction elements slip the engine to
 		the new speed. Left on the synchromesh path, a tank whose chip shifts at full throttle
 		(no clutch) sat in neutral for good after its first shift.
+		A CVT engages its forward range the same way: a wet multi-plate pack or a torque
+		converter, never a synchroniser, so nobody wires it a clutch pedal. On the synchromesh
+		path a non-assisted CVT at standstill never met the speed match (input shaft idling,
+		output stopped) and sat in permanent neutral, the engine free-revving against nothing.
 	]]
-	if Shifting and (self.DCT or self.Dual) then
+	if Shifting and (self.DCT or self.Dual or self.CVT) then
 		-- Dual-clutch: the next gear is already selected on the other input shaft, and the two
 		-- clutches hand the torque over during the shift time, so drive is never interrupted.
 		local Frac = 1 - math.Clamp((self.ChangeFinished - Now) / math.max(self.SwitchTime, 0.05), 0, 1)
@@ -976,8 +980,17 @@ function ENT:MobilityControl(Dt)
 			Locked = math.abs(State.W) > Spec.IdleW * 0.9
 			Why = Locked and "locked" or "near_idle"
 		else
+			--[[
+				Never acquire the lock below the speed the latched branch would release at:
+				two shafts sitting still are trivially "in sync", and clamping there is a
+				deadlock — the full clutch capacity holds the engine against the load, the
+				engine cannot rev (a stalled-but-Running one never even gets the stall's
+				declutch), the speeds stay equal and the latch re-engages every time it
+				drops. A 135 t tank with assist on sat at 0 rpm "running" and never moved.
+			]]
 			local Slip = math.abs((Mob.InputW or 0) - State.W)
-			Locked = Slip < math.max(15, math.abs(State.W) * 0.05)
+			Locked = math.abs(State.W) > Spec.IdleW * 0.9
+				and Slip < math.max(15, math.abs(State.W) * 0.05)
 			Why = Locked and "locked" or "unsynced"
 		end
 		if self.MobAssistLocked ~= Locked and ACE.Mobility.Log then
