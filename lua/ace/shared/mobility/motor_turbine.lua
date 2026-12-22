@@ -71,6 +71,34 @@ local function TorqueAt( Tr, Sr, Wr, W )
 	return Tr * ( Sr - ( Sr - 1 ) * W / Wr )
 end
 
+--- The model parts and hull of a turbine of a given power class and output layout.
+-- Sized geometrically: volume proportional to power, clamped like the piston models.
+-- @param KW number Shaft power in kW.
+-- @param Side boolean Whether the output points to the side (transaxial).
+-- @return table Parts, table Hull, number Size applied scale, number SizeRaw before clamping, table Class
+local function PartsFor( KW, Side )
+	local Class   = ClassOf( KW )
+	local SizeRaw = ( KW / Class.RefKW ) ^ ( 1 / 3 )
+	local Size    = Clamp( SizeRaw, MinScale, MaxScale )
+
+	local Parts = { {
+		Model     = Side and Class.TransModel or Class.Model,
+		Pos       = { x = 0, y = 0, z = 0 },
+		Ang       = { p = 0, y = 0, r = 0 },
+		Scale     = { x = Size, y = Size, z = Size },
+		SizeScale = Size,
+		SizeRaw   = SizeRaw,
+	} }
+
+	local Hull = { Mins = {}, Maxs = {} }
+	for I, K in ipairs( { "x", "y", "z" } ) do
+		Hull.Mins[K] = Class.Mins[I] * Size
+		Hull.Maxs[K] = Class.Maxs[I] * Size
+	end
+
+	return Parts, Hull, Size, SizeRaw, Class
+end
+
 local function Resolve( P )
 	local Ground = P.Duty == "Ground"
 	local Sr     = StallRatio[P.Duty] or StallRatio.Ground
@@ -95,31 +123,18 @@ local function Resolve( P )
 	local PeakPower = TorqueAt( Tr, Sr, Wr, Wstar ) * ( Wstar * math.pi / 30 ) / 1000 -- kW
 
 	local Class    = ClassOf( KW )
-	local SizeRaw  = ( KW / Class.RefKW ) ^ ( 1 / 3 )
-	local Size     = Clamp( SizeRaw, MinScale, MaxScale )
+	local Size, SizeRaw
 	local Mass     = MassAero * KW ^ MassExp * ( Ground and GroundMassK or 1 )
 	local PeakTorque = TIdle -- the in-band peak; the spec field is the curve's normalisation
+
+	local Parts, Hull, Size2, SizeRaw2 = PartsFor( KW, P.Output == "Side" )
+	Size, SizeRaw = Size2, SizeRaw2
 
 	local Notes = {}
 	if Size ~= SizeRaw then
 		Notes[#Notes + 1] = string.format(
 			"The turbine's model can only be drawn between %g and %g times its reference size: this %d kW turbine is shown at %g.",
 			MinScale, MaxScale, Round( KW ), Size )
-	end
-
-	local Parts = { {
-		Model     = P.Output == "Side" and Class.TransModel or Class.Model,
-		Pos       = { x = 0, y = 0, z = 0 },
-		Ang       = { p = 0, y = 0, r = 0 },
-		Scale     = { x = Size, y = Size, z = Size },
-		SizeScale = Size,
-		SizeRaw   = SizeRaw,
-	} }
-
-	local Hull = { Mins = {}, Maxs = {} }
-	for I, K in ipairs( { "x", "y", "z" } ) do
-		Hull.Mins[K] = Class.Mins[I] * Size
-		Hull.Maxs[K] = Class.Maxs[I] * Size
 	end
 
 	local HullIn3 = ( Class.Maxs[1] - Class.Mins[1] ) * ( Class.Maxs[2] - Class.Mins[2] ) * ( Class.Maxs[3] - Class.Mins[3] )
@@ -197,6 +212,10 @@ ACE.DefineMotorType( "Turbine", {
 	},
 	Presets = Presets,
 	Resolve = Resolve,
+	Model = function( P )
+		local Parts, Hull = PartsFor( P.Power or 400, P.Output == "Side" )
+		return Parts, Hull
+	end,
 	-- Highest real figure in the data (RTM322-01/9, 1,611 kW at 232 kg = 6.9 kW/kg, Wikipedia /
 	-- EASA TCDS E.009) plus 20 %.
 	Caps = { KWPerKg = 8.3 },
