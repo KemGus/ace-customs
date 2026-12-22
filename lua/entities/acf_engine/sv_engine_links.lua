@@ -154,6 +154,11 @@ do
 
 	function ENT:LinkGearbox( Target )
 
+		-- Thrust engines push the vehicle directly and have no shaft to drive a gearbox.
+		if self.Spec and self.Spec.output == "Thrust" then
+			return false, "This engine produces thrust, not shaft torque - it cannot drive a gearbox!"
+		end
+
 		-- Check if target is already linked
 		for _, Link in pairs( self.GearLink ) do
 			if Link.Ent == Target then

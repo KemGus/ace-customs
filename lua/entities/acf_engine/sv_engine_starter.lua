@@ -2,8 +2,6 @@
 -- Starter motor, alternator and the accessory power drawn from the starter battery.
 -- Included by init.lua; ENT is the acf_engine entity table.
 
-local EngineTable = ACE.Weapons.Engines
-
 --[[
 	Starter setup, chosen in the engine menu and kept through duplication:
 	  Size     starter size relative to the standard one, 0.5-3: torque and current scale with
@@ -20,7 +18,7 @@ local StarterKgPerW = ( 2.2 + 12.5 ) / 1000
 -- Rated (most) power of this engine's standard starter, W.
 local function StarterBaseRatedW( Ent )
 	local Model = ACE.Mobility and ACE.Mobility.Engine
-	local Def = EngineTable[Ent.Id]
+	local Def = ACE.EngineSpec.Of( Ent )
 	if not Model or not Def then return 0 end
 	local Spec = Model.Build( Def, ACE.GetEngineTorqueCurve( Def ) )
 	if Spec.Kind == "electric" or Spec.Kind == "turbine" then return 0 end

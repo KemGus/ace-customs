@@ -15,7 +15,7 @@ ACE.DefineEngine( "3.6-V6", {
 
 ACE.DefineEngine( "6.2-V6", {
 	name = "6.2L V6 Petrol",
-	desc = "Heavy duty 6V71 v6, throatier than an LA whore, but loaded with torque\n\nV6s are more torquey than the Boxer and Inline 6s but suffer in power",
+	desc = "Heavy duty petrol V6, throatier than an LA whore, but loaded with torque\n\nV6s are more torquey than the Boxer and Inline 6s but suffer in power",
 	model = "models/engines/v6med.mdl",
 	sound = "acf_engines/v6_petrolmedium.wav",
 	category = "V6",
@@ -24,10 +24,7 @@ ACE.DefineEngine( "6.2-V6", {
 	weight = 360,
 	torque = 708,
 	flywheelmass = 0.45,
-	-- Detroit Diesel 6V-71: 6 x 71 cu in = 6.98 L, bore 4.25 in, stroke 5 in (Detroit Diesel Series 71)
-	displacement = 6.98,
 	cylinders = 6,
-	stroke = 0.127,
 	idlerpm = 800,
 	limitrpm = 5000,
 } )

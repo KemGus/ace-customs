@@ -206,31 +206,43 @@ function PANEL:Init( )
 		local Heaters     = Mobility:AddNode( "Engine Heaters" , ItemIcon  )
 
 		local EngineCatNodes    = {} --Stores all Engine Cats Nodes (V12, V8, I4, etc)
+		-- Engines has three folders: Predefined (the stock list), Custom (the editor) and Saved (the player's designs).
+		local Predefined        = Engines:AddNode( "Predefined" , "icon16/folder.png" )
 		local GearboxCatNodes   = {} --Stores all Gearbox Cats Nodes (CVT, Transfer, etc)
 
 		-------------------- Engine folder --------------------
 
 		--TODO: Do a menu like fueltanks to engines & gearboxes? Would be cleaner.
 
-		--Creates the engine category
+		--Predefined engines are grouped by fuel, in this order; any other fuel gets its own folder after them
+		local FuelOrder = { "Petrol", "Diesel", "Multifuel", "Electric" }
+		local SortedEngines = {}
+
 		for _, EngineData in pairs(FinalContainer["Engines"]) do
+			SortedEngines[#SortedEngines + 1] = EngineData
+		end
 
-			local category = EngineData.category or "Missing Cat?"
+		table.sort( SortedEngines, function( A, B ) return ( A.name or "" ) < ( B.name or "" ) end )
 
-			if not EngineCatNodes[category] then
+		--Creates the fuel folders
+		for _, Fuel in ipairs( FuelOrder ) do
+			EngineCatNodes[Fuel] = Predefined:AddNode( Fuel , ItemIcon )
+		end
 
-				local Node = Engines:AddNode(category , ItemIcon)
+		for _, EngineData in ipairs( SortedEngines ) do
 
-				EngineCatNodes[category] = Node
+			local Fuel = EngineData.fuel or "Other"
 
+			if not EngineCatNodes[Fuel] then
+				EngineCatNodes[Fuel] = Predefined:AddNode( Fuel , ItemIcon )
 			end
 		end
 
-		--Populates engine categories
-		for _, EngineData in pairs(FinalContainer["Engines"]) do
+		--Populates the fuel folders
+		for _, EngineData in ipairs( SortedEngines ) do
 
 			local name = EngineData.name or "Missing Name"
-			local category = EngineData.category or ""
+			local category = EngineData.fuel or "Other"
 
 			if EngineCatNodes[category] then
 				local Item = EngineCatNodes[category]:AddNode( name, ItemIcon )
@@ -241,6 +253,8 @@ function PANEL:Init( )
 				end
 			end
 		end
+
+		if ACE.EngineEditor and ACE.EngineEditor.BuildNodes then ACE.EngineEditor.BuildNodes( Engines , ItemIcon ) end
 
 		-------------------- Gearbox folder --------------------
 

@@ -107,7 +107,11 @@ function TOOL:LeftClick( trace )
 	local entClass
 	local TypeId = ACE.Weapons[Type][Id]
 
-	if not TypeId then
+	-- A custom engine is not a definition: the menu's editor sends its Params (ACE.GetCustomEngineParams).
+	local Custom = Type == "Engines" and Id == "ace_custom"
+	if Custom then
+		entClass = "acf_engine"
+	elseif not TypeId then
 		if Type == "Ammo" then
 			entClass = "acf_ammo"
 		elseif Type == "FuelTanks" then
@@ -135,7 +139,19 @@ function TOOL:LeftClick( trace )
 			ArgTable[ Number + 2 ] = self:GetClientInfo( Key )
 		end
 
+		-- Server-clamped Params of the editor's design. Slot 4 is the spawn function's SpecVersion
+		-- and, after the player is inserted below, the update function's Params slot.
+		local Params
+		if Custom then
+			Params = ACE.GetCustomEngineParams( ply )
+			if not Params then
+				ACE.SendNotify( ply, false, "Open Mobility - Engines - Custom and pick a motor type first." )
+				return false
+			end
+		end
+
 		if trace.Entity:GetClass() == entClass and trace.Entity.CanUpdate then
+			ArgTable[4] = Params
 			table.insert( ArgTable, 1, ply )
 			local success, msg = trace.Entity:Update( ArgTable )
 			if success and trace.Entity.SetMobilitySetup then trace.Entity:SetMobilitySetup( self:GearboxSetup() ) end
@@ -143,6 +159,7 @@ function TOOL:LeftClick( trace )
 			ACE.SendNotify( ply, success, msg )
 		else
 			-- Using the Duplicator entity register to find the right factory function
+			if Params then ArgTable[4], ArgTable[5] = 1, Params end
 			local Ent = DupeClass.Func( ply, unpack( ArgTable ) ) --aka function like MakeACF_Ammo
 			if not IsValid(Ent) then ACE.SendNotify(ply, false, "#tool.acemenu.creationfailed") return false end
 

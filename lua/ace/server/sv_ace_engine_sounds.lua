@@ -22,6 +22,7 @@ local KeepAliveInterval = 0.5 -- resend unchanged values this often so clients k
 local ExhaustCheckInterval = 1
 
 local DefaultBankCache = {}
+local SpecBankCache = setmetatable({}, { __mode = "k" }) -- custom engines: sanitised banks by Spec
 
 local function GetState(Engine)
 	local State = Engine.ACE_EngineSoundState
@@ -38,6 +39,19 @@ end
 local function DefaultBanks(Engine)
 	local Id = Engine.Id
 	if not Id then return end
+
+	-- Custom and foreign engines carry their own Spec; stock ones are cached by id.
+	local Spec = Engine.Spec
+	if Spec then
+		local Own = SpecBankCache[Spec]
+
+		if Own == nil then
+			Own = EngineSound.SanitizeBanks(Spec.soundbanks) or false
+			SpecBankCache[Spec] = Own
+		end
+
+		return Own or nil
+	end
 
 	local Cached = DefaultBankCache[Id]
 

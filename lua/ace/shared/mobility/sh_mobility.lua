@@ -3,7 +3,11 @@
 
 local Files = {
 	"units.lua",
+	"engine_spec.lua",
 	"engine_model.lua",
+	"engine_layout.lua",
+	"motor_piston.lua",
+	"engine_editor.lua",
 	"thermal_model.lua",
 	"battery_model.lua",
 	"solver.lua",

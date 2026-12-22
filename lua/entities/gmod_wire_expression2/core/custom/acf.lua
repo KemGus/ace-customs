@@ -298,7 +298,9 @@ do
 
 		if acftype == "" then return "" end
 
-		return ACE.Weapons[acftype][this.Id]["name"] or ""
+		-- Custom engines have no table entry of their own; they carry their Spec.
+		local Def = isEngine(this) and ACE.EngineSpec.Of(this) or ACE.Weapons[acftype][this.Id]
+		return Def and Def["name"] or ""
 	end
 
 	-- Returns the type of ACF entity
@@ -307,7 +309,8 @@ do
 		if not isACF(this) then return self:throw("Entity is not a valid ACF component", "") end
 
 		if isEngine(this) then
-			return ACE.Weapons["Engines"][this.Id]["category"] or ""
+			local Def = ACE.EngineSpec.Of(this)
+			return Def and Def["category"] or ""
 		elseif isGearbox(this) then
 			return ACE.Weapons["Gearboxes"][this.Id]["category"] or ""
 		elseif isGun(this) then
@@ -480,7 +483,8 @@ do
 		if not isEngine(this) then return self:throw("Entity is not a valid ACF engine", 0) end
 		if restrictInfo(self.player, this) then return 0 end
 
-		return ACE.Weapons["Engines"][this.Id]["category"] == "Electric" and 1 or 0
+		local Def = ACE.EngineSpec.Of(this)
+		return Def and Def["category"] == "Electric" and 1 or 0
 	end
 
 	-- Returns the peak torque in Nm of an ACF engine

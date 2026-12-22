@@ -57,7 +57,7 @@ function M.EngineSpec(Engine, FuelType)
 	local Key = (FuelType or Engine.FuelType or "") .. "|" .. (Engine.CoolingChoice or "")
 	if Engine.MobSpec and Engine.MobSpecKey == Key then return Engine.MobSpec end
 
-	local Def = ACE.Weapons.Engines[Engine.Id]
+	local Def = ACE.EngineSpec.Of(Engine)
 	-- The engine menu's cooling choice (ENT:SetStarterSetup) stands in for the definition's.
 	if Def and Engine.CoolingChoice then
 		Def = setmetatable({ cooling = Engine.CoolingChoice }, { __index = Def })
@@ -716,12 +716,20 @@ buildGearbox = function(Box, Ctx)
 		else
 			local Wheel = readWheel(Box, Link, BoxAngVel, Ctx)
 			if Wheel then
-				Desc.Outputs[#Desc.Outputs + 1] = { Side = Link.Side, Wheel = Wheel }
-				Desc.WheelDescs[#Desc.WheelDescs + 1] = Wheel
-				if not Ctx.Wheels[Wheel.Key] then
+				--[[
+					A wheel linked more than once (from two gearboxes, or twice from one) is one
+					body to the solver, which keys it by entity and keeps the first record; every
+					link uses that record, since only it gets the per-tick setup (BrakeMax, grip).
+				]]
+				local Known = Ctx.Wheels[Wheel.Key]
+				if Known then
+					Wheel = Known
+				else
 					Ctx.Wheels[Wheel.Key] = Wheel
 					Ctx.WheelList[#Ctx.WheelList + 1] = Wheel
 				end
+				Desc.Outputs[#Desc.Outputs + 1] = { Side = Link.Side, Wheel = Wheel }
+				Desc.WheelDescs[#Desc.WheelDescs + 1] = Wheel
 			end
 		end
 	end

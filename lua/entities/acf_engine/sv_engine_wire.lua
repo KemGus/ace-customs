@@ -157,10 +157,11 @@ function ENT:TriggerInput( iname, value )
 end
 
 --- This engine's settings as the ACE menu takes them (ACE.CopyToMenu).
--- @return table Id and Starter (the starter and cooling setup).
+-- @return table Id and Starter (the starter and cooling setup), plus Params on a custom engine.
 function ENT:GetMenuSettings()
 	return {
 		Id = self.Id,
+		Params = self.ACE_EngineParams and table.Copy( self.ACE_EngineParams ) or nil,
 		Starter = table.Copy( self.StarterSetup or {} ),
 	}
 end

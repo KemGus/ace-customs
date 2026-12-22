@@ -361,7 +361,12 @@ do
 	function ents_methods:acfType()
 		local this = getent(self)
 
-		if isEngine(this) or isGearbox(this) then
+		if isEngine(this) then
+			local Def = ACE.EngineSpec.Of(this)
+			return Def and Def.category or ""
+		end
+
+		if isGearbox(this) then
 			return ACE.Weapons["Mobility"][this.Id].category or ""
 		end
 

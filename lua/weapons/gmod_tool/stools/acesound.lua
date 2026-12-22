@@ -25,7 +25,6 @@ end
 local GunClasses = ACE.Classes.GunClass
 local GunTable = ACE.Weapons.Guns
 
-local EngineTable = ACE.Weapons.Engines
 
 ACE.SoundToolSupport = ACE.SoundToolSupport or {
 
@@ -72,9 +71,9 @@ ACE.SoundToolSupport = ACE.SoundToolSupport or {
 
 		ResetSound = function(ent)
 
-			local Id = ent.Id
-			local pitch = EngineTable[Id]["pitch"] or 100
-			local sound = EngineTable[Id]["sound"] or ""
+			local Def = ACE.EngineSpec.Of(ent) or {}
+			local pitch = Def["pitch"] or 100
+			local sound = Def["sound"] or ""
 
 			local soundData = { Sound = sound, Pitch = pitch }
 

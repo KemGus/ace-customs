@@ -17,16 +17,79 @@ do
 		["AVDS-1790-1500"]                        = "27.0-V12"
 	}
 
+	local FallbackId = "5.7-V8"
+
+	-- Params are clamped here, and Params present means a custom engine (Id "ace_custom").
+	-- Returns the Id, the clean Params and the Spec, or nil for an unknown stock id. A motor type
+	-- whose Resolve or Model throws counts as unresolvable: nothing is returned and the error text
+	-- is the fourth value, so a bad type never breaks a spawn or a paste.
+	-- A plain stock engine returns its definition itself, not a copy: ApplyEngine only reads it.
+	local function ResolveEngine( Id, Params )
+		Params = istable( Params ) and ACE.EngineSpec.ClampParams( Params ) or nil
+		if Params then
+			local Ok, Spec = pcall( ACE.EngineSpec.Resolve, nil, Params )
+			if not Ok then return nil, nil, nil, tostring( Spec ) end
+			return "ace_custom", Params, Spec
+		end
+		if not ACE.CheckEngine( Id ) then return end
+
+		local Def = EngineTable[Id]
+		if Def.foreign then
+			local Ok, Spec = pcall( ACE.EngineSpec.Resolve, Def, nil )
+			if not Ok then return nil, nil, nil, tostring( Spec ) end
+			return Id, nil, Spec
+		end
+		return Id, nil, Def
+	end
+
+	-- Tells the server log and the owner that a pasted engine could not be built as saved.
+	local function ReportFallback( Owner, Id, Params, Err )
+		local Name = istable( Params ) and tostring( Params.Type ) or tostring( Id )
+		local Text = "Engine '" .. Name .. "' could not be built" .. ( Err and ( ": " .. Err ) or " (unknown or invalid)" ) ..
+			" - a stock " .. FallbackId .. " was made instead."
+		MsgN( "[ACE] ", IsValid( Owner ) and Owner:Nick() or "?", ": ", Text )
+		if IsValid( Owner ) and Owner:IsPlayer() and not Owner:IsBot() then
+			ACE.SendMsg( Owner, Color( 255, 0, 0 ), Text )
+		end
+	end
+
+	-- The scale a spec's model is drawn and simulated at: a custom engine's (ACE.EngineModel.Scale,
+	-- kept in Spec.parts), nil for a stock or foreign engine, which keep scale 1 and the plain model.
+	local function ScaleOf( Spec )
+		local Part = Spec.params and Spec.parts and Spec.parts[1]
+		local Scale = Part and Part.Scale
+		if not Scale then return nil end
+		return Vector( Scale.x, Scale.y, Scale.z )
+	end
+
+	-- Whether two scales (nil is 1, 1, 1) are the same size.
+	local function SameScale( A, B )
+		A, B = A or Vector( 1, 1, 1 ), B or Vector( 1, 1, 1 )
+		return math.abs( A.x - B.x ) < 1e-3 and math.abs( A.y - B.y ) < 1e-3 and math.abs( A.z - B.z ) < 1e-3
+	end
+
 	--[[
 		Sets an engine up from its definition: stats, torque curve, fuel use, wire inputs, output
 		point and mass. With Rebuild it also sets the model and builds the physics object.
 		Spawning and updating a placed engine (ENT:Update) both go through here.
 	]]
-	local function ApplyEngine( Engine, Id, Rebuild )
-		local Lookup = EngineTable[Id]
+	local function ApplyEngine( Engine, Id, Rebuild, Lookup )
+		-- Kept on custom and foreign engines only: every system reads the stats through
+		-- ACE.EngineSpec.Of, which falls back to the definition by id. Stock engines carry no extra fields.
+		local HadParams = Engine.ACE_EngineParams ~= nil
+		Engine.Spec = ( Lookup.params or Lookup.foreign ) and Lookup or nil
+		Engine.ACE_EngineParams = Lookup.params
+		Engine.ACE_SpecVersion = Lookup.params and 1 or nil
+
+		-- Clients resolve a custom engine's Params with the same code (ACE.EngineSpec.Of).
+		if Lookup.params then
+			Engine:SetNWString( "ACE_EngineParams", util.TableToJSON( Lookup.params ) )
+		elseif HadParams then
+			Engine:SetNWString( "ACE_EngineParams", "" )
+		end
 
 		Engine.Id = Id
-		Engine.Model            = Lookup.model
+		Engine.Model            = Lookup.model or EngineTable[FallbackId].model
 		Engine.Weight           = Lookup.weight
 		Engine.BaseTorque		= Lookup.torque
 		Engine.PeakTorque       = Lookup.torque
@@ -80,9 +143,33 @@ do
 			Engine:PhysicsInit( SOLID_VPHYSICS )
 			Engine:SetMoveType( MOVETYPE_VPHYSICS )
 			Engine:SetSolid( SOLID_VPHYSICS )
+
+			-- A scaled engine gets the scalable entity's physics: the model's convex mesh scaled, and
+			-- clients are told the scale to draw. An engine that was scaled and no longer is goes
+			-- back to scale 1, so clients stop drawing it scaled.
+			local Scale = ScaleOf( Lookup )
+			if Scale or Engine.IsScalable then
+				local Phys = Engine:GetPhysicsObject()
+				if IsValid( Phys ) then
+					Engine.ScaleData = {
+						Mesh = Phys:GetMeshConvexes(),
+						Scale = Scale or Vector( 1, 1, 1 ),
+						Size = 1,
+						Material = Phys:GetMaterial(),
+					}
+					Engine.IsScalable = true
+					Engine:ACE_SetScale( Engine.ScaleData )
+				end
+			end
+			Engine.EngineScale = Scale
 		end
 
+		-- The output point comes from the model's attachment; a scaled model scales it with it.
 		Engine.Out = ACE.LocalAttachment( Engine, "driveshaft" )
+		if Engine.Out and Engine.EngineScale then
+			local S = Engine.EngineScale
+			Engine.Out = Vector( Engine.Out.x * S.x, Engine.Out.y * S.y, Engine.Out.z * S.z )
+		end
 
 		local phys = Engine:GetPhysicsObject()
 		if IsValid( phys ) then
@@ -97,16 +184,26 @@ do
 		Engine:SetNWString( "WireName", Lookup.name )
 	end
 
-	function ACE.MakeEngine(Owner, Pos, Angle, Id)
+	-- Params (duplicator field ACE_EngineParams) makes a custom engine; no motor type is registered
+	-- yet, so only tests reach that path.
+	function ACE.MakeEngine(Owner, Pos, Angle, Id, SpecVersion, Params)
 
 		if not Owner:CheckLimit("_ace_misc") then return false end
 
+		-- The spec is resolved before anything is created: a motor type that throws leaves no
+		-- half-made engine. Anything but valid Params makes a stock engine.
+		local Spec, Err
+		local NewId, NewParams
+		NewId, NewParams, Spec, Err = ResolveEngine( Id, Params )
+		if not Spec then
+			if istable( Params ) or Id == "ace_custom" then ReportFallback( Owner, Id, Params, Err ) end
+			NewId, NewParams, Spec = ResolveEngine( BackComp[Id] or FallbackId )
+		end
+		if not Spec then return false end
+		Id, Params = NewId, NewParams
+
 		local Engine = ents.Create( "acf_engine" )
 		if not IsValid( Engine ) then return false end
-
-		if not ACE.CheckEngine( Id ) then
-			Id = BackComp[Id] or "5.7-V8"
-		end
 
 		Engine:SetAngles(Angle)
 		Engine:SetPos(Pos)
@@ -119,7 +216,7 @@ do
 		Engine.Sound = nil
 		Engine.RPM = {}
 
-		ApplyEngine( Engine, Id, true )
+		ApplyEngine( Engine, Id, true, Spec )
 
 		Engine:UpdateOverlayText()
 
@@ -131,14 +228,14 @@ do
 		return Engine
 	end
 	list.Set( "ACFCvars", "acf_engine", {"id"} )
-	duplicator.RegisterEntityClass("acf_engine", ACE.MakeEngine, "Pos", "Angle", "Id")
+	duplicator.RegisterEntityClass("acf_engine", ACE.MakeEngine, "Pos", "Angle", "Id", "ACE_SpecVersion", "ACE_EngineParams")
 
 	--- Updates a placed engine in place to the engine the menu tool has selected. Any engine can
 	-- become any other: a new model rebuilds its physics, keeping its constraints
 	-- (ACE.SaveEntity), its gearbox links are redrawn to the new output, and its fuel tanks,
 	-- batteries and heaters are linked again under the new engine's rules.
 	-- @param ArgsTable table The menu's values (ACFCvars order) after the player, trace position
-	-- and angle: [4] is the engine id.
+	-- and angle: [4] is the engine id, [5] optional Params for a custom engine (clamped here).
 	-- @return boolean Success.
 	-- @return string Message for the player.
 	function ENT:Update( ArgsTable )
@@ -146,21 +243,24 @@ do
 			return false, "Turn off the engine before updating it!"
 		end
 
-		local Id = ArgsTable[4]
-		if not ACE.CheckEngine( Id ) then
-			return false, "Unknown engine!"
+		local Id, Params, Spec, Err = ResolveEngine( ArgsTable[4], ArgsTable[5] )
+		if not Spec then
+			return false, Err and "That engine could not be built!" or "Unknown engine!"
 		end
 
-		local NewEngine = Id ~= self.Id
-		local Rebuild = EngineTable[Id].model ~= self.Model
+		-- A custom engine counts as new on every update: its Params may have changed.
+		local NewEngine = Id ~= self.Id or Params ~= nil
+		-- A changed size rebuilds the physics too, with the same model.
+		local Rebuild = ( Spec.model or EngineTable[FallbackId].model ) ~= self.Model or not SameScale( ScaleOf( Spec ), self.EngineScale )
 
 		if Rebuild then ACE.SaveEntity( self ) end
-		ApplyEngine( self, Id, Rebuild )
+		ApplyEngine( self, Id, Rebuild, Spec )
 
 		local Lost = 0
 		if Rebuild then
 			local _, Failed = ACE.RestoreEntity( self )
 			Lost = Failed
+			if self.IsScalable then ACE.TrackScalable( self ) end
 			-- The armour model caches the old hull's area.
 			if self.ACE then self.ACE.Area = nil end
 		end
@@ -217,7 +317,16 @@ function ENT:UpdateBuiltinCooler( Lookup )
 	local PhysObj = self:GetPhysicsObject()
 	if not IsValid( PhysObj ) then return end
 
-	local CoreIn3 = ( PhysObj:GetVolume() or 0 ) - Lookup.motorvolume
+	-- A scaled model's volume (PhysObj:GetVolume) is already the scaled one. A custom piston
+	-- engine's motorvolume follows its displacement, which is s^3 times the reference unless the
+	-- scale was clamped; then the motor's share is brought to the scale the model really has.
+	local MotorIn3 = Lookup.motorvolume
+	local Part = Lookup.params and Lookup.parts and Lookup.parts[1]
+	if Part and Part.SizeScale and Part.SizeRaw and Part.SizeRaw > 0 then
+		MotorIn3 = MotorIn3 * ( Part.SizeScale / Part.SizeRaw ) ^ 3
+	end
+
+	local CoreIn3 = ( PhysObj:GetVolume() or 0 ) - MotorIn3
 	if CoreIn3 <= 0 then return end
 
 	local Size = self:OBBMaxs() - self:OBBMins()

@@ -581,6 +581,18 @@ end
 
 local RPMToRad = math.pi / 30
 
+--[[
+	Synchromesh: with the clutch pressed, the synchroniser cone of the selected gear brakes or
+	spins the input shaft (and the clutch disc on it) to the speed the gear needs; the sleeve
+	only slides home once the speeds match. SynchroRate is how fast it does that for a box with
+	the default clutch, in rad/s per second: a 2,000 rpm step in about 0.07 s. BeamNG uses 5,000
+	by default and 3,000 for its slowest box (the 1930s "Nine" flathead); a measured AMT synchro
+	takes 55-100 ms on the road (Advanced Materials Research 721, p. 466). The cone torque is fixed
+	by that rate and the box's own input inertia, so a heavier custom clutch disc (MobClutchJ)
+	syncs slower.
+]]
+local SynchroRate = 3000
+
 -- Clutch heat: a dry clutch pack of a few kg of steel and friction material. Its size scales
 -- with the gearbox torque rating. Organic facings fade from ~250 °C (friction falls to 0.25 or
 -- lower, patent US5670231) and are destroyed near 350-400 °C (estimated).
@@ -858,7 +870,14 @@ function ENT:MobilityControl(Dt)
 		end
 		if OverRev then
 			self.PendingEngage = true
-		elseif Assisted or Pedal > 0.85 or Mismatch < 250 * RPMToRad or TargetR == 0 then
+		elseif Pedal > 0.85 and not Assisted and TargetR ~= 0 and Mismatch >= 250 * RPMToRad then
+			-- Clutch pressed: the synchroniser pulls the input shaft towards the gear's speed
+			-- (see SynchroRate); the gear goes in on a later tick, once the speeds are close.
+			local BaseJ = self.InputJ or 0.02 + 0.00002 * Max
+			local Step = SynchroRate * BaseJ / (BaseJ + (self.MobClutchJ or 0)) * (Dt or 0.015)
+			local W = Mob.InputW or 0
+			Mob.InputW = W + math.Clamp(Need - W, -Step, Step)
+		elseif Assisted or Mismatch < 250 * RPMToRad or TargetR == 0 then
 			self.PendingEngage = false
 			Mob.InputW = Need
 			self.EngagedAt = Now

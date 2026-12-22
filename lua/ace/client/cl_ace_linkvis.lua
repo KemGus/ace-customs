@@ -66,7 +66,8 @@ local function EngineDef(Ent)
 		end
 	end
 
-	return EngineDefsByName[Ent:GetNWString("WireName", "")] or EngineDefsByModel[Ent:GetModel()]
+	-- Custom engines resolve from their networked Params; stock ones are found by name or model.
+	return ACE.EngineSpec.Of(Ent) or EngineDefsByName[Ent:GetNWString("WireName", "")] or EngineDefsByModel[Ent:GetModel()]
 end
 
 -- Fuel tanks are named "ACE <Fuel> <size> Fuel Tank" or "ACE <size> Li-Ion Battery".

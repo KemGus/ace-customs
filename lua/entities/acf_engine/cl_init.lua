@@ -380,12 +380,25 @@ do -- What the drivetrain model does with an engine, and its starter setup
 
 	--- Fills the engine menu with a placed engine's settings (sent by ACE.CopyToMenu) and opens
 	-- that engine in the menu.
-	-- @param Settings table Id and Starter ({ Size, Cooling }).
+	-- @param Settings table Id and Starter ({ Size, Cooling }), plus Params for a custom engine.
 	function ACE.EngineMenuPaste( Settings )
+		local Starter = Settings.Starter or {}
+
+		-- A custom engine has no entry in the menu tree: resolve its Params with the shared code
+		-- and hand them to whatever editor listens (the clamped Params are what the server runs).
+		if istable( Settings.Params ) then
+			local Ok, Spec = pcall( ACE.EngineSpec.Resolve, nil, Settings.Params )
+			if not Ok then return end
+
+			GetConVar( SizeVar ):SetFloat( math.Clamp( tonumber( Starter.Size ) or 1, 0.5, 3 ) )
+			GetConVar( CoolingVar ):SetString( Starter.Cooling or "" )
+			hook.Run( "ACE_EngineMenuPasteCustom", Spec.params, Spec )
+			return
+		end
+
 		local Table = ACE.Weapons.Engines[Settings.Id]
 		if not Table then return end
 
-		local Starter = Settings.Starter or {}
 		GetConVar( SizeVar ):SetFloat( math.Clamp( tonumber( Starter.Size ) or 1, 0.5, 3 ) )
 		GetConVar( CoolingVar ):SetString( Starter.Cooling or "" )
 		-- The cooling choice was made for this engine, so opening it keeps the choice.
