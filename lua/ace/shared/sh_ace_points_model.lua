@@ -19,6 +19,17 @@ ACE.PointsModel = ACE.PointsModel or {
 	kRack  = 6.0,            -- rack firepower scale
 	kArmor = 0.259845,         -- armor survivability scale
 	kEng   = 1.501,            -- engine power scale
+	-- Engine spec pricing corrections (ACE.Points.EngineCost with a spec table). Exponents mild:
+	-- twice the reference density costs 2^0.25 = 1.19x. References sit near the stock median, so
+	-- stock engines reprice close to their legacy power-only cost (est., tuned against the stock
+	-- definitions in the parity test).
+	kEngDensityExp   = 0.25,   -- exponent on above-reference power density
+	EngRefDensity    = 1.5,    -- kW/kg reference (stock median ~1.4)
+	kEngVolumeExp    = 0.25,   -- exponent on above-reference volumetric density
+	EngRefVolDensity = 600,    -- kW/m^3 reference, a car-engine-sized block (est.)
+	-- Efficiency premium by enginetype, first approximation: turbines burn far more fuel per kWh
+	-- (AGT1500 SFC 0.30 kg/kWh vs ~0.20-0.25 diesel car engines, est. pending the physics figure).
+	EngKindCost      = { Turbine = 1.15, GroundTurbine = 1.15 },
 	Scale  = 0.65,            -- global display scale shared by all point categories
 }
 
@@ -256,11 +267,47 @@ function ACE.Points.ArmorProp(effMm, maxHealth, massEfficiency)
 		* Model.Scale
 end
 
---- Prices peak engine power independently of fuel type.
--- @param hp number Peak horsepower (peakkw / 0.7457).
+--- Prices peak engine power, with density, volume and efficiency terms when a full engine spec
+-- is passed instead of a bare horsepower figure.
+--
+-- The power term is the whole legacy price; the other terms are mild corrections around it, so
+-- stock engines reprice close to their legacy cost. Density and volumetric density only ever add
+-- a premium above their reference: a heavy or bulky engine's drawback is already paid in the
+-- vehicle's mass and space budget, so it earns no points discount. The efficiency term is a
+-- first approximation by engine kind (turbines burn far more fuel per kWh); a physics-exact
+-- figure belongs to the fuel-consumption model, not the points table.
+-- @param hpOrSpec number|table Peak horsepower (peakkw / 0.7457), or an engine spec table
+--   with peakpower [kW], weight [kg], enginetype and optional motorvolume [in³].
 -- @return number Scaled engine points.
-function ACE.Points.EngineCost(hp)
-	return Model.kEng * (tonumber(hp) or 0) * Model.Scale
+function ACE.Points.EngineCost(hpOrSpec)
+	if type(hpOrSpec) ~= "table" then
+		return Model.kEng * (tonumber(hpOrSpec) or 0) * Model.Scale
+	end
+
+	local Spec   = hpOrSpec
+	local KW     = tonumber(Spec.peakpower) or 0
+	local Points = Model.kEng * (KW / 0.7457) * Model.Scale
+
+	local Weight = tonumber(Spec.weight) or 0
+	if Weight > 0 then
+		local Density = KW / Weight -- kW/kg
+		if Density > Model.EngRefDensity then
+			Points = Points * (Density / Model.EngRefDensity) ^ Model.kEngDensityExp
+		end
+	end
+
+	-- in³ to m³; only custom engines carry a volume, stock definitions have none.
+	local Volume = (tonumber(Spec.motorvolume) or 0) * 1.6387064e-5
+	if Volume > 0 then
+		local VolDensity = KW / Volume -- kW/m^3
+		if VolDensity > Model.EngRefVolDensity then
+			Points = Points * (VolDensity / Model.EngRefVolDensity) ^ Model.kEngVolumeExp
+		end
+	end
+
+	Points = Points * (Model.EngKindCost[Spec.enginetype or ""] or 1)
+
+	return Points
 end
 
 --- Keeps required crew and their reload benefits free.

@@ -1566,6 +1566,9 @@ function ACE.GetEntPoints(ent)
 	end
 
 	if class == "acf_engine" then
+		-- Custom engines carry their own spec and price through it (power density, volume and
+		-- kind terms); stock engines keep the legacy power-only price unchanged.
+		if ent.Spec then return ACE.Points.EngineCost(ent.Spec) end
 		return ACE.Points.EngineCost((tonumber(ent.peakkw) or 0) / 0.7457, ent.FuelType)
 	end
 
