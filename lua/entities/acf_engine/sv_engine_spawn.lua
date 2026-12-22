@@ -42,6 +42,32 @@ do
 		return Id, nil, Def
 	end
 
+	--[[
+		Old dupes carry ids the namespace corrections renamed: the displacement gained an L
+		(1.9-I4 became 1.9L-I4). Try the id with the L added and removed before falling back;
+		the plain fallback pasted a V8 into every legacy drivetrain with no hint anything was
+		wrong.
+	]]
+	local function ResolveLegacy( Id )
+		if not isstring( Id ) then return nil end
+		local Fixed = BackComp[Id]
+		if Fixed then return Fixed end
+		local WithL = string.gsub( Id, "^(%d+%.?%d*)-(%u)", "%1L-%2" )
+		local WithoutL = string.gsub( Id, "^(%d+%.?%d*)L-(%u)", "%1-%2" )
+		if WithL ~= Id and ACE.CheckEngine( WithL ) then return WithL end
+		if WithoutL ~= Id and ACE.CheckEngine( WithoutL ) then return WithoutL end
+	end
+
+	-- Tells the server log and the owner that a pasted engine id no longer exists and what
+	-- was used instead.
+	local function ReportRenamed( Owner, Id, Fixed )
+		local Text = "Engine id \"" .. tostring( Id ) .. "\" no longer exists - " .. Fixed .. " was made instead."
+		MsgN( "[ACE] ", IsValid( Owner ) and Owner:Nick() or "?", ": ", Text )
+		if IsValid( Owner ) and Owner:IsPlayer() and not Owner:IsBot() then
+			ACE.SendMsg( Owner, Color( 255, 200, 0 ), Text )
+		end
+	end
+
 	-- Tells the server log and the owner that a pasted engine could not be built as saved.
 	local function ReportFallback( Owner, Id, Params, Err )
 		local Name = istable( Params ) and tostring( Params.Type ) or tostring( Id )
@@ -196,8 +222,11 @@ do
 		local NewId, NewParams
 		NewId, NewParams, Spec, Err = ResolveEngine( Id, Params )
 		if not Spec then
-			if istable( Params ) or Id == "ace_custom" then ReportFallback( Owner, Id, Params, Err ) end
-			NewId, NewParams, Spec = ResolveEngine( BackComp[Id] or FallbackId )
+			local CustomFailed = istable( Params ) or Id == "ace_custom"
+			if CustomFailed then ReportFallback( Owner, Id, Params, Err ) end
+			local Fixed = ResolveLegacy( Id ) or FallbackId
+			if not CustomFailed and Fixed ~= Id then ReportRenamed( Owner, Id, Fixed ) end
+			NewId, NewParams, Spec = ResolveEngine( Fixed )
 		end
 		if not Spec then return false end
 		Id, Params = NewId, NewParams

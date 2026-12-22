@@ -147,6 +147,9 @@ local function kinematicInputW(Gearbox)
 			if Out.Gearbox and Out.Gearbox.ClutchFree then return nil end
 			if Out.Wheel then W = Out.Wheel.Anchored and 0 or Out.Wheel.W elseif Out.Gearbox then W = kinematicInputW(Out.Gearbox) end
 			if W == nil then return nil end
+			-- The box sees its output speed as Sign * wheel W: a wheel record shared with a
+			-- box facing the other way reads the same spin with the opposite sign.
+			W = W * (Out.Sign or 1)
 			local S = Out.Side == 0 and 0 or 1
 			Sum[S], N[S] = Sum[S] + W, N[S] + 1
 		end
@@ -232,9 +235,20 @@ buildGearbox = function(Sys, Gearbox)
 		input shaft would sit on one side of an open differential and take all the speed while
 		the driven side got no torque.
 	]]
+	--[[
+		Nor is a wheel that cannot reach any engine: every element on every path to a crank is
+		open (gear 0, its side clutch released, the main clutch of a box above it out, the
+		parent passing nothing up). Geared rigidly to a free input shaft anyway, the wheel and
+		the shaft chased each other every solve: the shaft has almost no inertia, so whatever
+		the physics engine did to the wheel came straight back through the ratio, and a parked
+		truck with the CVT declutched crept at 0.4-0.7 m/s on flat ground, its wheels
+		oscillating +-8-10 rad/s per 15 ms solve (DMC L380, wheels on a locked-diff transfer
+		under an open CVT clutch). Such a wheel freewheels on its tyre, rolling drag and
+		brakes alone; brakes are added below over every output, free or not.
+	]]
 	local Sides = { [0] = {}, [1] = {} }
 	for _, Out in ipairs(Gearbox.Outputs or {}) do
-		if not (Out.Gearbox and Out.Gearbox.BrakeOnly) then
+		if not (Out.Gearbox and Out.Gearbox.BrakeOnly) and not (Out.Wheel and Out.Free) then
 			local List = Sides[Out.Side == 0 and 0 or 1]
 			List[#List + 1] = Out
 		end
@@ -258,7 +272,7 @@ buildGearbox = function(Sys, Gearbox)
 						OutCap = OutCap and min(OutCap, Out.Gearbox.ClutchCap) or Out.Gearbox.ClutchCap
 					end
 					if Gearbox.DriveCap then OutCap = OutCap and min(OutCap, Gearbox.DriveCap) or Gearbox.DriveCap end
-					local C = addConstraint(Sys, { In, outputBody(Sys, Out) }, { 1, -R }, OutCap, 0, "gear")
+					local C = addConstraint(Sys, { In, outputBody(Sys, Out) }, { 1, -R * (Out.Sign or 1) }, OutCap, 0, "gear")
 					Gearbox.Drive[#Gearbox.Drive + 1] = C
 					if Gearbox.Dual then Gearbox.SideClutches[#Gearbox.SideClutches + 1] = { C = C, Scale = 1, Side = S } end
 				end
@@ -270,7 +284,7 @@ buildGearbox = function(Sys, Gearbox)
 			local SideBodies = {}
 			for S = 0, 1 do
 				local First = outputBody(Sys, Sides[S][1])
-				local SB = Solver.Body(SideJ, First.W)
+				local SB = Solver.Body(SideJ, First.W * (Sides[S][1].Sign or 1))
 				Sys.Bodies[#Sys.Bodies + 1] = SB
 				SideBodies[S] = SB
 				-- Side clutch ratings are input-shaft torque (as on locked dual boxes); the clutch sits
@@ -282,7 +296,7 @@ buildGearbox = function(Sys, Gearbox)
 					if Out.Gearbox and Out.Gearbox.ClutchCap then
 						OutCap = OutCap and min(OutCap, Out.Gearbox.ClutchCap) or Out.Gearbox.ClutchCap
 					end
-					local C = addConstraint(Sys, { SB, outputBody(Sys, Out) }, { 1, -1 }, OutCap, 0, "side clutch")
+					local C = addConstraint(Sys, { SB, outputBody(Sys, Out) }, { 1, -(Out.Sign or 1) }, OutCap, 0, "side clutch")
 					Gearbox.SideClutches[#Gearbox.SideClutches + 1] = { C = C, Scale = abs(R), Side = S }
 				end
 			end
@@ -294,15 +308,17 @@ buildGearbox = function(Sys, Gearbox)
 			-- Differential between the first output on each side; extra outputs on a side
 			-- are rigidly tied to that side's first output.
 			local L, Rt = outputBody(Sys, Sides[0][1]), outputBody(Sys, Sides[1][1])
-			Gearbox.Drive[1] = addConstraint(Sys, { In, L, Rt }, { 1, -R / 2, -R / 2 }, Gearbox.DriveCap, 0, "diff")
+			local SL, SR = Sides[0][1].Sign or 1, Sides[1][1].Sign or 1
+			Gearbox.Drive[1] = addConstraint(Sys, { In, L, Rt }, { 1, -R / 2 * SL, -R / 2 * SR }, Gearbox.DriveCap, 0, "diff")
 			for S = 0, 1 do
 				local First = outputBody(Sys, Sides[S][1])
+				local SFirst = Sides[S][1].Sign or 1
 				for I = 2, #Sides[S] do
-					addConstraint(Sys, { First, outputBody(Sys, Sides[S][I]) }, { 1, -1 }, nil, 0, "side")
+					addConstraint(Sys, { First, outputBody(Sys, Sides[S][I]) }, { SFirst, -(Sides[S][I].Sign or 1) }, nil, 0, "side")
 				end
 			end
 			if Gearbox.Diff == "lsd" then
-				Gearbox.LSD = addConstraint(Sys, { L, Rt }, { 1, -1 }, 0, 0, "lsd")
+				Gearbox.LSD = addConstraint(Sys, { L, Rt }, { SL, -SR }, 0, 0, "lsd")
 			end
 		end
 	end
@@ -311,19 +327,18 @@ buildGearbox = function(Sys, Gearbox)
 	-- tank can pivot in neutral (Merritt-Brown principle).
 	if Gearbox.SteerRatio and HasL and HasR then
 		local L, Rt = outputBody(Sys, Sides[0][1]), outputBody(Sys, Sides[1][1])
-		Gearbox.SteerC = addConstraint(Sys, { L, Rt, In }, { 0.5, -0.5, 0 }, Gearbox.SteerCap, 0, "steer")
+		Gearbox.SteerC = addConstraint(Sys, { L, Rt, In }, { 0.5 * (Sides[0][1].Sign or 1), -0.5 * (Sides[1][1].Sign or 1), 0 }, Gearbox.SteerCap, 0, "steer")
 	end
 
-	-- Brakes act between each driven wheel and the chassis.
+	-- Brakes act between each driven wheel and the chassis. They reach free wheels too: the
+	-- pedal is a direct clamp on the wheel body, not torque through the gears.
 	Gearbox.Brakes = {}
-	for S = 0, 1 do
-		local Tq = Gearbox.Brake and Gearbox.Brake[S] or 0
-		for _, Out in ipairs(Sides[S]) do
-			if Out.Wheel then
-				local C = addConstraint(Sys, { outputBody(Sys, Out) }, { 1 }, Tq, 0, "brake")
-				C.Wheel = Out.Wheel
-				Gearbox.Brakes[#Gearbox.Brakes + 1] = C
-			end
+	for _, Out in ipairs(Gearbox.Outputs or {}) do
+		if Out.Wheel then
+			local S = Out.Side == 0 and 0 or 1
+			local C = addConstraint(Sys, { outputBody(Sys, Out) }, { 1 }, Gearbox.Brake and Gearbox.Brake[S] or 0, 0, "brake")
+			C.Wheel = Out.Wheel
+			Gearbox.Brakes[#Gearbox.Brakes + 1] = C
 		end
 	end
 
@@ -468,7 +483,7 @@ local function rigidWheels(Sys, Gearbox, Wheels, Sign)
 			local B = Sys.WheelBodies[Out.Wheel.Key]
 			-- Track sprockets keep their own: a track's slip against the ground is left to the physics engine.
 			if B and B.GroundBody and B.TyreC and not B.GroundBody.Shared and not Out.Wheel.Meshed then
-				B.RoadSign = Sign
+				B.RoadSign = Sign * (Out.Sign or 1)
 				Wheels[#Wheels + 1] = B
 			end
 		elseif Child and not Child.BrakeOnly then
