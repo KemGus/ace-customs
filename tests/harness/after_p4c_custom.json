@@ -1,0 +1,230 @@
+{
+	"runDiff": [],
+	"dupeSaved": {
+		"Type": "HarnessPiston",
+		"V": 1,
+		"Size": 4,
+		"Fuel": "Petrol"
+	},
+	"runStock": {
+		"torque": 85.02028468552007,
+		"flyRPM": 6505.534549359819,
+		"mobW": 681.2579849314463,
+		"stalled": false,
+		"running": true,
+		"heat": 27.272102830698714
+	},
+	"update_toStock": {
+		"hasSpec": false,
+		"nw": "",
+		"id": "5.7-V8",
+		"diffVsFresh": [],
+		"hasParams": false,
+		"ok": true,
+		"msg": "Engine updated successfully!"
+	},
+	"unknownRefused": true,
+	"pasted": {
+		"params": {
+			"Type": "HarnessPiston",
+			"V": 1,
+			"Size": 4,
+			"Fuel": "Petrol"
+		},
+		"hasSpec": true,
+		"nw": "{\"Type\":\"HarnessPiston\",\"V\":1,\"Size\":4,\"Fuel\":\"Petrol\"}",
+		"id": "ace_custom"
+	},
+	"custom": {
+		"hasParams": true,
+		"hasSpec": true,
+		"nw": "{\"Type\":\"HarnessPiston\",\"V\":1,\"Size\":4,\"Fuel\":\"Petrol\"}",
+		"id": "ace_custom"
+	},
+	"staticCustom": {
+		"RequiresDriver": true,
+		"Weight": 200,
+		"SoundPitch": 100,
+		"DefaultSound": "acf_engines/v8_petrolsmall.wav",
+		"Efficiency": 0.7661899545506956,
+		"PeakKwRPM": 6500,
+		"PeakMinRPM": 5281.25,
+		"EngineType": "V8",
+		"BaseTorque": 400,
+		"mob": {
+			"stall": 230.3289388224053,
+			"stallW": 4823.9980140906755,
+			"dispL": 5.026548245743669,
+			"cylinders": 8,
+			"startTime": 0.5040000000000003,
+			"kind": "si",
+			"curve3000": 367.09590319288526,
+			"wot4000": 443.64718974374046,
+			"inertia": 0.1766902543893354,
+			"wot2000": 361.1280348497873
+		},
+		"wireName": "Harness 4",
+		"PeakTorque": 400,
+		"curve": [
+			0.559,
+			0.728,
+			0.775,
+			0.832,
+			0.897,
+			0.925,
+			0.933,
+			0.967,
+			1,
+			0.991,
+			0.973,
+			0.954,
+			0.888
+		],
+		"IdleRPM": 800,
+		"TorqueScale": 0.3,
+		"FuelType": "Petrol",
+		"model": "models/engines/v8s.mdl",
+		"PeakMaxRPM": 6500,
+		"ThermalSurfaceArea": 0.1,
+		"MaxDB": 79.12832975313219,
+		"SoundPath": "acf_engines/v8_petrolsmall.wav",
+		"PeakTqRPM": 4671.875,
+		"peakkw": 272.27981987642687,
+		"sound": {
+			"first": "acf_engines/v8_petrolsmall.wav",
+			"banks": 1
+		},
+		"FuelUse": 0.17366999609416184,
+		"Model": "models/engines/v8s.mdl",
+		"LimitRPM": 6500
+	},
+	"staticStock": {
+		"RequiresDriver": true,
+		"Weight": 200,
+		"SoundPitch": 100,
+		"DefaultSound": "acf_engines/v8_petrolsmall.wav",
+		"Efficiency": 0.7661899545506956,
+		"PeakKwRPM": 6500,
+		"PeakMinRPM": 5281.25,
+		"EngineType": "V8",
+		"BaseTorque": 400,
+		"mob": {
+			"stall": 230.3289388224053,
+			"stallW": 4823.9980140906755,
+			"dispL": 5.026548245743669,
+			"cylinders": 8,
+			"startTime": 0.5040000000000003,
+			"kind": "si",
+			"curve3000": 367.09590319288526,
+			"wot4000": 443.64718974374046,
+			"inertia": 0.1766902543893354,
+			"wot2000": 361.1280348497873
+		},
+		"wireName": "Harness 4",
+		"PeakTorque": 400,
+		"curve": [
+			0.559,
+			0.728,
+			0.775,
+			0.832,
+			0.897,
+			0.925,
+			0.933,
+			0.967,
+			1,
+			0.991,
+			0.973,
+			0.954,
+			0.888
+		],
+		"IdleRPM": 800,
+		"TorqueScale": 0.3,
+		"FuelType": "Petrol",
+		"model": "models/engines/v8s.mdl",
+		"PeakMaxRPM": 6500,
+		"ThermalSurfaceArea": 0.1,
+		"MaxDB": 79.12832975313219,
+		"SoundPath": "acf_engines/v8_petrolsmall.wav",
+		"PeakTqRPM": 4671.875,
+		"peakkw": 272.27981987642687,
+		"sound": {
+			"first": "acf_engines/v8_petrolsmall.wav",
+			"banks": 1
+		},
+		"FuelUse": 0.17366999609416184,
+		"Model": "models/engines/v8s.mdl",
+		"LimitRPM": 6500
+	},
+	"pasteDiff": [],
+	"soundReset": {
+		"custom": {
+			"path": "acf_engines/v8_petrolsmall.wav",
+			"pitch": 100
+		},
+		"stock": {
+			"path": "acf_engines/v8_petrolsmall.wav",
+			"pitch": 100
+		}
+	},
+	"problems": [],
+	"simTicks": 300,
+	"size": 4,
+	"stock": {
+		"hasParams": false,
+		"nw": "",
+		"id": "harness_stock",
+		"hasSpec": false
+	},
+	"runCustom": {
+		"torque": 85.02028468552007,
+		"flyRPM": 6505.534549359819,
+		"mobW": 681.2579849314463,
+		"stalled": false,
+		"running": true,
+		"heat": 27.272102830698714
+	},
+	"update_toNewParams": {
+		"hasSpec": true,
+		"nw": "{\"Type\":\"HarnessPiston\",\"V\":1,\"Size\":6,\"Fuel\":\"Petrol\"}",
+		"id": "ace_custom",
+		"diffVsFresh": [],
+		"hasParams": true,
+		"ok": true,
+		"msg": "Engine updated successfully!"
+	},
+	"staticDiff": [],
+	"starterWeight": {
+		"custom": 217.72819270178323,
+		"extraStock": 17.728192701783232,
+		"extraCustom": 17.728192701783232,
+		"stock": 217.72819270178323
+	},
+	"backEqualsOriginal": [],
+	"gearLinked": {
+		"custom": true,
+		"msg": "Link successful!",
+		"stock": true
+	},
+	"brokenType": {
+		"HarnessBroken": {
+			"added": 2,
+			"fallbackId": "5.7-V8",
+			"halfMade": 0
+		},
+		"HarnessNoSuchType": {
+			"added": 2,
+			"fallbackId": "5.7-V8",
+			"halfMade": 0
+		}
+	},
+	"ok": true,
+	"update_backToCustom": {
+		"hasSpec": true,
+		"nw": "{\"Type\":\"HarnessPiston\",\"V\":1,\"Size\":4,\"Fuel\":\"Petrol\"}",
+		"id": "ace_custom",
+		"diffVsFresh": [],
+		"hasParams": true,
+		"ok": true,
+		"msg": "Engine updated successfully!"
+	}
+}

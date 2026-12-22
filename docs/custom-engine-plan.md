@@ -181,6 +181,12 @@ Links are entity modifiers `GearLink`, `FuelLink`, `ExtraLink` and `RadiatorLink
 (`acf_engine_maker.lua:1450-1507`). ACE already reads `GearLink` and `FuelLink`. `RadiatorLink`
 maps onto ACE's radiator link, and `ExtraLink` waits for the boost parts.
 
+### Stats: layout only, never ACF Customs numbers (decided 2026-10-17)
+
+The compat table stores only layout, cylinders and displacement for each ACF Customs id, read
+from what the engine is (its stats table, not its name: e.g. `6.6-I6` is a 5.9 L engine). ACE's
+own formulas make the stats. No torque, power or curve figures are copied from ACF Customs.
+
 ### Models
 
 ACF Customs has **no license file**, which by default means all rights reserved: we can't ship
@@ -496,3 +502,10 @@ need the size raised for those runs, or are split into several smaller runs.
 - ACF Customs model permission (no license file, so not usable until the author agrees).
 - Turbine model: the user is asking for it.
 - Source the BMEP, piston-speed and mass values (step 3), and the price figures (P16).
+
+### Decision: indirect injection (2026-10-17)
+
+Indirect-injection diesels get no torque penalty (user agreed). The P2d NA rows (OM616, OM617, 1HZ indirect;
+Cummins 6B, V-2 direct) show no net torque loss: the pre-chamber costs efficiency but allows a richer full-load
+mixture. C_CI re-fitted on the 5 rows: 0.582 → 0.615. **Open for the fuel-consumption model:** indirect
+injection must burn more fuel per kWh than direct; the size of that penalty still needs a source.

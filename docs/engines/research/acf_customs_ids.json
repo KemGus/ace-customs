@@ -1,0 +1,1811 @@
+{
+  "source": {
+    "repo": "https://github.com/bouletmarc/ACF_CustomMod",
+    "local_clone": "E:/GMODDS/research/cm",
+    "head": "d0f436d05e4b4427065e3ab54ffdde2404a4a059 (ACF Custom Mod - V1.3.7)"
+  },
+  "engines": [
+    {
+      "id": "1.6-I4R",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 7) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 4
+    },
+    {
+      "id": "1.6-I4R2",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 24) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 21
+    },
+    {
+      "id": "2.0-I4R",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 41) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 38
+    },
+    {
+      "id": "2.0-I4R2",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 58) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 55
+    },
+    {
+      "id": "2.2-I4R",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 75) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 72
+    },
+    {
+      "id": "1.0-I4R2",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 92) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 89
+    },
+    {
+      "id": "1.1-I4R2",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 109) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 106
+    },
+    {
+      "id": "1.6-I4R3",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 126) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 123
+    },
+    {
+      "id": "1.4-I4R3",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 143) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 140
+    },
+    {
+      "id": "1.8-I4R3",
+      "layout": "I4",
+      "cylinders": 4,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline4s.mdl (line 160) -> I4; cylinders = 4 from the layout (no cylinder field in entry)",
+      "source_line": 157
+    },
+    {
+      "id": "6.6-I6",
+      "layout": "I6",
+      "cylinders": 6,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline6m.mdl (line 179) -> I6; cylinders = 6 from the layout (no cylinder field in entry)",
+      "source_line": 176
+    },
+    {
+      "id": "6.3-I62",
+      "layout": "I6",
+      "cylinders": 6,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline6s.mdl (line 196) -> I6; cylinders = 6 from the layout (no cylinder field in entry)",
+      "source_line": 193
+    },
+    {
+      "id": "4.1-I62",
+      "layout": "I6",
+      "cylinders": 6,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/inline6s.mdl (line 213) -> I6; cylinders = 6 from the layout (no cylinder field in entry)",
+      "source_line": 210
+    },
+    {
+      "id": "3.2-V62",
+      "layout": "V6",
+      "cylinders": 6,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v6small.mdl (line 232) -> V6; cylinders = 6 from the layout (no cylinder field in entry)",
+      "source_line": 229
+    },
+    {
+      "id": "5.8LS-V8",
+      "layout": "V8",
+      "cylinders": 8,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v8s.mdl (line 251) -> V8; cylinders = 8 from the layout (no cylinder field in entry)",
+      "source_line": 248
+    },
+    {
+      "id": "5.4-V8",
+      "layout": "V8",
+      "cylinders": 8,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v8s.mdl (line 268) -> V8; cylinders = 8 from the layout (no cylinder field in entry)",
+      "source_line": 265
+    },
+    {
+      "id": "5.6ford-V8",
+      "layout": "V8",
+      "cylinders": 8,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v8s.mdl (line 285) -> V8; cylinders = 8 from the layout (no cylinder field in entry)",
+      "source_line": 282
+    },
+    {
+      "id": "6.0heavy-V8",
+      "layout": "V8",
+      "cylinders": 8,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v8s.mdl (line 302) -> V8; cylinders = 8 from the layout (no cylinder field in entry)",
+      "source_line": 299
+    },
+    {
+      "id": "5.3f1-V8",
+      "layout": "V8",
+      "cylinders": 8,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v8s.mdl (line 319) -> V8; cylinders = 8 from the layout (no cylinder field in entry)",
+      "source_line": 316
+    },
+    {
+      "id": "6.5-V12C",
+      "layout": "V12",
+      "cylinders": 12,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v12s.mdl (line 338) -> V12; cylinders = 12 from the layout (no cylinder field in entry)",
+      "source_line": 335
+    },
+    {
+      "id": "4.8-V122",
+      "layout": "V12",
+      "cylinders": 12,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v12s.mdl (line 355) -> V12; cylinders = 12 from the layout (no cylinder field in entry)",
+      "source_line": 352
+    },
+    {
+      "id": "5.4-V122",
+      "layout": "V12",
+      "cylinders": 12,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v12s.mdl (line 372) -> V12; cylinders = 12 from the layout (no cylinder field in entry)",
+      "source_line": 369
+    },
+    {
+      "id": "5.6-V122",
+      "layout": "V12",
+      "cylinders": 12,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v12s.mdl (line 389) -> V12; cylinders = 12 from the layout (no cylinder field in entry)",
+      "source_line": 386
+    },
+    {
+      "id": "1.2-I2R2",
+      "layout": "V-twin",
+      "cylinders": 2,
+      "displacement_l": null,
+      "how_derived": "no displacement field in entry; null. Name and id not used. layout from model path models/engines/v-twinb.mdl (line 408) -> V-twin; cylinders = 2 from the layout (no cylinder field in entry)",
+      "source_line": 405
+    }
+  ],
+  "gearboxes": {
+    "definitions": [
+      {
+        "id": "2Gear-S-S2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 8,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-S-M2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 30,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-S-L2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 52,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-L-S2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 76,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-L-M2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 98,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-L-L2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 120,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-L-S2D",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 144,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-L-M2D",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 167,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-L-L2D",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 190,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-T-S2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 215,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-T-M2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 237,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-T-L2",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 259,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-T-S2D",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 283,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-T-M2D",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 306,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "2Gear-T-L2D",
+        "family": "Cvt",
+        "loader": "ACF_DefineCvt",
+        "file": "lua/acf/shared/customs/cvt-custom.lua",
+        "source_line": 329,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-L-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 43,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-L-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 62,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-L-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 81,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-L-SMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 102,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-L-MMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 122,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-L-LMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 142,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 164,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 183,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 202,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-SMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 223,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-MMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 243,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-LMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 263,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-ST-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 285,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-ST-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 304,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-ST-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 323,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-L-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 346,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-L-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 367,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-L-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 388,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-L-SMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 411,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-L-MMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 433,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-L-LMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 455,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 479,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 500,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 521,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-SMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 544,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-MMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 566,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-LMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 588,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-ST-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 612,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-ST-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 633,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-ST-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 654,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-L-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 679,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-L-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 702,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-L-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 725,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-L-SMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 750,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-L-MMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 774,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-L-LMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 798,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-T-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 824,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-T-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 847,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-T-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 870,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-T-SMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 895,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-T-MMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 919,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-T-LMD",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 943,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-ST-SM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 969,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-ST-MM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 992,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "8Gear-ST-LM",
+        "family": "GearboxManual",
+        "loader": "ACF_DefineGearboxManual",
+        "file": "lua/acf/shared/customs/manual-gearbox.lua",
+        "source_line": 1015,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox-s",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 9,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox-m",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 18,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox-l",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 27,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox2-t",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 38,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox2-s",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 47,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox2-m",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 56,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "air_gearbox2-b",
+        "family": "GearboxAir",
+        "loader": "ACF_DefineGearboxAir",
+        "file": "lua/acf/shared/customs/air-gearbox.lua",
+        "source_line": 65,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-S-SA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 9,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-I-MA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 31,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-S-LA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 53,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-S-SAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 77,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-I-MAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 100,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-S-LAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 123,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-S-SA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 148,
+        "duplicate_of_line": 9
+      },
+      {
+        "id": "4Gear-S-MA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 170,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-S-LA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 192,
+        "duplicate_of_line": 53
+      },
+      {
+        "id": "4Gear-T-SA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 216,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-MA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 238,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-LA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 260,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-SAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 284,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-MAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 307,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "4Gear-T-LAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 330,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-S-SA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 357,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-I-MA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 381,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-S-LA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 405,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-S-SAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 431,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-I-MAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 456,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-S-LAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 481,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-S-SA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 508,
+        "duplicate_of_line": 357
+      },
+      {
+        "id": "6Gear-S-MA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 532,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-S-LA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 556,
+        "duplicate_of_line": 405
+      },
+      {
+        "id": "6Gear-T-SA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 582,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-MA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 606,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-LA",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 630,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-SAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 656,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-MAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 681,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "6Gear-T-LAD",
+        "family": "Automatic",
+        "loader": "ACF_DefineAutomatic",
+        "file": "lua/acf/shared/customs/auto-gearbox.lua",
+        "source_line": 706,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "CVT2-ST-S",
+        "family": "Gearbox",
+        "loader": "ACF_DefineGearbox",
+        "file": "lua/acf/shared/gearboxes/cvt2.lua",
+        "source_line": 21,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "CVT2-ST-M",
+        "family": "Gearbox",
+        "loader": "ACF_DefineGearbox",
+        "file": "lua/acf/shared/gearboxes/cvt2.lua",
+        "source_line": 41,
+        "duplicate_of_line": null
+      },
+      {
+        "id": "CVT2-ST-L",
+        "family": "Gearbox",
+        "loader": "ACF_DefineGearbox",
+        "file": "lua/acf/shared/gearboxes/cvt2.lua",
+        "source_line": 61,
+        "duplicate_of_line": null
+      }
+    ],
+    "rewrites": {
+      "rule_a_ltst_suffix_shorten": {
+        "source_lines": "acf_dupefixer_functions.lua:141-169",
+        "gating": "dupe contains acf_gearbox_cvt/auto/manual (FoundCVT/FoundAuto/FoundManual); applies to any key named Id with a dash whose 2nd segment is L, T or ST",
+        "pairs": [
+          {
+            "old": "2Gear-L-S2",
+            "new": "2Gear-L-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 76
+          },
+          {
+            "old": "2Gear-L-M2",
+            "new": "2Gear-L-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 98
+          },
+          {
+            "old": "2Gear-L-L2",
+            "new": "2Gear-L-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 120
+          },
+          {
+            "old": "2Gear-L-S2D",
+            "new": "2Gear-L-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 144
+          },
+          {
+            "old": "2Gear-L-M2D",
+            "new": "2Gear-L-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 167
+          },
+          {
+            "old": "2Gear-L-L2D",
+            "new": "2Gear-L-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 190
+          },
+          {
+            "old": "2Gear-T-S2",
+            "new": "2Gear-T-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 215
+          },
+          {
+            "old": "2Gear-T-M2",
+            "new": "2Gear-T-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 237
+          },
+          {
+            "old": "2Gear-T-L2",
+            "new": "2Gear-T-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 259
+          },
+          {
+            "old": "2Gear-T-S2D",
+            "new": "2Gear-T-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 283
+          },
+          {
+            "old": "2Gear-T-M2D",
+            "new": "2Gear-T-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 306
+          },
+          {
+            "old": "2Gear-T-L2D",
+            "new": "2Gear-T-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 329
+          },
+          {
+            "old": "4Gear-L-SM",
+            "new": "4Gear-L-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 43
+          },
+          {
+            "old": "4Gear-L-MM",
+            "new": "4Gear-L-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 62
+          },
+          {
+            "old": "4Gear-L-LM",
+            "new": "4Gear-L-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 81
+          },
+          {
+            "old": "4Gear-L-SMD",
+            "new": "4Gear-L-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 102
+          },
+          {
+            "old": "4Gear-L-MMD",
+            "new": "4Gear-L-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 122
+          },
+          {
+            "old": "4Gear-L-LMD",
+            "new": "4Gear-L-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 142
+          },
+          {
+            "old": "4Gear-T-SM",
+            "new": "4Gear-T-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 164
+          },
+          {
+            "old": "4Gear-T-MM",
+            "new": "4Gear-T-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 183
+          },
+          {
+            "old": "4Gear-T-LM",
+            "new": "4Gear-T-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 202
+          },
+          {
+            "old": "4Gear-T-SMD",
+            "new": "4Gear-T-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 223
+          },
+          {
+            "old": "4Gear-T-MMD",
+            "new": "4Gear-T-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 243
+          },
+          {
+            "old": "4Gear-T-LMD",
+            "new": "4Gear-T-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 263
+          },
+          {
+            "old": "4Gear-ST-SM",
+            "new": "4Gear-ST-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 285
+          },
+          {
+            "old": "4Gear-ST-MM",
+            "new": "4Gear-ST-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 304
+          },
+          {
+            "old": "4Gear-ST-LM",
+            "new": "4Gear-ST-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 323
+          },
+          {
+            "old": "6Gear-L-SM",
+            "new": "6Gear-L-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 346
+          },
+          {
+            "old": "6Gear-L-MM",
+            "new": "6Gear-L-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 367
+          },
+          {
+            "old": "6Gear-L-LM",
+            "new": "6Gear-L-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 388
+          },
+          {
+            "old": "6Gear-L-SMD",
+            "new": "6Gear-L-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 411
+          },
+          {
+            "old": "6Gear-L-MMD",
+            "new": "6Gear-L-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 433
+          },
+          {
+            "old": "6Gear-L-LMD",
+            "new": "6Gear-L-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 455
+          },
+          {
+            "old": "6Gear-T-SM",
+            "new": "6Gear-T-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 479
+          },
+          {
+            "old": "6Gear-T-MM",
+            "new": "6Gear-T-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 500
+          },
+          {
+            "old": "6Gear-T-LM",
+            "new": "6Gear-T-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 521
+          },
+          {
+            "old": "6Gear-T-SMD",
+            "new": "6Gear-T-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 544
+          },
+          {
+            "old": "6Gear-T-MMD",
+            "new": "6Gear-T-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 566
+          },
+          {
+            "old": "6Gear-T-LMD",
+            "new": "6Gear-T-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 588
+          },
+          {
+            "old": "6Gear-ST-SM",
+            "new": "6Gear-ST-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 612
+          },
+          {
+            "old": "6Gear-ST-MM",
+            "new": "6Gear-ST-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 633
+          },
+          {
+            "old": "6Gear-ST-LM",
+            "new": "6Gear-ST-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 654
+          },
+          {
+            "old": "8Gear-L-SM",
+            "new": "8Gear-L-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 679
+          },
+          {
+            "old": "8Gear-L-MM",
+            "new": "8Gear-L-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 702
+          },
+          {
+            "old": "8Gear-L-LM",
+            "new": "8Gear-L-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 725
+          },
+          {
+            "old": "8Gear-L-SMD",
+            "new": "8Gear-L-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 750
+          },
+          {
+            "old": "8Gear-L-MMD",
+            "new": "8Gear-L-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 774
+          },
+          {
+            "old": "8Gear-L-LMD",
+            "new": "8Gear-L-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 798
+          },
+          {
+            "old": "8Gear-T-SM",
+            "new": "8Gear-T-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 824
+          },
+          {
+            "old": "8Gear-T-MM",
+            "new": "8Gear-T-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 847
+          },
+          {
+            "old": "8Gear-T-LM",
+            "new": "8Gear-T-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 870
+          },
+          {
+            "old": "8Gear-T-SMD",
+            "new": "8Gear-T-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 895
+          },
+          {
+            "old": "8Gear-T-MMD",
+            "new": "8Gear-T-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 919
+          },
+          {
+            "old": "8Gear-T-LMD",
+            "new": "8Gear-T-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 943
+          },
+          {
+            "old": "8Gear-ST-SM",
+            "new": "8Gear-ST-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 969
+          },
+          {
+            "old": "8Gear-ST-MM",
+            "new": "8Gear-ST-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 992
+          },
+          {
+            "old": "8Gear-ST-LM",
+            "new": "8Gear-ST-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 1015
+          },
+          {
+            "old": "4Gear-T-SA",
+            "new": "4Gear-T-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 216
+          },
+          {
+            "old": "4Gear-T-MA",
+            "new": "4Gear-T-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 238
+          },
+          {
+            "old": "4Gear-T-LA",
+            "new": "4Gear-T-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 260
+          },
+          {
+            "old": "4Gear-T-SAD",
+            "new": "4Gear-T-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 284
+          },
+          {
+            "old": "4Gear-T-MAD",
+            "new": "4Gear-T-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 307
+          },
+          {
+            "old": "4Gear-T-LAD",
+            "new": "4Gear-T-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 330
+          },
+          {
+            "old": "6Gear-T-SA",
+            "new": "6Gear-T-S",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 582
+          },
+          {
+            "old": "6Gear-T-MA",
+            "new": "6Gear-T-M",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 606
+          },
+          {
+            "old": "6Gear-T-LA",
+            "new": "6Gear-T-L",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 630
+          },
+          {
+            "old": "6Gear-T-SAD",
+            "new": "6Gear-T-SD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 656
+          },
+          {
+            "old": "6Gear-T-MAD",
+            "new": "6Gear-T-MD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 681
+          },
+          {
+            "old": "6Gear-T-LAD",
+            "new": "6Gear-T-LD",
+            "new_defined_in_definitions": false,
+            "source_line": "acf_dupefixer_functions.lua:147-163",
+            "old_defined_at_line": 706
+          }
+        ]
+      },
+      "rule_b_air_to_6speed_straight": {
+        "source_lines": "acf_dupefixer_functions.lua:170-203",
+        "gating": "dupe contains acf_gearbox_air (FoundAir)",
+        "pairs": [
+          {
+            "old": "air_gearbox-s",
+            "new": "6Gear-ST-S",
+            "new_defined_in_definitions": false,
+            "model_override": null,
+            "source_line": "acf_dupefixer_functions.lua:185",
+            "old_defined_at_line": 9
+          },
+          {
+            "old": "air_gearbox-m",
+            "new": "6Gear-ST-M",
+            "new_defined_in_definitions": false,
+            "model_override": null,
+            "source_line": "acf_dupefixer_functions.lua:187",
+            "old_defined_at_line": 18
+          },
+          {
+            "old": "air_gearbox-l",
+            "new": "6Gear-ST-L",
+            "new_defined_in_definitions": false,
+            "model_override": null,
+            "source_line": "acf_dupefixer_functions.lua:189",
+            "old_defined_at_line": 27
+          },
+          {
+            "old": "air_gearbox2-t",
+            "new": "6Gear-ST-S",
+            "new_defined_in_definitions": false,
+            "model_override": "models/engines/t5small.mdl",
+            "source_line": "acf_dupefixer_functions.lua:192-193",
+            "old_defined_at_line": 38
+          },
+          {
+            "old": "air_gearbox2-s",
+            "new": "6Gear-ST-S",
+            "new_defined_in_definitions": false,
+            "model_override": null,
+            "source_line": "acf_dupefixer_functions.lua:192",
+            "old_defined_at_line": 47
+          },
+          {
+            "old": "air_gearbox2-m",
+            "new": "6Gear-ST-M",
+            "new_defined_in_definitions": false,
+            "model_override": "models/engines/t5med.mdl",
+            "source_line": "acf_dupefixer_functions.lua:195-196",
+            "old_defined_at_line": 56
+          },
+          {
+            "old": "air_gearbox2-b",
+            "new": "6Gear-ST-L",
+            "new_defined_in_definitions": false,
+            "model_override": "models/engines/t5large.mdl",
+            "source_line": "acf_dupefixer_functions.lua:198-199",
+            "old_defined_at_line": 65
+          }
+        ],
+        "air_class_gear_fill": "acf_dupefixer_functions.lua:175-182 sets Gear0..Gear6 = 0.5,0.1,0.2,0.3,0.4,0.5,-0.1 when a value is acf_gearbox_air or acf_gearboxair"
+      },
+      "class_rewrites": [
+        {
+          "old": [
+            "acf_engine_custom",
+            "acf_engine_maker",
+            "acf_enginemaker"
+          ],
+          "new": "acf_engine",
+          "source_line": "acf_dupefixer_functions.lua:209-210"
+        },
+        {
+          "old": [
+            "acf_gearbox_cvt",
+            "acf_gearbox_auto",
+            "acf_gearbox_air",
+            "acf_gearbox_manual"
+          ],
+          "new": "acf_gearbox",
+          "source_line": "acf_dupefixer_functions.lua:212-213"
+        },
+        {
+          "old": [
+            "acf_gearboxcvt",
+            "acf_gearboxauto",
+            "acf_gearboxair"
+          ],
+          "new": "acf_gearbox",
+          "source_line": "acf_dupefixer_functions.lua:215-216"
+        }
+      ]
+    }
+  },
+  "entity_classes": {
+    "registrations": [
+      {
+        "class": "acf_chips",
+        "maker_function": "MakeACF_Chips",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Mods1",
+          "Mods2",
+          "Mods3"
+        ],
+        "file": "lua/entities/acf_chips.lua",
+        "source_line": 264
+      },
+      {
+        "class": "acf_engine_custom",
+        "maker_function": "MakeACF_Engine",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id"
+        ],
+        "file": "lua/entities/acf_engine_custom.lua",
+        "source_line": 253
+      },
+      {
+        "class": "acf_engine_flywheel",
+        "maker_function": "MakeACF_EngineFly",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Mod1",
+          "Mod2"
+        ],
+        "file": "lua/entities/acf_engine_flywheel.lua",
+        "source_line": 183
+      },
+      {
+        "class": "acf_engine_maker",
+        "maker_function": "MakeACF_EngineMaker",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Mod1",
+          "Mod2",
+          "Mod3",
+          "Mod4",
+          "Mod5",
+          "Mod6",
+          "Mod7",
+          "Mod8",
+          "Mod9",
+          "Mod10",
+          "Mod11",
+          "Mod12",
+          "Mod13"
+        ],
+        "file": "lua/entities/acf_engine_maker.lua",
+        "source_line": 380
+      },
+      {
+        "class": "acf_gearbox_air",
+        "maker_function": "MakeACF_GearboxAIR",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id"
+        ],
+        "file": "lua/entities/acf_gearbox_air.lua",
+        "source_line": 133
+      },
+      {
+        "class": "acf_gearbox_auto",
+        "maker_function": "MakeACF_GearboxAuto",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Gear1",
+          "Gear2",
+          "Gear3",
+          "Gear4",
+          "Gear5",
+          "Gear6",
+          "Gear7",
+          "Gear8",
+          "Gear9",
+          "Gear0"
+        ],
+        "file": "lua/entities/acf_gearbox_auto.lua",
+        "source_line": 370
+      },
+      {
+        "class": "acf_gearbox_cvt",
+        "maker_function": "MakeACF_GearboxCVT",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Gear1",
+          "Gear2",
+          "Gear3",
+          "Gear4",
+          "Gear5",
+          "Gear6",
+          "Gear7",
+          "Gear8",
+          "Gear9",
+          "Gear0"
+        ],
+        "file": "lua/entities/acf_gearbox_cvt.lua",
+        "source_line": 338
+      },
+      {
+        "class": "acf_gearbox_manual",
+        "maker_function": "MakeACF_GearboxManual",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Gear1",
+          "Gear2",
+          "Gear3",
+          "Gear4",
+          "Gear5",
+          "Gear6",
+          "Gear7",
+          "Gear8",
+          "Gear9",
+          "Gear0"
+        ],
+        "file": "lua/entities/acf_gearbox_manual.lua",
+        "source_line": 225
+      },
+      {
+        "class": "acf_nos",
+        "maker_function": "MakeACF_Nos",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "TorqueAdd2"
+        ],
+        "file": "lua/entities/acf_nos.lua",
+        "source_line": 171
+      },
+      {
+        "class": "acf_rads",
+        "maker_function": "MakeACF_Rads",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id"
+        ],
+        "file": "lua/entities/acf_rads.lua",
+        "source_line": 132
+      },
+      {
+        "class": "acf_supercharger",
+        "maker_function": "MakeACF_Supercharger",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Mods1"
+        ],
+        "file": "lua/entities/acf_supercharger.lua",
+        "source_line": 171
+      },
+      {
+        "class": "acf_turbo",
+        "maker_function": "MakeACF_Turbo",
+        "args": [
+          "Pos",
+          "Angle",
+          "Id",
+          "Mods1",
+          "Mods2"
+        ],
+        "file": "lua/entities/acf_turbo.lua",
+        "source_line": 199
+      }
+    ],
+    "acf_engine_maker_mod14_mod15_registered": false
+  },
+  "counts": {
+    "engines": 24,
+    "engines_with_layout": 24,
+    "engines_with_displacement": 0,
+    "gearbox_definition_lines": 100,
+    "gearbox_unique_ids": 96,
+    "gearbox_by_family": {
+      "Cvt": 15,
+      "GearboxManual": 45,
+      "GearboxAir": 7,
+      "Automatic": 30,
+      "Gearbox": 3
+    },
+    "gearbox_duplicate_definitions": 4,
+    "rule_a_pairs": 69,
+    "rule_a_pairs_new_not_defined": 69,
+    "rule_b_pairs": 7,
+    "rule_b_pairs_new_not_defined": 7,
+    "class_rewrite_rules": 3,
+    "entity_class_registrations": 12
+  },
+  "notes": [
+    "Clone used: E:/GMODDS/research/cm (origin github.com/bouletmarc/ACF_CustomMod, HEAD d0f436d 'ACF Custom Mod - V1.3.7'). Local clone, no WebFetch used.",
+    "Engine layout and cylinders come only from the model path. No displacement field exists, so displacement_l is null for all 24 rows.",
+    "Names disagree with ids (e.g. 6.6-I6 named 5.9 L). Names were not used for any field.",
+    "cvt-custom.lua defines 15 CVT gearboxes, not 24 as the review states.",
+    "auto-gearbox.lua defines 4Gear-S-SA, 4Gear-S-LA, 6Gear-S-SA, 6Gear-S-LA twice each. The loader assigns MobilityTable[id] at each definition (acfloadercustom.lua:154-157), so the later definition is the one that remains loaded.",
+    "acf_gearbox_cvt.lua:250 reads List.MobilityCustom[Id].model with no nil check. The fixer's shortened ids are checked in new_defined_in_definitions.",
+    "cvt2.lua calls ACF_DefineGearbox. No function ACF_DefineGearbox is defined in the clone, so it is probably provided by stock ACF. Marked family Gearbox.",
+    "acf_engine_maker registers Mod1-Mod13 only (line 380). Mod14 and Mod15 are set on the entity (lines 274-275, 451-452) and are in the ACFCvars list (line 379), but not in the duplicator registration.",
+    "Fixer class rewrite old list (lines 215-216) has no acf_gearboxmanual entry. A dupe saved with that class is not rewritten by the fixer.",
+    "The fixer's L/T/ST rewrite (rule A) and air rewrite (rule B) produce post-fix ids that may not match any definition. See new_defined_in_definitions on each pair."
+  ]
+}

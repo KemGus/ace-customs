@@ -1,0 +1,2275 @@
+[
+  {
+    "id": "continental_avds_1790_2a",
+    "name": "Continental AVDS-1790-2A",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": 146.05,
+    "stroke_mm": 146.05,
+    "displacement_cc": 29361,
+    "power_kw": 560,
+    "power_rpm": 2400,
+    "torque_nm": 2370,
+    "torque_rpm": 1900,
+    "redline_rpm": null,
+    "dry_mass_kg": 2100,
+    "mass_includes": "dry (AVDS-1790-2A)",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "90 degree four-stroke V12"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "5.75 in (146.05 mm)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "5.75 in (146.05 mm)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "1791.7 cu in (29 361 cc)"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "750 hp (560 kW) at 2,400 rpm (gross)"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "1,750 lb-ft (2,370 N-m) at 1,900 rpm (gross)"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "4,700 lb (2,100 kg)"
+      }
+    ],
+    "notes": "Power/torque are GROSS ratings (net: 643 hp (479 kW) at 2,400 rpm; 1,575 lb-ft (2,135 N-m) at 1,750 rpm). Wikipedia only; primary Continental/TM not opened.",
+    "verify": {
+      "status": "partial",
+      "bad_fields": [
+        "power_kw/power_rpm",
+        "torque_nm/torque_rpm"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Wikipedia AV1790 spec table confirms 750 hp (560 kW), 1,750 lb-ft (2,370 N-m), 29 361 cc, 146.05 mm bore and stroke, 4,700 lb (2,100 kg), gross. Power and torque quotes are split across cells and the '(gross)' label comes from the column header, so those quoted strings are not verbatim. Tech '16:1' and 'DF-A, DF-1, DF-2' are verbatim."
+    },
+    "compression_ratio": 16,
+    "valves_per_cyl": null,
+    "fuel_delivery": null,
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": "DF-A, DF-1, DF-2",
+    "design_year": null,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "16:1"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://en.wikipedia.org/wiki/Continental_AV1790",
+        "quote": "DF-A, DF-1, DF-2"
+      }
+    ],
+    "tech_notes": "Wikipedia calls the diesel family \"Air Cooled, V-engine configuration, Diesel, Superturbocharged\". Valves, injection type, boost, intercooler, block material, design year not stated on the page; left null."
+  },
+  {
+    "id": "mtu_mb873_ka501",
+    "name": "MTU MB 873 Ka-501",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": 47700,
+    "power_kw": 1103,
+    "power_rpm": null,
+    "torque_nm": 4999,
+    "torque_rpm": 2000,
+    "redline_rpm": null,
+    "dry_mass_kg": null,
+    "mass_includes": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1979,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://grosswald.org/mtu-mb-873-ka-501-the-propulsion-powering-the-dominance-of-the-leopard-2-mbt",
+        "quote": "a 12-cylinder, twin-turbocharged diesel engine"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://grosswald.org/mtu-mb-873-ka-501-the-propulsion-powering-the-dominance-of-the-leopard-2-mbt",
+        "quote": "47.7-liter displacement"
+      },
+      {
+        "field": "power_kw",
+        "url": "https://grosswald.org/mtu-mb-873-ka-501-the-propulsion-powering-the-dominance-of-the-leopard-2-mbt",
+        "quote": "delivers 1,500 PS (1,103 kW)"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://grosswald.org/mtu-mb-873-ka-501-the-propulsion-powering-the-dominance-of-the-leopard-2-mbt",
+        "quote": "a torque output of 4,999 Nm at 2,000 RPM"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/List_of_MTU_Friedrichshafen_military_engines",
+        "quote": "Entered service in 1979. (Leopard 2 row, MB 873 Ka-501)"
+      }
+    ],
+    "notes": "LOW-QUALITY: torque comes from a blog (grosswald.org), uncorroborated. Bore/stroke, weight, dimensions, power rpm not found. Layout V is from general knowledge, not a source quote.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "bore_mm",
+        "stroke_mm",
+        "layout"
+      ],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "Power 1,103 kW, torque 4,999 Nm at 2,000 rpm and 47.7 L confirmed verbatim on grosswald.org (single blog, uncorroborated). Year 1979 confirmed: MTU list reads 'Entered service in 1979.' Layout V has no supporting quote. Bore and stroke are null; the displacement/bore/stroke rule applies to ICE rows, so rejected under it. Not a value error."
+    },
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": null,
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [],
+    "tech_notes": "Sources read (Wikipedia MTU military list, grosswald.org) say only \"12-cylinder, twin-turbocharged diesel\", 47.7 L, dry sump. Compression ratio, valves, injection, charge-air cooling, block material not stated anywhere read. Leopard 2 \"Entered service in 1979\" is the vehicle, not an engine design year, so design_year left null."
+  },
+  {
+    "id": "v92s2",
+    "name": "V-92S2 (as built in India)",
+    "class": "tank",
+    "fuel": "multifuel",
+    "aspiration": "turbo",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": 150,
+    "stroke_mm": 180,
+    "displacement_cc": null,
+    "power_kw": 735,
+    "power_rpm": 2000,
+    "torque_nm": 3923,
+    "torque_rpm": 1300,
+    "redline_rpm": null,
+    "dry_mass_kg": 1050,
+    "mass_includes": "unspecified ('Weight' on data sheet)",
+    "length_mm": 1466,
+    "width_mm": 896,
+    "height_mm": 902,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Multifuel 12 Cylinder \"V\" Type 60°Direct Injection Four Stroke, Water Cooled, Turbocharged Diesel Engine"
+      },
+      {
+        "field": "bore_mm/stroke_mm",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Bore/Stroke: 150/180 mm"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Rating: 735 KW 1000 hp @2000 RPM"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Max Torque: 400 kgfm @1300-1400 RPM"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Weight: 1050 KG"
+      },
+      {
+        "field": "length/width/height",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Engine Dimension: Length: 1466 mm / Width:896 mm / Height : 902 mm"
+      }
+    ],
+    "notes": "Indian DDP MoD data sheet. Torque given as 400 kgfm (=3923 N-m, my conversion x9.80665), range 1300-1400 rpm, lower end stored. Displacement not stated (150x180x12 would be ~38.2 L, not stored).",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "displacement_cc"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "ddpmod.gov.in verbatim for bore/stroke 150/180, 735 KW 1000 hp @2000 RPM, 400 kgfm @1300-1400 RPM, 1050 KG, dimensions, compression 14, fuel. The 3923 Nm is the researcher's x9.80665 conversion (allowed). Page states no displacement; rejected under the displacement rule. Tech fuel_delivery quote uses '60 deg' where the page reads '60°' (minor)."
+    },
+    "compression_ratio": 14,
+    "valves_per_cyl": null,
+    "fuel_delivery": "direct_diesel",
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": "Diesel (LSHF), Kerosene",
+    "design_year": null,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Compression Ratio - 14"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Multifuel 12 Cylinder \"V\" Type 60 deg Direct Injection Four Stroke, Water Cooled, Turbocharged Diesel Engine"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://www.ddpmod.gov.in/hi/node/8051",
+        "quote": "Fuel - Diesel (LSHF), Kerosene"
+      }
+    ],
+    "tech_notes": "Valves, boost, intercooler, block material, design year not on the DDP page. Wikipedia Kharkiv V-2 family (15:1 / 15.8:1) not used for this row."
+  },
+  {
+    "id": "rolls_royce_meteor_m120",
+    "name": "Rolls-Royce Meteor M120",
+    "class": "tank",
+    "fuel": "petrol",
+    "aspiration": "NA",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": 137,
+    "stroke_mm": 152,
+    "displacement_cc": 27022,
+    "power_kw": null,
+    "power_rpm": null,
+    "torque_nm": 1970,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 835.1,
+    "mass_includes": "dry",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1941,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "V12"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "5.4 in (137 mm)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "6 in (152 mm)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "27.022 litres (1648.96 ci)"
+      },
+      {
+        "field": "power (hp only; kW not stored)",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "Rolls-Royce Meteor M120 810 hp"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "1,450 lb⋅ft (1,970 N⋅m)"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "1,841 lb (835.1 kg)"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "1941–1964 (Production)"
+      }
+    ],
+    "notes": "Power: the source states only 810 hp for the M120 (the Output row \"550-810 bhp (410-600 kW)\" is the family range), so power_kw is null rather than a conversion. No rpm for power/torque in source. Wikipedia only.",
+    "verify": {
+      "status": "partial",
+      "bad_fields": [
+        "year"
+      ],
+      "tech_status": "partial",
+      "tech_bad_fields": [
+        "design_year",
+        "compression_ratio"
+      ],
+      "note": "Infobox confirmed verbatim: V12, 5.4 in (137 mm), 6 in (152 mm), 27.022 litres (1648.96 ci), 810 hp, 1,450 lb-ft (1,970 N-m), 1,841 lb (835.1 kg), SOHC 4v 48 valves. Year quote '1941-1964 (Production)' is not verbatim (infobox row is '1941–1964'). Compression '6:1-7:1' uses an en dash on the page. Design_year quote is the production range, not a first-run year. Boost 0 is inferred from supercharger removal, which the page does state."
+    },
+    "compression_ratio": "6:1-7:1",
+    "valves_per_cyl": 4,
+    "fuel_delivery": null,
+    "boost_bar_gauge": 0,
+    "intercooler": false,
+    "block_material": null,
+    "fuel_grade": "lower-octane pool petrol",
+    "design_year": 1941,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "6:1-7:1"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "SOHC 4v Per cylinder - 48 valves"
+      },
+      {
+        "field": "boost_bar_gauge",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "the Merlin supercharger, reduction gear and other equipment were removed from its crankshaft"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "lower-octane pool petrol"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Meteor",
+        "quote": "1941-1964 (infobox production)"
+      }
+    ],
+    "tech_notes": "Compression ratio is a range on the page. boost 0 and intercooler false are inferred from supercharger removal (and row aspiration NA). Fuel delivery and block material not stated."
+  },
+  {
+    "id": "maybach_hl230_p30",
+    "name": "Maybach HL 230 P30",
+    "class": "tank",
+    "fuel": "petrol",
+    "aspiration": "NA",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": 130,
+    "stroke_mm": 145,
+    "displacement_cc": 23095,
+    "power_kw": 510,
+    "power_rpm": 3000,
+    "torque_nm": 1850,
+    "torque_rpm": 2100,
+    "redline_rpm": null,
+    "dry_mass_kg": 1200,
+    "mass_includes": "dry",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "60° 23-litre V12 petrol engine"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "130 mm (5.1 in)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "145 mm (5.7 in)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "23.1 L (23,095 cc; 1,409.3 cu in)"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "700 PS (510 kW; 690 hp) at 3,000 rpm"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "Maximum torque is 1,850 N⋅m (1,360 ft⋅lb) at 2,100 rpm."
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "1,200 kg (2,600 lb)"
+      }
+    ],
+    "notes": "Dimensions 1,000 x 1,190 x 1,310 mm are in the source but axis order is unlabeled, so not stored. Wikipedia only. Year null: source only says \"Beginning on 3 November 1944, they were produced at the Richard I underground factory at Leitmeritz concentration camp\", which is one factory, not HL 230 introduction.",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "All quoted strings found verbatim on Wikipedia: 700 PS (510 kW; 690 hp) at 3,000 rpm, 1,850 N-m at 2,100 rpm, 23.1 L, 130/145 mm, 1,200 kg, compression 6.8:1, Solex carburettors, grey cast iron block."
+    },
+    "compression_ratio": 6.8,
+    "valves_per_cyl": null,
+    "fuel_delivery": "carburettor",
+    "boost_bar_gauge": 0,
+    "intercooler": false,
+    "block_material": "iron",
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "The compression ratio was 6.8:1."
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "Aspiration was provided by four twin-choke Solex type 52JFF carburettors."
+      },
+      {
+        "field": "block_material",
+        "url": "https://en.wikipedia.org/wiki/Maybach_HL_230",
+        "quote": "The crankcase and block of the HL230 were made of grey cast iron."
+      }
+    ],
+    "tech_notes": "boost 0 / intercooler false inferred from row aspiration NA and carburettor-only induction text. Valves per cylinder, octane, design year not stated (page only categorises it under 1940s engines)."
+  },
+  {
+    "id": "cummins_x15_605",
+    "name": "Cummins X15 Productivity 605 hp",
+    "class": "truck",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "I",
+    "cylinders": 6,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": null,
+    "power_kw": 450,
+    "power_rpm": null,
+    "torque_nm": 2779,
+    "torque_rpm": 1150,
+    "redline_rpm": 2000,
+    "dry_mass_kg": 1343,
+    "mass_includes": "engine dry, excl. aftertreatment (191 lb)",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 2020,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063393.pdf",
+        "quote": "NUMBER OF CYLINDERS ... 6"
+      },
+      {
+        "field": "power_kw",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063393.pdf",
+        "quote": "X15 605  605 (450 kW)            2050 @ 1150             2000"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063393.pdf",
+        "quote": "PEAK TORQUE 1650 - 2050 lb-ft  2237 - 2779 N-m; X15 605  605 (450 kW)  2050 @ 1150  2000"
+      },
+      {
+        "field": "redline_rpm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063393.pdf",
+        "quote": "GOVERNED SPEED 2000 - 2100 RPM; X15 605  605 (450 kW)  2050 @ 1150  2000"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063393.pdf",
+        "quote": "ENGINE (DRY)  2961 lb ... 1343 Kg"
+      },
+      {
+        "field": "year",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063393.pdf",
+        "quote": "2020 X15 Productivity Series ratings from 430-500 horsepower share common hardware"
+      }
+    ],
+    "notes": "Primary: Cummins X15 Productivity Series brochure (pdftotext; spec table columns are interleaved: 3152/2961/191 lb pair with 1430/1343/87 Kg, and 2961 lb x 0.4536 = 1343). 2050 lb-ft = 2779 N-m is the brochure range top and the X15 605 rating row. Power rpm not stated. Bore/stroke/displacement not in brochure, null.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "displacement_cc",
+        "bore_mm",
+        "stroke_mm",
+        "dry_mass_kg"
+      ],
+      "tech_status": "partial",
+      "tech_bad_fields": [
+        "fuel_delivery"
+      ],
+      "note": "Brochure 0063393 (pdftotext) confirms X15 605 605 (450 kW) 2050 @ 1150 2000, 2050 lb-ft = 2237-2779 N-m, 2000-2100 governed. Dry mass 2961 lb = 1343 kg and 6 cylinders sit in an interleaved table, so the label mapping is inferred. Displacement, bore and stroke are null, rejected under the displacement/bore/stroke rule. Tech: 'designed to replace the N14 in 2001' verbatim on Wikipedia; the common-rail quote is paraphrased on the page. XPI and VGT verbatim in brochure."
+    },
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": "common_rail",
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": 2001,
+    "tech_sources": [
+      {
+        "field": "fuel_delivery",
+        "url": "https://en.wikipedia.org/wiki/Cummins_X15",
+        "quote": "The ISX15 CM2250 and CM2350 switched to a common rail system, with a multi-piston pump feeding a high-pressure rail"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Cummins_X15",
+        "quote": "designed to replace the N14 in 2001"
+      }
+    ],
+    "tech_notes": "Cummins X15 Productivity brochure (mart.cummins.com 0063393) lists \"XPI Fuel System\" and \"VGT Turbocharger\" and says only \"a higher compression ratio\" without a number. The same Wikipedia page also says the Signature was released in Australia from 1998, so the lineage year is 1998-2001. Boost, intercooler, valves, block material not stated."
+  },
+  {
+    "id": "volvo_d13s540a",
+    "name": "Volvo D13S540A (Euro 6)",
+    "class": "truck",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "I",
+    "cylinders": 6,
+    "bore_mm": 131,
+    "stroke_mm": 158,
+    "displacement_cc": 12800,
+    "power_kw": 397,
+    "power_rpm": null,
+    "torque_nm": 2600,
+    "torque_rpm": null,
+    "redline_rpm": 2150,
+    "dry_mass_kg": 1105,
+    "mass_includes": "dry base engine, excl. aftertreatment (approx. 120 kg)",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "No. of cylinders 6"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Bore 131mm"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Stroke 158mm"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Displacement 12.8dm3"
+      },
+      {
+        "field": "power_kw",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Max power output at 1458-1700 rpm... 540 hp(397 kW)"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Max torque at 1000-1400 rpm... 2600Nm"
+      },
+      {
+        "field": "redline_rpm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Max revs 2150rpm"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Dry weight (base engine)... approx.1105 kg"
+      }
+    ],
+    "notes": "Primary: Volvo fact sheet v02 2025-06-16 (pdftotext, quotes match). Peak power at 1458-1700 rpm and peak torque at 1000-1400 rpm are ranges, rpm fields left null. Dry weight is \"approx.\" and excludes aftertreatment (\"approx.120 kg\").",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Volvo fact sheet (pdftotext) verbatim: 6 cylinders, bore 131 mm, stroke 158 mm, 12.8 dm3, 540 hp (397 kW) 1458-1700 rpm, 2600 Nm 1000-1400 rpm, max revs 2150, dry approx. 1105 kg, compression 18.0:1, four valves, common rail. Note: Wikipedia Volvo D13 family page gives 17:1; the row uses the S540A fact sheet value 18.0:1, which is the row's own primary source."
+    },
+    "compression_ratio": 18.0,
+    "valves_per_cyl": 4,
+    "fuel_delivery": "common_rail",
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": "iron",
+    "fuel_grade": null,
+    "design_year": 2005,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "Compression ratio.......18.0:1"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "four valves per cylinder and common rail fuel injection"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D13S540A_Eng_02_338836622.pdf",
+        "quote": "The D13 is equipped with common rail fuel injection"
+      },
+      {
+        "field": "block_material",
+        "url": "https://en.wikipedia.org/wiki/Volvo_D13",
+        "quote": "cast iron"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Volvo_D13",
+        "quote": "The first D13 models were introduced in 2005."
+      }
+    ],
+    "tech_notes": "Boost pressure and intercooler not stated in the Volvo fact sheet or Wikipedia (turbo is \"sliding nozzle variable geometry\")."
+  },
+  {
+    "id": "rolls_royce_merlin_61",
+    "name": "Rolls-Royce Merlin 61",
+    "class": "aircraft",
+    "fuel": "avgas",
+    "aspiration": "supercharged",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": 137.2,
+    "stroke_mm": 152.4,
+    "displacement_cc": 27000,
+    "power_kw": 1167,
+    "power_rpm": 3000,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 743.9,
+    "mass_includes": "dry",
+    "length_mm": 2253,
+    "width_mm": 782,
+    "height_mm": 1016,
+    "year": null,
+    "sources": [
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "5.4 in (137.2 mm)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "6.0 in (152.4 mm)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "1,649 cu in (27.0 L)"
+      },
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "Twelve cylinders consisting of high-carbon steel liners"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "1,565 hp (1,167 kW) at 3,000 rpm at 12,250 ft (3,730 m), MS gear)"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "1,640 lb (743.9 kg)"
+      },
+      {
+        "field": "length_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "88.7 in (225.3 cm)"
+      },
+      {
+        "field": "width_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "30.8 in (78.2 cm)"
+      },
+      {
+        "field": "height_mm",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "40 in (101.6 cm)"
+      }
+    ],
+    "notes": "Wikipedia \"Specifications (Merlin 61)\" re-read in full (earlier verifier fetch was truncated): bore, stroke, displacement, length, width, height, dry weight all verbatim; its Jane's/Lumsden sources not opened. Power = military power at 12,250 ft (MS gear); take-off 1,290 hp (960 kW) at 3,000 rpm. Year not stored. Torque not stated.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "torque_nm"
+      ],
+      "tech_status": "partial",
+      "tech_bad_fields": [
+        "intercooler"
+      ],
+      "note": "Wikipedia Merlin 61 confirmed verbatim: 1,649 cu in (27.0 L), 5.4 in (137.2 mm), 6.0 in (152.4 mm), 1,640 lb (743.9 kg), 88.7 x 30.8 x 40 in, 1,565 hp (1,167 kW) at 3,000 rpm at 12,250 ft (power quote is missing the ', MS gear)' text). No torque figure on the page; rejected under the torque rule. Tech: airpages 6.0 to 1 and S.U. float carburettor verbatim, 100 octane verbatim; intercooler quote is the airpages coolant line reworded ('Pressure liquid (70% water - 30% ethylene glycol...)')."
+    },
+    "compression_ratio": 6.0,
+    "valves_per_cyl": 4,
+    "fuel_delivery": "carburettor",
+    "boost_bar_gauge": 1.03,
+    "intercooler": true,
+    "block_material": "aluminium",
+    "fuel_grade": "100 octane",
+    "design_year": 1933,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://airpages.ru/eng/mt/merlin02.shtml",
+        "quote": "6.0 to 1"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "Two inlet and two exhaust poppet valves"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://airpages.ru/eng/mt/merlin02.shtml",
+        "quote": "S.U. Anti-G. Float Type"
+      },
+      {
+        "field": "boost_bar_gauge",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "+15 psi boost"
+      },
+      {
+        "field": "intercooler",
+        "url": "https://airpages.ru/eng/mt/merlin02.shtml",
+        "quote": "intercooler with its own coolant (70% water, 30% ethylene glycol DTD 344A)"
+      },
+      {
+        "field": "block_material",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "cast \"R.R.50\" aluminium alloy"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://airpages.ru/eng/mt/merlin02.shtml",
+        "quote": "100 octane"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Merlin",
+        "quote": "first run on 15 October 1933"
+      }
+    ],
+    "tech_notes": "boost: +15 psi = 1.034 bar gauge, converted; page gives it for the Merlin family; the 1946 manual rates power at 12 lb/sq in. Merlin 61 first production 2 March 1942; design_year is the lineage first-run year. Wikipedia \"100/130\" not stated; manual says 100 octane. Compression ratio and carburettor type are from the manual (S.U. carburettor, not Bendix-Stromberg)."
+  },
+  {
+    "id": "pw_r2800_32w",
+    "name": "Pratt & Whitney R-2800-32W",
+    "class": "aircraft",
+    "fuel": "avgas",
+    "aspiration": "supercharged",
+    "layout": "R",
+    "cylinders": 18,
+    "bore_mm": 146.05,
+    "stroke_mm": 152.4,
+    "displacement_cc": 45960,
+    "power_kw": 1715,
+    "power_rpm": 2800,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 1227,
+    "mass_includes": "dry",
+    "length_mm": 2451,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1939,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "18-cylinder air-cooled twin-row supercharged radial engine"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "5.75 in (146.05 mm)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "6 in (152.4 mm)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "2,804.5 in3 (45.96 L)"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "2,300 hp (1,715 kW) at 2,800 rpm, takeoff/military power at sea level"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "2,705 lb (1,227 kg)"
+      },
+      {
+        "field": "length_mm",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "96.50 in (2,451 mm)"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "Produced from 1939 to 1960"
+      }
+    ],
+    "notes": "Wikipedia (cites Navy SAC F4U-5, not opened). Power = takeoff/military at sea level; 1,900 hp at 2,600 rpm normal. Source gives diameter 53.00 in (1,346 mm), not stored as width/height. Year = start of R-2800 production.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "torque_nm"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Wikipedia verbatim: 18-cylinder, 5.75 in / 6 in, 2,804.5 in3 (45.96 L), 2,300 hp (1,715 kW) at 2,800 rpm, 2,705 lb (1,227 kg), 96.50 in, produced 1939-1960. No torque on the page; rejected under the torque rule. Page values are for the R-2800 family, as the row's tech_notes already say."
+    },
+    "compression_ratio": 6.75,
+    "valves_per_cyl": 2,
+    "fuel_delivery": "carburettor",
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": "115/145",
+    "design_year": 1939,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "6.75:1"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "Poppet, two valves per cylinder"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "One Bendix-Stromberg pressure carburetor."
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "115/145 octane gasoline"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_R-2800_Double_Wasp",
+        "quote": "Produced from 1939 to 1960"
+      }
+    ],
+    "tech_notes": "Page values are for the R-2800 family (first run 1937), not specifically the -32W. Boost figure, intercooler, crankcase material not stated; two-stage supercharger only."
+  },
+  {
+    "id": "lycoming_o360_a1a",
+    "name": "Lycoming O-360-A1A",
+    "class": "aircraft",
+    "fuel": "avgas",
+    "aspiration": "NA",
+    "layout": "B",
+    "cylinders": 4,
+    "bore_mm": 130,
+    "stroke_mm": 111,
+    "displacement_cc": 5900,
+    "power_kw": 130,
+    "power_rpm": 2700,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 117,
+    "mass_includes": "dry",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1955,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "Four-cylinder"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "5.125 in (130 mm)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "4.375 in (111 mm)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "361 cu in (5.9 L)"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "180 hp (130 kW) at 2700 rpm"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "258 lb (117 kg)"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "certified on 20 July 1955"
+      }
+    ],
+    "notes": "Wikipedia (cites FAA TCDS E-286 Rev 20, not opened; TCDS fetch failed). Year = certification date of A1A.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "torque_nm"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "All ten primary quotes verbatim on Wikipedia (four-cylinder, 130/111 mm, 361 cu in, 180 hp (130 kW) at 2700 rpm, 258 lb (117 kg), certified 20 July 1955, 8.5:1, carbureted, 91/96 avgas). No torque on the page; rejected under the torque rule."
+    },
+    "compression_ratio": 8.5,
+    "valves_per_cyl": null,
+    "fuel_delivery": "carburettor",
+    "boost_bar_gauge": 0,
+    "intercooler": false,
+    "block_material": null,
+    "fuel_grade": "91/96",
+    "design_year": 1955,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "8.5:1"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "O-360 carbureted series"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "91/96 avgas minimum grade"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Lycoming_O-360",
+        "quote": "certified on 20 July 1955"
+      }
+    ],
+    "tech_notes": "boost 0 / intercooler false inferred from row aspiration NA. Valves (O-320 page says \"Two overhead valves per cylinder\"; not stated for O-360 itself) and block material not stated."
+  },
+  {
+    "id": "yasa_400",
+    "name": "YASA 400 (axial-flux, car/hypercar class)",
+    "class": "electric",
+    "fuel": "electric",
+    "aspiration": "n/a",
+    "layout": "n/a",
+    "cylinders": null,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": null,
+    "power_kw": 165,
+    "power_rpm": null,
+    "torque_nm": 360,
+    "torque_rpm": null,
+    "redline_rpm": 7500,
+    "dry_mass_kg": 24,
+    "mass_includes": "motor only",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "power_continuous_kw": 50,
+    "power_peak_kw": 165,
+    "torque_continuous_nm": 250,
+    "sources": [
+      {
+        "field": "power_kw/power_peak_kw",
+        "url": "https://www.e-kart.fr/images/stories/technique/yasa/YASA-400-Product-Sheet.pdf",
+        "quote": "Peak Power @ 700 VDC @ 65C ... 165 kW"
+      },
+      {
+        "field": "power_continuous_kw",
+        "url": "https://www.e-kart.fr/images/stories/technique/yasa/YASA-400-Product-Sheet.pdf",
+        "quote": "Continuous Power ... 50 to 70 kW"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://www.e-kart.fr/images/stories/technique/yasa/YASA-400-Product-Sheet.pdf",
+        "quote": "Peak torque @ 450 ARMS @ 65C ... 360 Nm"
+      },
+      {
+        "field": "torque_continuous_nm",
+        "url": "https://www.e-kart.fr/images/stories/technique/yasa/YASA-400-Product-Sheet.pdf",
+        "quote": "Continuous Torque ... 250 Nm"
+      },
+      {
+        "field": "redline_rpm",
+        "url": "https://www.e-kart.fr/images/stories/technique/yasa/YASA-400-Product-Sheet.pdf",
+        "quote": "Speed ... 0 - 7500 rpm"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://www.e-kart.fr/images/stories/technique/yasa/YASA-400-Product-Sheet.pdf",
+        "quote": "Weight ... 24 kg"
+      }
+    ],
+    "notes": "Primary: YASA product sheet ID:22745 Rev 3 Aug 2015 (pdftotext; labels and values are in separate aligned columns, read in order: 360 Nm, 250 Nm, 90 kW, 165 kW, 50 to 70 kW, 0-7500 rpm, >95%, 24 kg). power_kw = peak at 700 VDC; peak at 400 VDC is 90 kW; continuous 50 to 70 kW (low end stored). Dimensions not on sheet.",
+    "verify": {
+      "status": "partial",
+      "bad_fields": [
+        "power_kw"
+      ],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "Electric, displacement not required. YASA product sheet (fetched with a browser user agent; plain curl got 403) contains 360 Nm, 250 Nm, 90 kW, 165 kW, 50 to 70 kW, 0-7500 rpm, 24 kg. Labels and values are in separate columns, so the label-to-value mapping is inferred from order; the quoted strings are not verbatim. 165 kW is the 700 VDC peak; 400 VDC peak is 90 kW."
+    }
+  },
+  {
+    "id": "crrc_tdriver_md31",
+    "name": "CRRC tDriver-MD31 (8-12 m bus motor)",
+    "class": "electric",
+    "fuel": "electric",
+    "aspiration": "n/a",
+    "layout": "n/a",
+    "cylinders": null,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": null,
+    "power_kw": 150,
+    "power_rpm": null,
+    "torque_nm": 2500,
+    "torque_rpm": null,
+    "redline_rpm": 2400,
+    "dry_mass_kg": 247,
+    "mass_includes": "motor (catalog 'Weight')",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "power_continuous_kw": 100,
+    "power_peak_kw": 150,
+    "torque_continuous_nm": 1057,
+    "diameter_mm": null,
+    "sources": [
+      {
+        "field": "power_continuous_kw",
+        "url": "https://www.crrcgc.cc/zcdden/t_power/transmission_assembly/tdriver-md31/index.html",
+        "quote": "Rating power（kW） 100"
+      },
+      {
+        "field": "power_peak_kw/power_kw",
+        "url": "https://www.crrcgc.cc/zcdden/t_power/transmission_assembly/tdriver-md31/index.html",
+        "quote": "Peak power（kW） 150"
+      },
+      {
+        "field": "torque_continuous_nm",
+        "url": "https://www.crrcgc.cc/zcdden/t_power/transmission_assembly/tdriver-md31/index.html",
+        "quote": "Rating torque（N.m） 1057"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://www.crrcgc.cc/zcdden/t_power/transmission_assembly/tdriver-md31/index.html",
+        "quote": "Peak torque（N.m） 2500"
+      },
+      {
+        "field": "redline_rpm",
+        "url": "https://www.crrcgc.cc/zcdden/t_power/transmission_assembly/tdriver-md31/index.html",
+        "quote": "Peak rotation speed（r/min） 2400"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://www.crrcgc.cc/zcdden/t_power/transmission_assembly/tdriver-md31/index.html",
+        "quote": "Weight（kg） 247"
+      }
+    ],
+    "notes": "Primary: CRRC catalog page. \"Rating power\" stored as continuous. The page row reads \"Dimensions | 460x400\" (diameter sign) without saying which axis is length, so no dimensions stored.",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "All six quoted values found on the CRRC catalog page: rating power 100 kW, peak power 150 kW, rating torque 1057 N.m, peak torque 2500 N.m, peak speed 2400 r/min, weight 247 kg. Electric, displacement not required."
+    }
+  },
+  {
+    "id": "honeywell_agt1500",
+    "name": "Honeywell AGT1500",
+    "class": "turbine",
+    "fuel": "multifuel",
+    "aspiration": "n/a",
+    "layout": "n/a",
+    "cylinders": null,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": null,
+    "power_kw": 1100,
+    "power_rpm": 3000,
+    "torque_nm": 3730,
+    "torque_rpm": 3000,
+    "redline_rpm": null,
+    "dry_mass_kg": 1100,
+    "mass_includes": "approximate engine weight, as stated",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1980,
+    "sources": [
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Honeywell_AGT1500",
+        "quote": "Engine output peaks at 1,500 hp (1,100 kW) ... which occurs at 3,000 rpm."
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://en.wikipedia.org/wiki/Honeywell_AGT1500",
+        "quote": "2,750 lb⋅ft (3,730 N⋅m) of torque at that peak"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Honeywell_AGT1500",
+        "quote": "The engine weighs approximately 2,500 lb (1,100 kg) and occupies a volume of 40 ft3 (1.1 m3),"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/Honeywell_AGT1500",
+        "quote": "Serial production of the AGT1500 began in 1980"
+      }
+    ],
+    "notes": "Wikipedia (cites Honeywell/Horan ASME paper, not opened). Peak figures at 3,000 rpm; continuous power not stated. Dimensions 63x40x28 in unlabeled so not stored. Year = serial production start.",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "Wikipedia verbatim: 1,500 hp (1,100 kW) at 3,000 rpm (with the torque clause between the two parts), 2,750 lb-ft (3,730 N-m) at that peak, approx. 2,500 lb (1,100 kg), serial production began 1980."
+    }
+  },
+  {
+    "id": "ge_t700_ge_700",
+    "name": "GE T700-GE-700",
+    "class": "turbine",
+    "fuel": "jet",
+    "aspiration": "n/a",
+    "layout": "n/a",
+    "cylinders": null,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": null,
+    "power_kw": 1210,
+    "power_rpm": null,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 198,
+    "mass_includes": "dry (T700-GE-700)",
+    "length_mm": 1200,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1978,
+    "sources": [
+      {
+        "field": "power_kw",
+        "url": "https://en.wikipedia.org/wiki/General_Electric_T700",
+        "quote": "The T700-GE-700 is rated at 1,622 shp (1,210 kW) intermediate power."
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/General_Electric_T700",
+        "quote": "437 lb (198 kg) (T700-GE-700)"
+      },
+      {
+        "field": "length_mm",
+        "url": "https://en.wikipedia.org/wiki/General_Electric_T700",
+        "quote": "47 in (1,200 mm) (T700-GE-700/701 series)"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/General_Electric_T700",
+        "quote": "went into production in 1978"
+      }
+    ],
+    "notes": "Wikipedia (cites FAA TCDS E8NE, archive fetch blocked, not opened). power = intermediate rating 1,622 shp; continuous and output rpm not found. Length applies to T700-GE-700/701 series.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "torque_nm"
+      ],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "Wikipedia verbatim: 1,622 shp (1,210 kW) intermediate power, 437 lb (198 kg), 47 in (1,200 mm), production 1978. No torque on the page; turbine rows still need torque under the torque rule; rejected."
+    }
+  },
+  {
+    "id": "volvo_d16k750",
+    "name": "Volvo D16K750 (Euro 6)",
+    "class": "truck",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "I",
+    "cylinders": 6,
+    "bore_mm": 144,
+    "stroke_mm": 165,
+    "displacement_cc": 16100,
+    "power_kw": 550,
+    "power_rpm": null,
+    "torque_nm": 3550,
+    "torque_rpm": null,
+    "redline_rpm": 2000,
+    "dry_mass_kg": 1472,
+    "mass_includes": "dry base engine, \"approx.\"",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "No. of cylinders... 6"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Bore... 144 mm"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Stroke... 165 mm"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Displacement... 16.1 dm3"
+      },
+      {
+        "field": "power_kw",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Max power output at 1600-1700 r/min... 750 hp (550 kW)"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Max torque at 950-1400 r/min... 3550 Nm"
+      },
+      {
+        "field": "redline_rpm",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Max revs... 2000 r/min"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Dry weight (base engine)... approx. 1472 kg"
+      }
+    ],
+    "notes": "Primary: Volvo fact sheet D16K750 EU6DS v06 2021-06-21 (pdftotext). Power at 1600-1700 r/min and torque at 950-1400 r/min are ranges, rpm fields null. Aftertreatment not in the stated mass.",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Volvo fact sheet D16K750 EU6DS (pdftotext) verbatim: 6 cylinders, bore 144 mm, stroke 165 mm, 16.1 dm3, 750 hp (550 kW) at 1600-1700 r/min, 3550 Nm at 950-1400 r/min, max 2000 r/min, dry approx. 1472 kg, compression 16.0:1, four valves per cylinder, common rail."
+    },
+    "compression_ratio": 16.0,
+    "valves_per_cyl": 4,
+    "fuel_delivery": "common_rail",
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "Compression ratio......16.0:1"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "overhead camshaft, four valves per cylinder"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/D16K750,%20EU6DS_Eng_06_313657624.pdf",
+        "quote": "The D16K750 is equipped with a common rail injection system"
+      }
+    ],
+    "tech_notes": "Boost, intercooler, block material, design year not found (Wikipedia Volvo_D16 page 404)."
+  },
+  {
+    "id": "deutz_tcd_12_0_l6",
+    "name": "DEUTZ TCD 12.0 L6",
+    "class": "truck",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "I",
+    "cylinders": 6,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": 12000,
+    "power_kw": 403,
+    "power_rpm": null,
+    "torque_nm": 2505,
+    "torque_rpm": null,
+    "redline_rpm": 2300,
+    "dry_mass_kg": 1005,
+    "mass_includes": "\"Weight (DIN 70020 Part 7A)\"; basis not stated as dry",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "No. of Cylinders 6"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "Displacement l 12.0"
+      },
+      {
+        "field": "power_kw",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "The TCD 12.0 L6 - With 300 up to 403 kW power output"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "POWERFUL / Up to 403 kW & 2505 Nm; Max. Torque 2505 (Nm), At Speed 1200 - 1400 (min-1)"
+      },
+      {
+        "field": "redline_rpm",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "Max. Nominal Speed min-1 2300"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "Weight (DIN 70020 Part 7A) kg 1005"
+      }
+    ],
+    "notes": "Primary: DEUTZ product data sheet (pdftotext; table labels and values are separated, read in order). Table row says 300 - 400 kW at 1700 - 2100 min-1 while the headline says up to 403 kW; headline stored, power_rpm null. Torque at 1200 - 1400 min-1 (range, torque_rpm null). redline_rpm = Max. Nominal Speed. Bore/stroke not on sheet.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "bore_mm",
+        "stroke_mm"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "DEUTZ data sheet (pdftotext) verbatim: 6 cylinders, displacement 12.0 l, up to 403 kW, 2505 Nm at 1200-1400 min-1, max nominal speed 2300, weight 1005 kg (DIN 70020 7A), turbocharger with charge air cooler. Bore and stroke are not on the sheet and are null; rejected under the displacement/bore/stroke rule."
+    },
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": null,
+    "boost_bar_gauge": null,
+    "intercooler": true,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [
+      {
+        "field": "intercooler",
+        "url": "https://deutz.com/fileadmin/user_upload/deutz_productdatasheet_tcd_12.0_l6.pdf",
+        "quote": "Aspiration: Turbocharger with charge air cooler"
+      }
+    ],
+    "tech_notes": "Datasheet gives no compression ratio, valves, injection type, boost, block material or year."
+  },
+  {
+    "id": "scania_dc13_540",
+    "name": "Scania DC13 540 kW (Heavy Industry)",
+    "class": "truck",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "I",
+    "cylinders": 6,
+    "bore_mm": 130,
+    "stroke_mm": 160,
+    "displacement_cc": 12700,
+    "power_kw": 540,
+    "power_rpm": 2100,
+    "torque_nm": 3175,
+    "torque_rpm": 1200,
+    "redline_rpm": null,
+    "dry_mass_kg": 1100,
+    "mass_includes": "\"Weight (dry)\"",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "No of cylinders 6 in-line"
+      },
+      {
+        "field": "bore_mm/stroke_mm",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Bore x stroke 130 x 160 mm"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Displacement 12.7 litres"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Rated power 540 kW/473 kW; Rated speed 2,100 rpm"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Max torque 3,175 Nm at 1,200 rpm"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Weight (dry) 1,100 kg"
+      }
+    ],
+    "notes": "Primary: Scania DC13 engine leaflet, Edition 03 (pdftotext). 540 kW is Maximum mode; 473 kW is NOx optimised mode. Dimension labels differ between the DC13 and DC13A leaflets so none stored.",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Scania DC13 leaflet (pdftotext) verbatim: 6 in-line, 130 x 160 mm, 12.7 litres, 540 kW (maximum mode) / 473 kW, 2,100 rpm, 3,175 Nm at 1,200 rpm, weight (dry) 1,100 kg, compression 19:1, XPI, turbocharged aftercooled. Design year 2007 verbatim on Wikipedia Scania AB."
+    },
+    "compression_ratio": 19,
+    "valves_per_cyl": null,
+    "fuel_delivery": "other: XPI extra-high-pressure injection",
+    "boost_bar_gauge": null,
+    "intercooler": true,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": 2007,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Compression ratio 19:1"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Extra high pressure fuel injection, XPI"
+      },
+      {
+        "field": "intercooler",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/dc13-engine-leaflet.pdf",
+        "quote": "Charging method Turbocharged, aftercooled"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Scania_AB",
+        "quote": "DC13/DI13 (Super 13) I6 12,742 cc (2007-)"
+      }
+    ],
+    "tech_notes": "design_year is first year of road-vehicle application per Wikipedia. Leaflet lists only \"Cast iron flywheel housing\"; block material not stated. Valves, boost not stated."
+  },
+  {
+    "id": "scania_di16_800",
+    "name": "Scania DI16 800 kW (Heavy Industry)",
+    "class": "truck",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "V",
+    "cylinders": 8,
+    "bore_mm": 130,
+    "stroke_mm": 154,
+    "displacement_cc": 16400,
+    "power_kw": 800,
+    "power_rpm": 2100,
+    "torque_nm": 3926,
+    "torque_rpm": 1800,
+    "redline_rpm": null,
+    "dry_mass_kg": 1425,
+    "mass_includes": "\"Weight (dry)\" approx.",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders/layout",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "No of cylinders 90 deg, V8"
+      },
+      {
+        "field": "bore_mm/stroke_mm",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Bore x stroke 130 x 154 mm"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Displacement 16.4 litres"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Rated power 800/588 kW; Rated speed 2,100 rpm"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Max torque 3,926 Nm at 1,800 rpm"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Weight (dry) approx. 1,425 kg"
+      }
+    ],
+    "notes": "Primary: Scania DI16 engine leaflet (pdftotext). 800 kW is Maximum mode; 588 kW NOx optimised mode. Turbocharged (leaflet also lists twin turbocharger installation).",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Scania DI16 leaflet (pdftotext) verbatim: 90 deg V8, 130 x 154 mm, 16.4 litres, 800 kW (maximum mode) at 2,100 rpm, 3,926 Nm at 1,800 rpm, approx. 1,425 kg, compression 16.7:1, unit injectors PDE, dual-circuit charge air cooling. Design year 2010 verbatim on Wikipedia Scania AB."
+    },
+    "compression_ratio": 16.7,
+    "valves_per_cyl": null,
+    "fuel_delivery": "other: unit injectors (PDE)",
+    "boost_bar_gauge": null,
+    "intercooler": true,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": 2010,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Compression ratio 16.7:1"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Injection system Unit injectors, PDE"
+      },
+      {
+        "field": "intercooler",
+        "url": "https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/eurosatory-2026/di16-engine-leaflet.pdf",
+        "quote": "Intake system Charge air cooling, dual circuit"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Scania_AB",
+        "quote": "DC16/DI16 V8 16,353 cc (2010-)"
+      }
+    ],
+    "tech_notes": "design_year is first road-vehicle application year per Wikipedia. Twin turbo per leaflet (\"Twin turbocharger installation\"). Valves, boost, block material not stated."
+  },
+  {
+    "id": "rotax_916_isc",
+    "name": "Rotax 916 iS/iSc (160 hp)",
+    "class": "aircraft",
+    "fuel": "petrol",
+    "aspiration": "turbo",
+    "layout": null,
+    "cylinders": 4,
+    "bore_mm": 84.0,
+    "stroke_mm": 61.0,
+    "displacement_cc": 1352,
+    "power_kw": 117,
+    "power_rpm": 5800,
+    "torque_nm": 193,
+    "torque_rpm": 5800,
+    "redline_rpm": null,
+    "dry_mass_kg": 85.8,
+    "mass_includes": "engine with propeller speed reduction gearbox i = 2,54 with overload clutch, turbocharger, intercooler, exhaust system (catalog \"Weight\"; not labelled dry)",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "Four-stroke piston engine with four liquid and air-cooled cylinders"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "BORE 84.0 mm"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "STROKE 61.0 mm"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "DISPLACEMENT 1,352 cm3"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "117 kW; 160 hp 5,800 1/min"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "TORQUE 193 Nm 142 ft lb 5,800 1/min"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "Engine with propeller speed reduction gearbox i = 2,54 with overload clutch, turbocharger, intercooler, exhaust system 85.8 kg"
+      }
+    ],
+    "notes": "Primary: BRP-Rotax 916 iS/c product folder (pdftotext, 2023). Continuous: 101 kW and 175 Nm at 5,500 1/min. Layout not stated in the folder so null. Fuel per folder: leaded, unleaded, AVGAS 100LL, Ethanol 10. class set below.",
+    "verify": {
+      "status": "confirmed",
+      "bad_fields": [],
+      "tech_status": "partial",
+      "tech_bad_fields": [
+        "fuel_delivery",
+        "fuel_grade"
+      ],
+      "note": "Rotax 916 iS/iSc folder (pdftotext) confirms 84.0 / 61.0 mm, 1,352 cm3, 117 kW (160 hp) at 5,800 1/min, 193 Nm at 5,800 1/min, 85.8 kg, intercooler, MON 85 / RON 95 / AKI 91, leaded / unleaded / AVGAS 100LL / Ethanol 10. The mass quote is split across table cells. The fuel-injection quote was not found verbatim in the text read. Design year 2023 verbatim on Wikipedia Rotax 912."
+    },
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": "other: electronic fuel injection (type not stated)",
+    "boost_bar_gauge": null,
+    "intercooler": true,
+    "block_material": null,
+    "fuel_grade": "min. MON 85 / RON 95 / AKI 91; leaded, unleaded, AVGAS 100LL, Ethanol 10",
+    "design_year": 2023,
+    "tech_sources": [
+      {
+        "field": "fuel_delivery",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "Redundant electronic fuel injection and ignition, eco mode"
+      },
+      {
+        "field": "intercooler",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "Intercooler"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://www.flyrotax.com/assets/files/products/Rotax-916iSc-Product_Folder.pdf",
+        "quote": "min. MON 85 RON 95 min. AKI 91 ... leaded, unleaded, AVGAS 100LL, Ethanol 10"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Rotax_912",
+        "quote": "the 120 kW (160 hp) Rotax 916 iS was announced in March 2023"
+      }
+    ],
+    "tech_notes": "Brochure gives no compression ratio, valves, boost number or crankcase material. 912-family lineage dates to 1984 (not used)."
+  },
+  {
+    "id": "v2_34",
+    "name": "Kharkiv V-2-34 (T-34)",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "NA",
+    "layout": "V",
+    "cylinders": 12,
+    "bore_mm": 150,
+    "stroke_mm": 180,
+    "displacement_cc": 38800,
+    "power_kw": 370,
+    "power_rpm": 1800,
+    "torque_nm": 2157,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 1000,
+    "mass_includes": "family infobox",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1939,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "V-12, 60 degree"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "150 mm (5.9 in)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "180 mm (7.1 in) left group; 186 mm (7.3 in) right group"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "38.8 L (2,370 cu in)"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "500 hp (370 kW) @ 1,800 rpm (V-2-34)"
+      },
+      {
+        "field": "torque_nm",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "220 kgf.m (2,157 N.m) (family infobox)"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "1,000 kg (2,210 lb) (family infobox)"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "Serial production began September 1, 1939"
+      }
+    ],
+    "notes": "Stroke differs per bank (180 / 186 mm); 180 mm used, so bore x stroke x 12 will not reproduce 38.8 L exactly. Torque is family infobox, rpm not stated. Aspiration NA assumed: page mentions no supercharger for V-2-34 (supercharged V-2SN is a separate variant). Dimensions not stated.",
+    "compression_ratio": "15:1 right bank / 15.8:1 left bank",
+    "valves_per_cyl": 4,
+    "fuel_delivery": "direct_diesel",
+    "boost_bar_gauge": 0,
+    "intercooler": false,
+    "block_material": "aluminium",
+    "fuel_grade": null,
+    "design_year": 1939,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "15:1 right bank; 15.8:1 left bank"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "four valves per cylinder, opened by bucket-style followers"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "direct fuel injection"
+      },
+      {
+        "field": "block_material",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "was made of aluminium"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Kharkiv_model_V-2",
+        "quote": "V-2-34 listed 1939; serial production began September 1, 1939"
+      }
+    ],
+    "tech_notes": "Base V-2 is listed as 1937 on the same page. boost 0 / intercooler false inferred (no supercharger mentioned). fuel_grade not stated.",
+    "verify": {
+      "status": "partial",
+      "bad_fields": [
+        "torque_nm",
+        "dry_mass_kg"
+      ],
+      "tech_status": "partial",
+      "tech_bad_fields": [
+        "compression_ratio",
+        "valves_per_cyl",
+        "design_year"
+      ],
+      "note": "Wikipedia Kharkiv V-2 page supports bore 150 mm, 180 mm left bank, 38.8 L, 500 hp (370 kW) at 1,800 rpm, 220 kgf-m (2,157 N-m) and 1,000 kg, but these are family infobox values and the wording differs from the row quotes (e.g. '2,210 lb (1,000 kg)'). Compression, valves and first-production wording are reworded on the page; values match."
+    }
+  },
+  {
+    "id": "detroit_8v71t",
+    "name": "Detroit Diesel 8V-71T (M109)",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "V",
+    "cylinders": 8,
+    "bore_mm": 108,
+    "stroke_mm": 127,
+    "displacement_cc": 9300,
+    "power_kw": 261,
+    "power_rpm": null,
+    "torque_nm": 1308,
+    "torque_rpm": 1600,
+    "redline_rpm": null,
+    "dry_mass_kg": 1132,
+    "mass_includes": "per Wikipedia table (8V-71T)",
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "V-8"
+      },
+      {
+        "field": "bore_mm/stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "4+1/4 in x 5 in (108 mm x 127 mm)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "9.3 L (568 cu in)"
+      },
+      {
+        "field": "power_kw",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "350 hp (261 kW) (8V-71T)"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "965 lb-ft (1,308 N-m) at 1600 rpm (8V-71T)"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "2,495 lb (1,132 kg) (8V-71T)"
+      }
+    ],
+    "notes": "Two-stroke, uniflow scavenged, Roots blower plus turbo on the T. Power rpm not stated for the T (8V-71 NA is 2100 rpm). Dimensions given only for NA 8V-71 (47 x 39 x 51 in) so left null. Used in the M109 per image caption. Class \"tank\" is loose: M109 is a self-propelled howitzer.",
+    "compression_ratio": 17.0,
+    "valves_per_cyl": null,
+    "fuel_delivery": "other: unit_injector",
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": "iron",
+    "fuel_grade": null,
+    "design_year": 1938,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "17.0:1 (Turbo)"
+      },
+      {
+        "field": "fuel_delivery",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "Unit fuel injection"
+      },
+      {
+        "field": "block_material",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "Cast iron"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Detroit_Diesel_Series_71",
+        "quote": "production running 1938-1995"
+      }
+    ],
+    "tech_notes": "Compression, block material and injection are series-wide statements on the page. Valves: \"either two or four valves per cylinder\", not model-specific, so null. Blower boost has no number; intercooler not mentioned for the 8V-71T. The page says the V-type \"first appeared in 1957\" (citation needed); 1938 is the Series 71 start.",
+    "verify": {
+      "status": "partial",
+      "bad_fields": [
+        "bore_mm",
+        "stroke_mm",
+        "power_kw",
+        "torque_nm",
+        "dry_mass_kg"
+      ],
+      "tech_status": "partial",
+      "tech_bad_fields": [
+        "design_year"
+      ],
+      "note": "Series 71 Wikipedia page supports 4 1/4 x 5 in (108 x 127 mm), 9.3 L, 350 hp (261 kW), 965 lb-ft (1,308 N-m) at 1600 rpm, 2,495 lb (1,132 kg) for the 8V-71T, but the row quotes add a '(8V-71T)' label the page does not use in those cells. Compression 17.0:1 (Turbo), unit injection and cast iron block are verbatim. 'production running 1938-1995' is paraphrased; page reads 'Production 1938–1995'."
+    }
+  },
+  {
+    "id": "leyland_l60",
+    "name": "Leyland L60 (Chieftain, Mk 4A)",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "supercharged",
+    "layout": "opposed-piston",
+    "cylinders": 6,
+    "bore_mm": 117.5,
+    "stroke_mm": 146.1,
+    "displacement_cc": 19000,
+    "power_kw": 480,
+    "power_rpm": 2100,
+    "torque_nm": 1980,
+    "torque_rpm": 1320,
+    "redline_rpm": null,
+    "dry_mass_kg": null,
+    "mass_includes": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": 1965,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "Six-cylinder, twelve-piston opposed-piston engine"
+      },
+      {
+        "field": "bore_mm",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "117.5 mm (4.63 in)"
+      },
+      {
+        "field": "stroke_mm",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "146.1 mm (5.75 in)"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "19 litres (1,200 cu in)"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "650 brake horsepower (480 kW) at 2,100 rpm (L60 No.4, Mk 4A)"
+      },
+      {
+        "field": "torque_nm/torque_rpm",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "1,460 lb.ft (1,980 N.m) at 1,320 rpm (L60 No.4, Mk 4A)"
+      },
+      {
+        "field": "year",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "Mark 4A, first production variant, January 1965"
+      }
+    ],
+    "notes": "Opposed-piston two-stroke, 12 pistons in 6 cylinders; stroke is per piston. Later marks reached 750 bhp (560 kW). Dry mass, dimensions, redline not on the page. Aspiration \"supercharged\" = Roots scavenge blower, no turbo.",
+    "compression_ratio": 16,
+    "valves_per_cyl": 0,
+    "fuel_delivery": null,
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": "any fuel of sufficient calorific value and low enough viscosity (multi-fuel)",
+    "design_year": 1965,
+    "tech_sources": [
+      {
+        "field": "compression_ratio",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "16:1"
+      },
+      {
+        "field": "valves_per_cyl",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "Valveless"
+      },
+      {
+        "field": "fuel_grade",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "would run without preparation on any fuel, or combination of fuels, of sufficient calorific value and low enough viscosity to pass through the injectors"
+      },
+      {
+        "field": "design_year",
+        "url": "https://en.wikipedia.org/wiki/Leyland_L60",
+        "quote": "Mark 4A, first production variant, January 1965"
+      }
+    ],
+    "tech_notes": "Injection type, scavenge-blower boost, intercooler, block material not stated. Engine was designed in the late 1950s per other sources (not quoted).",
+    "verify": {
+      "status": "partial",
+      "bad_fields": [
+        "torque_nm/torque_rpm"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Wikipedia infobox verbatim for bore 117.5 mm, stroke 146.1 mm, 19 litres, 650 bhp (480 kW) at 2,100 rpm, 16:1, Valveless, and Mk 4A January 1965. Torque is supported (1,460 lb-ft / 1,980 N-m at 1,320 rpm) but the page uses the dot operator, not a period, so the quote is not verbatim. Multi-fuel quote found (about 150 characters)."
+    }
+  },
+  {
+    "id": "cummins_vta903_t600",
+    "name": "Cummins VTA903-T600 (V903 family)",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": "V",
+    "cylinders": 8,
+    "bore_mm": 140,
+    "stroke_mm": 121,
+    "displacement_cc": 14800,
+    "power_kw": 448,
+    "power_rpm": 2600,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": 1171,
+    "mass_includes": "dry (Cummins bulletin 5600645)",
+    "length_mm": 1435,
+    "width_mm": 892,
+    "height_mm": 980,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "90 V-8, 4-stroke diesel"
+      },
+      {
+        "field": "bore_mm/stroke_mm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Bore and Stroke 5.5 in x 4.75 in / 140 mm x 121 mm"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "903 cubic in3 / 14.8L"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "VTA903-T600 448 kW (600 BHP table row; rpm column 2600, text layout garbled)"
+      },
+      {
+        "field": "dry_mass_kg",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Weight (Dry) 2580 lb / 1171 kg"
+      },
+      {
+        "field": "length_mm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Overall Length 56.5 in / 1435 mm"
+      },
+      {
+        "field": "width_mm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Overall Width 35.1 in / 892 mm"
+      },
+      {
+        "field": "height_mm",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Overall Height 38.6 in / 980 mm"
+      }
+    ],
+    "notes": "Current Cummins bulletin (rev. 9/24) for the V903 family used in the Bradley; the 1960s VT-903 is not documented there. Power table was extracted by pdftotext with interleaved columns: kW 392/448/504/567 map to 525/600/675/760 bhp, T600 at 2600 rpm. Torque not given. Year not stated.",
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": "other: electronic compact pump - step timing control unit injection",
+    "boost_bar_gauge": null,
+    "intercooler": true,
+    "block_material": "iron",
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [
+      {
+        "field": "fuel_delivery",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Cummins electronically controlled compact pump - step timing control unit injection"
+      },
+      {
+        "field": "intercooler",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Aspiration Turbocharged and Aftercooled"
+      },
+      {
+        "field": "block_material",
+        "url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0063416.pdf",
+        "quote": "Grey cast iron block and heads"
+      }
+    ],
+    "tech_notes": "Compression ratio: only a tractor-listing figure (15.5:1) seen in search snippets, not read from a page, so null. Boost, valves, octane, design year not stated.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "torque_nm",
+        "power_kw"
+      ],
+      "tech_status": "confirmed",
+      "tech_bad_fields": [],
+      "note": "Cummins bulletin 5600645 Rev. 9/24 (pdftotext) confirms 90 V-8 4-stroke, 140 x 121 mm, 903 cu in / 14.8 L, 2580 lb / 1171 kg, 1435 x 892 x 980 mm, turbocharged and aftercooled, grey cast iron block. Power 448 kW pairs with 600 BHP at 2600 rpm only by column order in a garbled table; the row quote is not verbatim. No torque on the sheet; rejected under the torque rule."
+    }
+  },
+  {
+    "id": "mtu_mb838_cam500",
+    "name": "MTU MB 838 CaM 500 (Leopard 1)",
+    "class": "tank",
+    "fuel": "multifuel",
+    "aspiration": "supercharged",
+    "layout": "V",
+    "cylinders": 10,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": 37400,
+    "power_kw": 610,
+    "power_rpm": 2200,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": null,
+    "mass_includes": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://en.wikipedia.org/wiki/Leopard_1",
+        "quote": "ten-cylinder, four-stroke engine in a V-90 configuration"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Leopard_1",
+        "quote": "37.4 litre"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://en.wikipedia.org/wiki/Leopard_1",
+        "quote": "830 PS (820 hp; 610 kW) at 2,200 RPM"
+      },
+      {
+        "field": "fuel",
+        "url": "https://en.wikipedia.org/wiki/Leopard_1",
+        "quote": "multi-fuel capability"
+      }
+    ],
+    "notes": "Aspiration: page says \"supercharged diesel\"; type (mechanical vs turbo) not stated. Torque, bore, stroke, mass, dimensions not found on any page read (a dealer listing seen only in a search summary gave 165/175 mm and 1930 kg; unverified, left null). Tank in service from 1965; engine year not stated.",
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": null,
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [],
+    "tech_notes": "No tech data found on pages read.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "bore_mm",
+        "stroke_mm",
+        "torque_nm"
+      ],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "Wikipedia Leopard 1 verifies 37.4 litre, 830 PS (820 hp; 610 kW) at 2,200 RPM, multi-fuel capability and 'supercharged diesel'. Cylinder quote is reworded ('in the V-90 configuration'). Bore, stroke and torque not found on any page; rejected under the displacement/bore/stroke and torque rules."
+    }
+  },
+  {
+    "id": "mitsubishi_10zf22wt",
+    "name": "Mitsubishi 10ZF22WT (Type 74)",
+    "class": "tank",
+    "fuel": "diesel",
+    "aspiration": "turbo",
+    "layout": null,
+    "cylinders": 10,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "displacement_cc": 21500,
+    "power_kw": 535,
+    "power_rpm": 2200,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "redline_rpm": null,
+    "dry_mass_kg": null,
+    "mass_includes": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "year": null,
+    "sources": [
+      {
+        "field": "cylinders",
+        "url": "https://www.valka.cz/topic/view/660",
+        "quote": "number of cylinders: 10"
+      },
+      {
+        "field": "displacement_cc",
+        "url": "https://en.wikipedia.org/wiki/Type_74_tank",
+        "quote": "Mitsubishi 10ZF Model 21 ... 21.5 L"
+      },
+      {
+        "field": "power_kw/power_rpm",
+        "url": "https://www.valka.cz/topic/view/660",
+        "quote": "535 kW at 2200 rpm; 717.4 bhp at 2200 rpm"
+      }
+    ],
+    "notes": "Two-stroke, air-cooled (valka.cz: \"air-cooled diesel engine\"; Wikipedia: \"10-cylinder two-stroke cycle diesel engine\", 750 hp (560 kW)). Model naming differs between sources (Model 21 vs 10ZF22WT). Aspiration \"turbo\" inferred from the WT suffix, not stated on any page read; unverified. Bore, stroke, torque, mass, layout not found.",
+    "compression_ratio": null,
+    "valves_per_cyl": null,
+    "fuel_delivery": null,
+    "boost_bar_gauge": null,
+    "intercooler": null,
+    "block_material": null,
+    "fuel_grade": null,
+    "design_year": null,
+    "tech_sources": [],
+    "tech_notes": "No tech data found on pages read.",
+    "verify": {
+      "status": "rejected",
+      "bad_fields": [
+        "bore_mm",
+        "stroke_mm",
+        "torque_nm",
+        "aspiration"
+      ],
+      "tech_status": "none",
+      "tech_bad_fields": [],
+      "note": "valka.cz summary confirms 10-cylinder air-cooled diesel rated 535 kW at 2,200 rpm (exact row quote not found verbatim). Wikipedia Type 74 infobox confirms 'Mitsubishi 10ZF Model 21 ... 21.5 L' and 750 hp (560 kW). 'Turbo' is not stated on either page, so aspiration is unsupported. Bore, stroke and torque not found; rejected under the displacement/bore/stroke and torque rules."
+    }
+  }
+]

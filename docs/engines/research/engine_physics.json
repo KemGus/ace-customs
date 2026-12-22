@@ -1,0 +1,964 @@
+{
+ "figures": [
+  {
+   "id": "bmep_relation",
+   "topic": "1_bmep",
+   "item": "mep (= bmep when brake fuel conversion efficiency is used) in terms of eta_f, eta_v, rho_a,i, Q_HV, F/A",
+   "value": "mep = eta_f * eta_v * rho_a,i * Q_HV * (F/A)",
+   "unit": "relation",
+   "conditions": "4-stroke derivation of Heywood Sec 2.14 as taught in Rose-Hulman ME410 Day 5. Greek symbols were lost in PDF text extraction, read as eta_f, eta_v, rho_a,i. No (1+F/A) divisor appears in this source. Use brake eta_f for bmep, indicated for imep.",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "mep = f v a,i QHV (F / A)"
+  },
+  {
+   "id": "power_relation",
+   "topic": "1_bmep",
+   "item": "Power from the same chain",
+   "value": "P = eta_f * eta_v * rho_a,i * Vd * N * Q_HV * (F/A) / nR",
+   "unit": "relation",
+   "conditions": "nR = 2 for 4-stroke",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "P = f v a,i Vd NQHV (F / A)  ...  (nR is 2 for 4-stroke.)"
+  },
+  {
+   "id": "torque_relation",
+   "topic": "1_bmep",
+   "item": "Torque from the same chain (4-stroke)",
+   "value": "T = eta_f * eta_v * rho_a,i * Vd * Q_HV * (F/A) / 4",
+   "unit": "relation",
+   "conditions": "source obtains it by dividing P by 2N (as extracted; strictly 2 pi N)",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "T = f v a,i Vd QHV (F / A)   4"
+  },
+  {
+   "id": "specific_power",
+   "topic": "1_bmep",
+   "item": "Power per piston area vs mean piston speed",
+   "value": "P/Ap = (1/4) * eta_f * eta_v * rho_a,i * Q_HV * (F/A) * Sp = (1/4) * mep * Sp",
+   "unit": "relation",
+   "conditions": "4-stroke; Sp = 2 L N mean piston speed. This is the link from rated mean piston speed to power.",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "P/Ap = f v a,i QHV (F / A) Sp = 1/4 mep Sp"
+  },
+  {
+   "id": "bmep_def",
+   "topic": "1_bmep",
+   "item": "BMEP definition",
+   "value": "BMEP = Pb / (VD * N / nR)",
+   "unit": "relation",
+   "conditions": "nR = 1 two-stroke, 2 four-stroke",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec2/",
+   "quote": "VD = Engine displacement; R = 1 for two-stroke engine; 2 for four-stroke engine"
+  },
+  {
+   "id": "levers_for_mep",
+   "topic": "1_bmep",
+   "item": "Qualitative levers for high mep",
+   "value": "list",
+   "unit": null,
+   "conditions": "Source notes the variables are not independent, e.g. eta_f depends on F/A",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "For high power, torque, mep, and specific power we need high fuel conversion efficiency; high volumetric efficiency; high inlet air density (hence supercharging and turbocharging); Max possible F/A; High mean piston speed"
+  },
+  {
+   "id": "bmep_typmax_motorbike_engine",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Motorbike engine",
+   "value": 1.2,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Motorbike engine: 1.2 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_race_car_na_f1",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Race car NA F1",
+   "value": 1.6,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Race car NA F1: 1.6 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_passenger_car_na_otto",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Passenger car NA Otto",
+   "value": 1.3,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Passenger car NA Otto: 1.3 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_passenger_car_turbo_otto",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Passenger car turbo Otto",
+   "value": 2.2,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Passenger car turbo Otto: 2.2 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_passenger_car_turbo_diesel",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Passenger car turbo Diesel",
+   "value": 2.0,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Passenger car turbo Diesel: 2.0 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_lorry_turbo_diesel",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Lorry turbo Diesel",
+   "value": 2.4,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Lorry turbo Diesel: 2.4 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_high_speed_industrial_diesel",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: High-speed industrial Diesel",
+   "value": 2.8,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "High-speed industrial Diesel: 2.8 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_medium_speed_industrial_diesel",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Medium-speed industrial Diesel",
+   "value": 2.5,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Medium-speed industrial Diesel: 2.5 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_typmax_low_speed_two_stroke_diesel",
+   "topic": "1_bmep",
+   "item": "Typical max BMEP: Low-speed two-stroke Diesel",
+   "value": 1.5,
+   "unit": "MPa",
+   "conditions": "Wikipedia article table 'typical max BMEP' (secondary source); use to sanity check model output",
+   "url": "https://en.wikipedia.org/wiki/Brake_mean_effective_pressure",
+   "quote": "Low-speed two-stroke Diesel: 1.5 MPa (table row as read)"
+  },
+  {
+   "id": "bmep_mit_ranges",
+   "topic": "1_bmep",
+   "item": "Typical BMEP, SI vs diesel",
+   "value": "SI NA 10-15; turbo 15-25 (diesel NA ~10; turbo 15-25)",
+   "unit": "bar",
+   "conditions": "MIT 2.61 lecture 15; table layout garbled in text extraction so the pairing of the Diesel column is approximate",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec15/",
+   "quote": "BMEP 10-15 bar  10 bar;  Naturally aspirated: ... Turbo: 15-25 bar 15-25 bar"
+  },
+  {
+   "id": "otto_ideal",
+   "topic": "2_eta_f",
+   "item": "Ideal Otto cycle efficiency",
+   "value": "eta = 1 - 1/r^(gamma-1)",
+   "unit": "relation",
+   "conditions": "r = compression ratio, gamma = specific heat ratio",
+   "url": "https://en.wikipedia.org/wiki/Diesel_cycle",
+   "quote": "\\eta _{otto,th}=1-{\\frac {1}{r^{\\gamma -1}}}"
+  },
+  {
+   "id": "diesel_ideal",
+   "topic": "2_eta_f",
+   "item": "Ideal Diesel cycle efficiency",
+   "value": "eta = 1 - (1/r^(gamma-1)) * ((alpha^gamma - 1)/(gamma*(alpha - 1)))",
+   "unit": "relation",
+   "conditions": "alpha = cut-off ratio V3/V2",
+   "url": "https://en.wikipedia.org/wiki/Diesel_cycle",
+   "quote": "\\eta _{th}=1-{\\frac {1}{r^{\\gamma -1}}}\\left({\\frac {\\alpha ^{\\gamma }-1}{\\gamma (\\alpha -1)}}\\right)"
+  },
+  {
+   "id": "otto_vs_diesel_same_r",
+   "topic": "2_eta_f",
+   "item": "Otto vs Diesel at same r",
+   "value": "Otto higher",
+   "unit": "qualitative",
+   "conditions": "Same compression ratio, ideal",
+   "url": "https://en.wikipedia.org/wiki/Diesel_cycle",
+   "quote": "for a given compression ratio (r), the ideal Otto cycle will be more efficient"
+  },
+  {
+   "id": "real_over_ideal_si",
+   "topic": "2_eta_f",
+   "item": "Actual SI indicated efficiency / air-standard Otto efficiency",
+   "value": "0.85",
+   "unit": "ratio",
+   "conditions": "SI four-stroke, over a large range of operating variables",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "(nt)actual = 0.85 (nt)OTTO   (3-32)  ... correct to within a few percent"
+  },
+  {
+   "id": "real_over_fuelair_si",
+   "topic": "2_eta_f",
+   "item": "Max actual indicated eta_f / fuel-air-cycle eta_f",
+   "value": "0.85",
+   "unit": "ratio",
+   "conditions": "Heywood Ch5 summary (MIT 2.61 lecture 6). Fuel-air cycle, not air-standard",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec6/",
+   "quote": "The maximum indicated fuel conversion efficiency of an actual engine is about 0.85 times the efficiency of the equivalent fuel-air cycle."
+  },
+  {
+   "id": "diesel_real_over_ideal",
+   "topic": "2_eta_f",
+   "item": "Large diesel eta_f vs ideal",
+   "value": "eta_f ~0.55, about 98% of ideal",
+   "unit": "-",
+   "conditions": "Large slow diesels (MIT 2.61 lec 15)",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec15/",
+   "quote": "Large Diesels: f~ 55%  ~ 98% ideal efficiency !"
+  },
+  {
+   "id": "eta_f_si_best",
+   "topic": "2_eta_f",
+   "item": "Best-point gasoline engine efficiency",
+   "value": "0.36",
+   "unit": "-",
+   "conditions": "Production gasoline engine, best BSFC about 225 g/kWh",
+   "url": "https://en.wikipedia.org/wiki/Brake-specific_fuel_consumption",
+   "quote": "the most efficient BSFC is approximately 225 g/(kW⋅h), which is equivalent to a thermodynamic efficiency of 36%"
+  },
+  {
+   "id": "eta_f_si_cycle_avg",
+   "topic": "2_eta_f",
+   "item": "Cycle-average gasoline efficiency",
+   "value": "0.25",
+   "unit": "-",
+   "conditions": "BSFC 322 g/kWh",
+   "url": "https://en.wikipedia.org/wiki/Brake-specific_fuel_consumption",
+   "quote": "the cycle average value of BSFC for a gasoline engine is 322 g/(kW⋅h), translating to an efficiency of 25%"
+  },
+  {
+   "id": "eta_f_diesel_best",
+   "topic": "2_eta_f",
+   "item": "Diesel best-point efficiency",
+   "value": "0.406",
+   "unit": "-",
+   "conditions": "BSFC 206 g/kWh on one map",
+   "url": "https://en.wikipedia.org/wiki/Brake-specific_fuel_consumption",
+   "quote": "The sweet spot at 206 BSFC has 40.6% efficiency."
+  },
+  {
+   "id": "eta_f_diesel_classes",
+   "topic": "2_eta_f",
+   "item": "Diesel peak thermal efficiency by class",
+   "value": "car up to 0.43; truck/bus up to 0.45; large two-stroke marine up to 0.55",
+   "unit": "-",
+   "conditions": "Peak values; quote is a paraphrase of article text as relayed by the fetch tool",
+   "url": "https://en.wikipedia.org/wiki/Diesel_engine",
+   "quote": "Passenger car engines reach up to 43%, large truck and bus engines up to 45%, and large two-stroke marine engines up to 55%."
+  },
+  {
+   "id": "eta_f_sussex_range",
+   "topic": "2_eta_f",
+   "item": "Engine efficiency range quoted",
+   "value": "0.34 to 0.38",
+   "unit": "-",
+   "conditions": "Sussex lecture, indicated/combustion efficiency context; wording ambiguous",
+   "url": "https://users.sussex.ac.uk/~tafb8/eti/eti_04_PowerFlowAndEfficiency.pdf",
+   "quote": "The efficiency does not vary dramatically and tends to range from .34 to .38 ."
+  },
+  {
+   "id": "cr_si_range",
+   "topic": "2_eta_f",
+   "item": "SI compression ratio range",
+   "value": "8 to 11 (Pulkrabek); 8 to 12 (Sussex)",
+   "unit": "-",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Modern spark ignition (SI) engines have compression ratios of 8 to 11, while compression ignition (CI) engines have compression ratios in the range 12 to 24."
+  },
+  {
+   "id": "cr_ci_range",
+   "topic": "2_eta_f",
+   "item": "CI compression ratio range",
+   "value": "12 to 24 (Pulkrabek); 14 to 22 practical (MIT); 15 to 23 (Wikipedia)",
+   "unit": "-",
+   "conditions": "Varies by source",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec3/",
+   "quote": "Practical diesel engines have CR between 14 and 22"
+  },
+  {
+   "id": "eta_f_vs_cr_trend",
+   "topic": "2_eta_f",
+   "item": "Real eta_f vs CR trend",
+   "value": "Theoretical eta_f increases with CR; practical eta_f falls off at high CR",
+   "unit": "qualitative",
+   "conditions": "Reasons: heat transfer, crevice, dissociation, friction",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec3/",
+   "quote": "Theoretical efficiency f increases with CR ... Practical f values decreases at high CR"
+  },
+  {
+   "id": "combustion_eff",
+   "topic": "2_eta_f",
+   "item": "Combustion efficiency",
+   "value": "SI ~0.95; CI ~0.98",
+   "unit": "-",
+   "conditions": "Pulkrabek",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "SI engines will generally have a combustion efficiency of about 95%, while CI engines are generally about 98% efficient."
+  },
+  {
+   "id": "ci_vs_si_reason",
+   "topic": "2_eta_f",
+   "item": "Why diesel efficiency is higher",
+   "value": "not knock-limited so higher CR, unthrottled, overall lean",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec15/",
+   "quote": "for the same CR, SI engine has higher f; but diesel is not limited by knock, therefore it can operate at higher CR and achieves higher f"
+  },
+  {
+   "id": "ve_wot_range",
+   "topic": "3_ve",
+   "item": "Volumetric efficiency, WOT, typical",
+   "value": "0.75 to 0.90",
+   "unit": "-",
+   "conditions": "Four-stroke, wide-open throttle; falls much lower as throttle closes",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Typical values of volumetric efficiency for an engine at wide-open throttle (WOT) are in the range 75% to 90%, going down to much lower values as the throttle is closed."
+  },
+  {
+   "id": "ve_na_range_rh",
+   "topic": "3_ve",
+   "item": "Volumetric efficiency NA, CI vs SI",
+   "value": "0.80 to 0.90; CI slightly higher",
+   "unit": "-",
+   "conditions": "Naturally aspirated",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "Naturally aspirated engines -- 80-90%  CI is slightly higher than SI"
+  },
+  {
+   "id": "ve_tuning_ladder",
+   "topic": "3_ve",
+   "item": "VE at max power by tuning level (NA 4-stroke)",
+   "value": "no tuning 0.75; mild intake tuning 0.80; mild intake+exhaust 0.90; tuned 0.95; fully tuned 1.00; best 1.10",
+   "unit": "-",
+   "conditions": "hpwizard.com (secondary source)",
+   "url": "https://hpwizard.com/volumetric-efficiency.html",
+   "quote": "Four-stroke, no tuning: 75% ... Fully tuned: 100% ... Best: 110% (table rows as read)"
+  },
+  {
+   "id": "ve_2v",
+   "topic": "3_ve",
+   "item": "VE 2-valve",
+   "value": "0.88 to 0.95",
+   "unit": "-",
+   "conditions": "Peak VE, hpwizard (secondary)",
+   "url": "https://hpwizard.com/volumetric-efficiency.html",
+   "quote": "88% - 95% for 2-valve designs"
+  },
+  {
+   "id": "ve_4v",
+   "topic": "3_ve",
+   "item": "VE 4-valve",
+   "value": "0.95 to 0.99",
+   "unit": "-",
+   "conditions": "Peak VE, modern four-valve heads, hpwizard (secondary)",
+   "url": "https://hpwizard.com/volumetric-efficiency.html",
+   "quote": "A 4-valve engine will typically have higher VE over more of its rev range than a two-valve engine. ... in the 95%-99%"
+  },
+  {
+   "id": "ve_multivalve_qual",
+   "topic": "3_ve",
+   "item": "Multi-valve effect",
+   "value": "qualitative (no independent number found)",
+   "unit": "qualitative",
+   "conditions": "One patent (not read in full, from search summary) claims 50-60% more flow area for 4 vs 2 valves; that is flow area, not VE",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Two or three smaller intake valves give more flow area and less flow resistance than one larger valve ... Greater volumetric efficiency of multiple valves overshadows the added cost"
+  },
+  {
+   "id": "ve_carb_vs_inj",
+   "topic": "3_ve",
+   "item": "Carburettor/TBI vs port injection",
+   "value": "carb/TBI lower VE; MPFI better (no number)",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Systems with carburetors or throttle body injection add fuel early in the intake flow and generally have lower overall volumetric efficiency."
+  },
+  {
+   "id": "ve_dsi_gain",
+   "topic": "3_ve",
+   "item": "Direct injection charge cooling",
+   "value": "gain in VE (no number)",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec7/",
+   "quote": "Charge cooling by fuel evaporation  Gain in volumetric efficiency  Gain in knock margin"
+  },
+  {
+   "id": "ve_vvt",
+   "topic": "3_ve",
+   "item": "Variable valve timing",
+   "value": "flattens VE vs rpm (no number)",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Volumetric_efficiency",
+   "quote": "attempts to address changes in volumetric efficiency with changes in speed of the engine"
+  },
+  {
+   "id": "ve_boost",
+   "topic": "3_ve",
+   "item": "Boosted VE",
+   "value": "street 10 psi: 1.35; race 20 psi: 1.65 (referenced to ambient density)",
+   "unit": "-",
+   "conditions": "hpwizard secondary; VE defined against ambient so boost pushes it over 1",
+   "url": "https://hpwizard.com/volumetric-efficiency.html",
+   "quote": "Forced induction (VE at max power): Street (10 psi): 135%; Racing (20 psi): 165%"
+  },
+  {
+   "id": "ve_over_100",
+   "topic": "3_ve",
+   "item": "VE above 100%",
+   "value": "forced induction exceeds 100%",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Volumetric_efficiency",
+   "quote": "Volumetric efficiencies above 100% can be reached by using forced induction."
+  },
+  {
+   "id": "boost_pressure_range",
+   "topic": "3_ve",
+   "item": "Supercharger/turbo pressure increase",
+   "value": "20 to 250 kPa (most on lower end)",
+   "unit": "kPa",
+   "conditions": "Pulkrabek",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Pressure increase can be anywhere from 20 to 250 kPa, with most engines on the lower end of this scale."
+  },
+  {
+   "id": "ve_def",
+   "topic": "3_ve",
+   "item": "VE definition",
+   "value": "ve = ma / (rho_a,i * Vd)",
+   "unit": "relation",
+   "conditions": "per cycle",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "v = ma / a,i Vd (as extracted)"
+  },
+  {
+   "id": "afr_gasoline",
+   "topic": "4_fuel",
+   "item": "Stoichiometric A/F gasoline",
+   "value": "14.7",
+   "unit": "kg/kg",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Air%E2%80%93fuel_ratio",
+   "quote": "the stoichiometric air–fuel mixture is about 14.7:1"
+  },
+  {
+   "id": "afr_octane",
+   "topic": "4_fuel",
+   "item": "Stoichiometric A/F isooctane",
+   "value": "15.1",
+   "unit": "kg/kg",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Air%E2%80%93fuel_ratio",
+   "quote": "the stoichiometric mixture is approximately 15.1:1, or λ of 1.00 exactly"
+  },
+  {
+   "id": "afr_diesel",
+   "topic": "4_fuel",
+   "item": "Stoichiometric A/F diesel",
+   "value": "14.5",
+   "unit": "kg/kg",
+   "conditions": "",
+   "url": "https://hpacademy.com/courses/diesel-tuning-fundamentals/diesel-fundamentals-air-fuel-ratio-in-diesel-engines",
+   "quote": "the stoichiometric air fuel ratio for diesel fuel is 14.5:1"
+  },
+  {
+   "id": "afr_avgas",
+   "topic": "4_fuel",
+   "item": "Stoichiometric A/F avgas",
+   "value": null,
+   "unit": "kg/kg",
+   "conditions": "Not found in any source read",
+   "url": null,
+   "quote": "not found"
+  },
+  {
+   "id": "afr_operating_ranges",
+   "topic": "4_fuel",
+   "item": "Operating A/F range SI vs CI",
+   "value": "SI 12-18; CI 18-70",
+   "unit": "kg/kg",
+   "conditions": "Rose-Hulman ME410; inequality symbols lost in extraction",
+   "url": "https://rose-hulman.edu/ME410/PDFs/Day5.pdf",
+   "quote": "SI Engines 12 A/F 18; CI Engines 18 A/F 70  The diesels operate much leaner."
+  },
+  {
+   "id": "lhv_gasoline",
+   "topic": "4_fuel",
+   "item": "LHV gasoline",
+   "value": "43.4",
+   "unit": "MJ/kg",
+   "conditions": "",
+   "url": "https://www.engineeringtoolbox.com/fuels-higher-calorific-values-d_169.html",
+   "quote": "Gasoline (petrol) 43.4 MJ/kg, lower (net) heating value column"
+  },
+  {
+   "id": "lhv_gasoline_sussex",
+   "topic": "4_fuel",
+   "item": "LHV petrol",
+   "value": "43.5",
+   "unit": "MJ/kg",
+   "conditions": "",
+   "url": "https://users.sussex.ac.uk/~tafb8/eti/eti_04_PowerFlowAndEfficiency.pdf",
+   "quote": "Since, QHV for petrol = 43.5 MJ/kg"
+  },
+  {
+   "id": "lhv_diesel",
+   "topic": "4_fuel",
+   "item": "LHV diesel",
+   "value": "42.6",
+   "unit": "MJ/kg",
+   "conditions": "",
+   "url": "https://www.engineeringtoolbox.com/fuels-higher-calorific-values-d_169.html",
+   "quote": "Diesel fuel 42.6 MJ/kg, lower (net) heating value column"
+  },
+  {
+   "id": "lhv_avgas_100ll",
+   "topic": "4_fuel",
+   "item": "LHV avgas 100LL (spec minimum)",
+   "value": "43.50",
+   "unit": "MJ/kg",
+   "conditions": "Specification minimum, not a typical measured value",
+   "url": "https://www.exxonmobil.com/en-cz/commercial-fuel/pds/gl-xx-avgas-series",
+   "quote": "Net Heat of Combustion, MJ/kg 43.50 Min."
+  },
+  {
+   "id": "lhv_afdc_volume",
+   "topic": "4_fuel",
+   "item": "LHV per volume",
+   "value": "gasoline/E10 112114-116090; diesel 128488",
+   "unit": "Btu/gal",
+   "conditions": "DOE AFDC",
+   "url": "https://afdc.energy.gov/fuels/properties",
+   "quote": "Lower heating value 112,114–116,090 Btu/gal (gasoline/E10); 128,488 Btu/gal (low sulfur diesel)"
+  },
+  {
+   "id": "diesel_smoke_lambda",
+   "topic": "4_fuel",
+   "item": "Diesel full-power lean limit (smoke)",
+   "value": "lambda 1.1 to 1.2 (A/F 15.9 to 17.4)",
+   "unit": "lambda",
+   "conditions": "Tuning guideline, not a measured engine limit; engine dependent",
+   "url": "https://hpacademy.com/courses/diesel-tuning-fundamentals/diesel-fundamentals-air-fuel-ratio-in-diesel-engines",
+   "quote": "keep the air fuel ratio leaner than approximately lambda 1.1 to 1.2 or 15.9:1 through to 17.4:1 ... under full power operation"
+  },
+  {
+   "id": "diesel_fullload_afr_turbo",
+   "topic": "4_fuel",
+   "item": "Diesel full-load A/F example",
+   "value": "25",
+   "unit": "kg/kg",
+   "conditions": "Assumed value in a worked lecture example for a 250 kW turbocharged diesel",
+   "url": "https://users.sussex.ac.uk/~tafb8/eti/eti_04_PowerFlowAndEfficiency.pdf",
+   "quote": "Assume full load air/fuel ratio=25:1"
+  },
+  {
+   "id": "diesel_max_fa",
+   "topic": "4_fuel",
+   "item": "Diesel smoke-limited max F/A",
+   "value": null,
+   "unit": "-",
+   "conditions": "No source gave F/A directly. Derived by arithmetic from lambda 1.1-1.2 and A/F stoich 14.5: F/A about 0.058 to 0.063. Derived, not quoted.",
+   "url": null,
+   "quote": "derived, not quoted"
+  },
+  {
+   "id": "knock_cr_mit",
+   "topic": "5_knock",
+   "item": "SI CR limit due to knock",
+   "value": "12 (13 with direct injection)",
+   "unit": "-",
+   "conditions": "MIT 2.61 summary of Heywood",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec3/",
+   "quote": "SI engine CR limited by knocking to 12 (13 with direct injection)"
+  },
+  {
+   "id": "knock_cr_pulk",
+   "topic": "5_knock",
+   "item": "SI CR limit",
+   "value": "8 to 11 set by gasoline properties",
+   "unit": "-",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "This limit of 8 to 11 is imposed mainly by gasoline fuel properties (see Section 4-4) and force limitations allowable in smaller high-speed engines."
+  },
+  {
+   "id": "knock_cr_octane_corr",
+   "topic": "5_knock",
+   "item": "Octane vs CR relation",
+   "value": "high correlation (graph Fig 4-6, no numbers in text)",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Generally there is a high correlation between the compression ratio and the ON of the fuel an engine requires to avoid knock (Fig. 4-6)."
+  },
+  {
+   "id": "knock_cr_leaded",
+   "topic": "5_knock",
+   "item": "High-octane leaded era",
+   "value": "up to 13:1",
+   "unit": "-",
+   "conditions": "1955-1972 cars",
+   "url": "https://en.wikipedia.org/wiki/Compression_ratio",
+   "quote": "designed for high-octane leaded gasoline, which allowed compression ratios up to 13:1"
+  },
+  {
+   "id": "knock_cr_mazda",
+   "topic": "5_knock",
+   "item": "Modern DI example",
+   "value": "16:1 on 95 RON",
+   "unit": "-",
+   "conditions": "Mazda SkyActiv with exhaust scavenging and direct injection",
+   "url": "https://en.wikipedia.org/wiki/Compression_ratio",
+   "quote": "a Mazda SkyActiv engine reaching 16:1 on ordinary 95 RON unleaded fuel"
+  },
+  {
+   "id": "knock_cr_boost",
+   "topic": "5_knock",
+   "item": "Boosted engines CR",
+   "value": "lower CR than NA",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Engines with superchargers or turbochargers usually have lower compression ratios than naturally aspirated engines."
+  },
+  {
+   "id": "knock_octane_table",
+   "topic": "5_knock",
+   "item": "CR vs octane requirement chart (secondary, column meaning not confirmed)",
+   "value": "CR 8.1: 87-89; 9.1: 89-92; 10.1: 92-96; 11.1: 96-102; 12.1: 100-108",
+   "unit": "octane",
+   "conditions": "Web chart; site attributes it to DOE but the linked DOE page is an unrelated trends fact sheet; column headers not read; likely carbureted-era requirement. Low confidence, use only as a rough shape.",
+   "url": "https://engineaddiction.com/compression-ratio-fuel-octane-chart/",
+   "quote": "| 10.1 | 92 | 96 |  (rows as read)"
+  },
+  {
+   "id": "octane_common",
+   "topic": "5_knock",
+   "item": "Pump / avgas octane",
+   "value": "pump 87-95; SI aircraft 85-100",
+   "unit": "octane",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Common octane numbers (anti-knock index) for gasoline fuels used in automobiles range from 87 to 95 ... Reciprocating SI aircraft engines usually use low-lead fuels with octane numbers in the 85 to 100 range."
+  },
+  {
+   "id": "octane_100ll",
+   "topic": "5_knock",
+   "item": "100LL MON",
+   "value": "99.6 min",
+   "unit": "MON",
+   "conditions": "",
+   "url": "https://www.exxonmobil.com/en-cz/commercial-fuel/pds/gl-xx-avgas-series",
+   "quote": "Motor Method Octane 99.6 Min."
+  },
+  {
+   "id": "mps_general",
+   "topic": "6_mps",
+   "item": "Average piston speed all engines",
+   "value": "5 to 15",
+   "unit": "m/s",
+   "conditions": "large diesels low end, high-performance automobile engines high end",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Average piston speed for all engines will normally be in the range of 5 to 15 m/sec (15 to 50 ft/sec), with large diesel engines on the low end and high-performance automobile engines on the high end."
+  },
+  {
+   "id": "mps_experimental",
+   "topic": "6_mps",
+   "item": "Experimental max",
+   "value": "25",
+   "unit": "m/s",
+   "conditions": "special materials and design",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "high-performance experimental engines have been operated with average piston speeds up to 25 m/sec"
+  },
+  {
+   "id": "mps_car_diesel",
+   "topic": "6_mps",
+   "item": "Car diesel (high speed)",
+   "value": "14 to 17",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "~14–17 m/s for automobile engines"
+  },
+  {
+   "id": "mps_car_petrol",
+   "topic": "6_mps",
+   "item": "Car petrol (medium speed)",
+   "value": "16",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "~16 m/s for automobile engines"
+  },
+  {
+   "id": "mps_sport_petrol",
+   "topic": "6_mps",
+   "item": "Sport car / motorcycle petrol",
+   "value": "20 to 25",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "~20–25 m/s for sport automobile engines or motorcycles"
+  },
+  {
+   "id": "mps_truck_diesel",
+   "topic": "6_mps",
+   "item": "Truck / train diesel (medium speed)",
+   "value": "11",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "~11 m/s for trains or trucks"
+  },
+  {
+   "id": "mps_marine_diesel",
+   "topic": "6_mps",
+   "item": "Low-speed marine/power diesel",
+   "value": "8.5",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "~8.5 m/s for marine and electric power generation applications"
+  },
+  {
+   "id": "mps_racing_f1",
+   "topic": "6_mps",
+   "item": "NASCAR / F1",
+   "value": "25",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "NASCAR Sprint Cup Series and Formula one engines with ~25 m/s"
+  },
+  {
+   "id": "mps_racing_top",
+   "topic": "6_mps",
+   "item": "Top Fuel / MotoGP",
+   "value": "30",
+   "unit": "m/s",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Mean_piston_speed",
+   "quote": "Top Fuel and MotoGP engines: ~30 m/s"
+  },
+  {
+   "id": "mps_aero",
+   "topic": "6_mps",
+   "item": "Aircraft service comfortable max",
+   "value": "3000 ft/min (= 15.24 m/s, unit conversion mine)",
+   "unit": "ft/min",
+   "conditions": "Reliability issues reported above this",
+   "url": "https://www.epi-eng.com/piston_engine_technology/piston_motion_basics.htm",
+   "quote": "it is generally agreed that for an engine in aircraft service, 3000 fpm is a comfortable maximum MPS"
+  },
+  {
+   "id": "mps_practical_limit",
+   "topic": "6_mps",
+   "item": "Practical max for most engines",
+   "value": "20",
+   "unit": "m/s",
+   "conditions": "irrespective of size, same materials in contact",
+   "url": "https://users.sussex.ac.uk/~tafb8/eti/eti_04_PowerFlowAndEfficiency.pdf",
+   "quote": "20m/s represents a practical maximum speed for most engines irrespective of size"
+  },
+  {
+   "id": "mps_historical_limit",
+   "topic": "6_mps",
+   "item": "Limit from 1908 for 6 decades",
+   "value": "20 m/s (4000 ft/min)",
+   "unit": "m/s",
+   "conditions": "depends on race length, Al pistons, NA vs charged",
+   "url": "https://www.grandprixengines.co.uk/Note_35.pdf",
+   "quote": "The 1908 S & N level of 20 m/s (4,000 ft/min) did remain roughly the new limit for MPS for 6 decades afterwards"
+  },
+  {
+   "id": "mps_formula",
+   "topic": "6_mps",
+   "item": "Mean piston speed formula",
+   "value": "Up = 2*S*N",
+   "unit": "relation",
+   "conditions": "S stroke, N rev/s",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Up = 2SN (2-2)"
+  },
+  {
+   "id": "mech_eff_wot",
+   "topic": "7_friction",
+   "item": "Mechanical efficiency at WOT",
+   "value": "0.90 below 1800-2400 rpm falling to 0.75 at rated speed (about 5500 rpm)",
+   "unit": "-",
+   "conditions": "modern automotive engine, full load",
+   "url": "https://www.nitsri.ac.in/Department/Mechanical Engineering/Topic_-_Engine_Design_And_Operating_Parameters_Continued__-__26-04-2020.pdf",
+   "quote": "Load = 100% (wide open throttle or full throttle): m = 90% N = (1800 rpm to 2400 rpm) ... m = 75% N = Rated Speed (say 5500 rpm)"
+  },
+  {
+   "id": "mech_eff_lumley",
+   "topic": "7_friction",
+   "item": "Mech eff at very high piston speed",
+   "value": "0.60 at about 20 m/s",
+   "unit": "-",
+   "conditions": "Lumley correlation as quoted by Sussex",
+   "url": "https://users.sussex.ac.uk/~tafb8/eti/eti_04_PowerFlowAndEfficiency.pdf",
+   "quote": "Lumley correlates a value of 60% around an average piston speed of 20 m/s."
+  },
+  {
+   "id": "mech_eff_zero_idle",
+   "topic": "7_friction",
+   "item": "Mech eff at idle",
+   "value": "0",
+   "unit": "-",
+   "conditions": "",
+   "url": "https://www.nitsri.ac.in/Department/Mechanical Engineering/Topic_-_Engine_Design_And_Operating_Parameters_Continued__-__26-04-2020.pdf",
+   "quote": "Mechanical efficiency is zero under idle operation"
+  },
+  {
+   "id": "mech_eff_part_load",
+   "topic": "7_friction",
+   "item": "Part load",
+   "value": "decreases when throttled",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://www.nitsri.ac.in/Department/Mechanical Engineering/Topic_-_Engine_Design_And_Operating_Parameters_Continued__-__26-04-2020.pdf",
+   "quote": "Mechanical efficiency of the engine decreases under part load operation or (when engine is throttled)."
+  },
+  {
+   "id": "mech_eff_pulk_example",
+   "topic": "7_friction",
+   "item": "Pulkrabek exercise answer data",
+   "value": "1000rpm bmep 828 kPa em 90%; 2000rpm 88%; 3000rpm bmep 646 kPa 82%",
+   "unit": "-",
+   "conditions": "answer key to an exercise; a data point, not a correlation",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "1000 RPM bmep = 828 kPa Tim = 90%; 2000 RPM bmep = 828 kPa Tim = 88%; 3000 RPM bmep = 646 kPa Tim = 82%"
+  },
+  {
+   "id": "fmep_chen_flynn",
+   "topic": "7_friction",
+   "item": "Chen-Flynn FMEP correlation",
+   "value": "FMEP = A + B*p_max + C*Sf + D*Sf^2",
+   "unit": "bar",
+   "conditions": "Sf = omega*S/2 (about pi/2 x mean piston speed). Example 2 L I4 gasoline, pmax 12 bar, S 82 mm: A=0.3 bar, B=0.006, C=0.05 bar s/m, D=85e-5 bar s2/m2",
+   "url": "https://x-engineer.org/mechanical-efficiency-friction-mean-effective-pressure-fmep/",
+   "quote": "FMEP = A + B·p_max + C·S_f + D·S_f² (eq. 9); A = 0.3 bar; B = 0.006; C = 0.05 bar·s/m; D = 85×10⁻⁵ bar·s²/m²"
+  },
+  {
+   "id": "fmep_relation",
+   "topic": "7_friction",
+   "item": "Mechanical efficiency from FMEP",
+   "value": "eta_m = 1 - FMEP/IMEP",
+   "unit": "relation",
+   "conditions": "",
+   "url": "https://x-engineer.org/mechanical-efficiency-friction-mean-effective-pressure-fmep/",
+   "quote": "η_m = 1 − FMEP/IMEP (eq. 6)"
+  },
+  {
+   "id": "fmep_size",
+   "topic": "7_friction",
+   "item": "Size effect",
+   "value": "large displacement, low speed gives lower FMEP",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec15/",
+   "quote": "Large displacement, low speed  lower FMEP"
+  },
+  {
+   "id": "friction_breakdown",
+   "topic": "7_friction",
+   "item": "Friction loss shares",
+   "value": "crankshaft+seals 12%; pistons/rings/pins/rods 46%; valve train 23%; oil pump 6%; water pump+alternator 13%",
+   "unit": "%",
+   "conditions": "",
+   "url": "https://users.sussex.ac.uk/~tafb8/eti/eti_04_PowerFlowAndEfficiency.pdf",
+   "quote": "Crankshaft and seals - 12%; Pistons, rings, pins and rods - 46%; Valve train - 23%; Oil pump - 6%; Water pump and Alternator - 13%"
+  },
+  {
+   "id": "aftercooler_need",
+   "topic": "8_boost",
+   "item": "Why aftercool",
+   "value": "compression heating raises charge temperature; knock risk in SI; not needed on CI",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "the supercharger also raises the inlet air temperature by compressive heating ... Aftercoolers are not needed on superchargers used on CI engines because there is no concern about knock problems."
+  },
+  {
+   "id": "intercooler_density",
+   "topic": "8_boost",
+   "item": "Intercooler effect on density",
+   "value": "cooler charge is denser (rho = p/(R T)); no effectiveness number found",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://en.wikipedia.org/wiki/Intercooler",
+   "quote": "By reducing the temperature of the intake air, the air becomes denser."
+  },
+  {
+   "id": "compressor_power",
+   "topic": "8_boost",
+   "item": "Supercharger shaft power",
+   "value": "Wse = ma (hout - hin) = ma cp (Tout - Tin)",
+   "unit": "relation",
+   "conditions": "isentropic eta_s = (T2s - T1)/(T2A - T1), T2s = T1 (P2/P1)^((k-1)/k), use k = 1.40",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "Wse = ma(hout - hin) = macp(Tout - Tin)  (5-13)"
+  },
+  {
+   "id": "supercharger_mech_eff",
+   "topic": "8_boost",
+   "item": "Drive efficiency",
+   "value": "less than 1 (no number)",
+   "unit": "relation",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "There is also a mechanical efficiency of less than 100% between the power taken from the engine and what is delivered to the compressor"
+  },
+  {
+   "id": "supercharger_types_eff",
+   "topic": "8_boost",
+   "item": "Compressor efficiency by type",
+   "value": "Roots 0.40-0.50 at high boost; dynamic 0.70-0.85",
+   "unit": "-",
+   "conditions": "Wikipedia, tagged citation needed there",
+   "url": "https://en.wikipedia.org/wiki/Supercharger",
+   "quote": "tend to be only 40–50% efficient at high boost levels, compared with 70–85% for dynamic superchargers"
+  },
+  {
+   "id": "supercharger_parasitic",
+   "topic": "8_boost",
+   "item": "Supercharger is a parasitic load",
+   "value": "draws power from crankshaft",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "The power to drive the compressor is a parasitic load on the engine output, and this is one of the major disadvantages compared to a turbocharger."
+  },
+  {
+   "id": "lower_cr_when_boosted",
+   "topic": "8_boost",
+   "item": "Boosted CR without aftercooler",
+   "value": "reduced CR",
+   "unit": "qualitative",
+   "conditions": "",
+   "url": "https://ia600703.us.archive.org/7/items/EngineeringFundamentalsOfTheInternalCombustionEngineByWillardWPulkrabek/Engineering%20Fundamentals%20of%20the%20Internal%20Combustion%20Engine%20By%20Willard%20W%20Pulkrabek.pdf",
+   "quote": "These engines generally have reduced compression ratios to avoid problems of self-ignition and knock."
+  }
+ ]
+}

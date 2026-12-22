@@ -557,9 +557,12 @@ maintainers' balance decision.
 | 47.6-V12 | MTU MB 873 Ka-501 (Leopard 2) | **new engine**: torque 4,700, displacement 47.6, cylinders 12, stroke 0.175, limit 2,600 [MB 873]; torquecurve from the two published points (idle to peak **estimated** with the AVDS rise, linear fall from 1,700 to 2,600 rpm) gives 1,103 kW @ 2,600 | dry mass not found in a primary source (ACE 2,200 kg, **estimated**); idle not published (ACE 700) |
 | 16.5-V12 | V-2-34 | displacement 38.88, cylinders 12, stroke 0.18; **limit 3,500 → 1,800**; **torque 1,650 → 2,160** (513 hp @ 1,800, rated 500) [V-2] | Only two curve points are published, so it keeps the generic AVDS shape. Idle not found |
 | 18.0-V8 | Ford GAA | displacement 18.03, cylinders 8, stroke 0.1524, torquecurve (GAA); **limit 3,800 → 2,800**; **torque 2,187 → 1,424** (498 hp @ 2,600, rated 500) [TM 9-1731B] | weight 667 kg with accessories (ACE 850) |
-| 6.2-V6 | Detroit Diesel 6V-71 | displacement 6.98, cylinders 6, stroke 0.127 [Series 71] | it is a two-stroke **diesel**. ACE defines it as petrol, and the model has no two-stroke cycle |
 | AGT 1500 Large Turbine | Honeywell AGT1500 | inertia 7.93, torquecurve (free-turbine line) [FI AGT1500], [GTW] | peak torque 5,355 N·m (ACE 6,780); 1,134 kg dry (ACE 1,250) |
 | Electric-Tiny-NoBatt | 2012 Nissan LEAF motor | inertia 0.03 [Gao 2019] | 280 N·m, 80 kW, 10,400 rpm (ACE 189 N·m, 11,300 rpm) |
+
+The 6.2-V6 was once matched to the Detroit Diesel 6V-71 because its desc named it, but ACE has always
+defined it as a 6.2 L petrol engine (ACE dev), so the desc was the mistake: it was corrected and the
+6V-71 displacement and stroke were removed. It keeps 6 cylinders; displacement comes from its name.
 
 The desc of 1.4-B4 ("nazi insects") points at the VW Type 1 family, but no 1.4 L Type 1
 existed, so nothing was applied. The 3TD entries in b4.lua are commented out.
