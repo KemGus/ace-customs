@@ -86,33 +86,45 @@ GKV.EnsureOwner( 0, function( Owner, Err )
 
 	-- 3. The cheat maker: 100000 Nm typed in becomes the physically required monster, not a
 	--    small miracle. Data order: name, sound, model, fuel, type, torque, idle, peakmin, peakmax, limit.
+	--    The design runs sliced across ticks after the spawn, so the assertions wait for it below.
+	local MakerCheat, MakerMild
 	if Factories.acf_engine_maker then
-		local Eng = Factories.acf_engine_maker( Owner, NextPos(), Angle( 0, 0, 0 ), "Maker",
+		MakerCheat = Factories.acf_engine_maker( Owner, NextPos(), Angle( 0, 0, 0 ), "Maker",
 			"Cheat", "", "models/engines/inline4s.mdl", "Petrol", "GenericPetrol", 100000, 800, 3000, 8000, 9000 )
-		if IsValid( Eng ) then
-			Ents[#Ents + 1] = Eng
-			local Row = { valid = true, torque = Eng.Spec and Eng.Spec.torque, weight = Eng.Spec and Eng.Spec.weight,
-				displacement = Eng.Spec and Eng.Spec.displacement }
-			Row.capped = Row.torque and Row.torque < 135000 or false
-			Row.heavy = Row.weight and Row.weight > 1500 or false
-			Rows.maker_cheat = Row
-			if not Row.capped then Problem( "maker cheat: torque not capped, " .. tostring( Row.torque ) ) end
-			if not Row.heavy then Problem( "maker cheat: engine too light for its torque, " .. tostring( Row.weight ) ) end
+		if IsValid( MakerCheat ) then
+			Ents[#Ents + 1] = MakerCheat
 		else
 			Rows.maker_cheat = { valid = false }
 			Problem( "maker cheat paste: factory returned no entity" )
 		end
 
-		-- 3b. A mild maker converts to a usable engine.
-		local Mild = Factories.acf_engine_maker( Owner, NextPos(), Angle( 0, 0, 0 ), "Maker",
+		MakerMild = Factories.acf_engine_maker( Owner, NextPos(), Angle( 0, 0, 0 ), "Maker",
 			"Mild", "", "models/engines/inline4s.mdl", "Petrol", "GenericPetrol", 200, 800, 2500, 5000, 6000 )
-		if IsValid( Mild ) then
-			Ents[#Ents + 1] = Mild
-			Rows.maker_mild = { valid = true, torque = Mild.Spec and Mild.Spec.torque,
-				power = Mild.Spec and Mild.Spec.peakpower, weight = Mild.Spec and Mild.Spec.weight }
+		if IsValid( MakerMild ) then
+			Ents[#Ents + 1] = MakerMild
 		else
 			Rows.maker_mild = { valid = false }
 			Problem( "mild maker paste: factory returned no entity" )
+		end
+	end
+
+	-- Assertions for the two makers, run once their designs have been applied.
+	local function AssertMakers()
+		if IsValid( MakerCheat ) then
+			local Row = { valid = true, torque = MakerCheat.Spec and MakerCheat.Spec.torque,
+				weight = MakerCheat.Spec and MakerCheat.Spec.weight,
+				displacement = MakerCheat.Spec and MakerCheat.Spec.displacement,
+				designed = MakerCheat.Spec and MakerCheat.Spec.torque ~= nil and MakerCheat.Spec.torque > 400 or false }
+			Row.capped = Row.torque and Row.torque < 135000 or false
+			Row.heavy = Row.weight and Row.weight > 1500 or false
+			Rows.maker_cheat = Row
+			if not Row.designed then Problem( "maker cheat: design never applied, torque " .. tostring( Row.torque ) ) end
+			if Row.designed and not Row.capped then Problem( "maker cheat: torque not capped, " .. tostring( Row.torque ) ) end
+			if Row.designed and not Row.heavy then Problem( "maker cheat: engine too light for its torque, " .. tostring( Row.weight ) ) end
+		end
+		if IsValid( MakerMild ) then
+			Rows.maker_mild = { valid = true, torque = MakerMild.Spec and MakerMild.Spec.torque,
+				power = MakerMild.Spec and MakerMild.Spec.peakpower, weight = MakerMild.Spec and MakerMild.Spec.weight }
 		end
 	end
 
@@ -167,12 +179,26 @@ GKV.EnsureOwner( 0, function( Owner, Err )
 
 	-- 7. Link restore: gearbox and fuel tank links ride the dupe entity modifiers, and the
 	--    RadiatorLink alias lands in the radiator link set. Done by direct PostEntityPaste
-	--    simulation - the same path advdupe2 drives.
-	do
-		local Eng = Factories.acf_engine_custom and Factories.acf_engine_custom( Owner, NextPos(), Angle( 0, 0, 0 ), "5.4-V8" )
-		local Box = ACE.MakeGearbox( Owner, NextPos(), Angle( 0, 0, 0 ), "4Gear-L-L", 3.2, 2.1, 1.5, 1.0, 0, 0, 0, 0, 0, 3.7 )
-		local Tank = ACE.MakeFuelTank and ACE.MakeFuelTank( Owner, NextPos(), Angle( 0, 0, 0 ), "Tank_4x4x2", "Tank_4x4x2", "Petrol", "Box" ) or nil
-		local Rad = Factories.acf_rads and Factories.acf_rads( Owner, NextPos(), Angle( 0, 0, 0 ), "V3_Rads" )
+	--    simulation - the same path advdupe2 drives. Waits for the maker designs first.
+	local function LinkTest()
+		-- Gear links are physical: the gearbox input must sit within the driveshaft angle of
+		-- the engine output, so the rig is laid out like a real installation - the gearbox
+		-- behind the engine on its forward shaft line, everything sharing one angle.
+		local EngPos = NextPos()
+		local Eng = Factories.acf_engine_custom and Factories.acf_engine_custom( Owner, EngPos, Angle( 0, 0, 0 ), "5.4-V8" )
+		local BoxPos = EngPos
+		if IsValid( Eng ) then
+			BoxPos = Eng:LocalToWorld( Eng.Out or Vector( -20, 0, 0 ) ) - Eng:GetForward() * 25
+		end
+		local Box = ACE.MakeGearbox( Owner, BoxPos, Angle( 0, 0, 0 ), "4Gear-L-L", 3.2, 2.1, 1.5, 1.0, 0, 0, 0, 0, 0, 3.7 )
+		-- The gearbox input point sits off-centre in its model, so place it exactly: twelve
+		-- units behind the engine output on the shaft line, like a bolted-on installation.
+		if IsValid( Eng ) and IsValid( Box ) then
+			local Target = Eng:LocalToWorld( Eng.Out ) - Eng:GetForward() * 12
+			Box:SetPos( Box:GetPos() + ( Target - Box:LocalToWorld( Box.In ) ) )
+		end
+		local Tank = ACE.MakeFuelTank and ACE.MakeFuelTank( Owner, EngPos + Vector( 0, 60, 0 ), Angle( 0, 0, 0 ), "Tank_4x4x2", "Tank_4x4x2", "Petrol", "Box" ) or nil
+		local Rad = Factories.acf_rads and Factories.acf_rads( Owner, EngPos + Vector( 0, -60, 0 ), Angle( 0, 0, 0 ), "V3_Rads" )
 		for _, E in ipairs( { Eng, Box, Tank, Rad } ) do if IsValid( E ) then Ents[#Ents + 1] = E end end
 
 		if IsValid( Eng ) and IsValid( Box ) then
@@ -211,4 +237,17 @@ GKV.EnsureOwner( 0, function( Owner, Err )
 			timer.Simple( 0.3, Finish )
 		end
 	end
+
+	-- The makers design asynchronously; wait for the queue to drain (or time out) before
+	-- the assertions and the link test.
+	local Waited = 0
+	timer.Create( "acf_customs_paste_designwait", 0.5, 120, function()
+		Waited = Waited + 0.5
+		local Pending = ACE.AcfCustomsCompat and ACE.AcfCustomsCompat.DesignsInFlight or 0
+		if Pending > 0 and Waited < 60 then return end
+		timer.Remove( "acf_customs_paste_designwait" )
+		if Pending > 0 then Problem( "maker designs still running after 60 s" ) end
+		AssertMakers()
+		LinkTest()
+	end )
 end )

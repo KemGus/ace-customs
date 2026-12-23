@@ -1,0 +1,79 @@
+{
+  "rows": {
+    "skip_acf_chips": {
+      "spawned": false
+    },
+    "gearbox_auto": {
+      "gears": 4,
+      "class": "acf_gearbox",
+      "valid": true,
+      "id": "Auto-L"
+    },
+    "gearbox_manual": {
+      "class": "acf_gearbox",
+      "valid": true,
+      "id": "4Gear-L-L"
+    },
+    "radiator": {
+      "valid": true,
+      "class": "ace_radiator"
+    },
+    "maker_cheat": {
+      "capped": true,
+      "torque": 61496.676194020205,
+      "displacement": 212.05750411731105,
+      "designed": true,
+      "heavy": true,
+      "valid": true,
+      "weight": 5079.5879835631085
+    },
+    "skip_acf_nos": {
+      "spawned": false
+    },
+    "maker_mild": {
+      "weight": 73.9825033580749,
+      "torque": 200.54828562880306,
+      "valid": true,
+      "power": 104.719096548008
+    },
+    "registrations": {
+      "acf_gearbox_cvt": "EntityClasses",
+      "acf_gearbox_auto": "EntityClasses",
+      "acf_gearbox_manual": "EntityClasses",
+      "acf_turbo": "EntityClasses",
+      "acf_rads": "EntityClasses",
+      "acf_engine_flywheel": "EntityClasses",
+      "acf_gearbox_air": "EntityClasses",
+      "acf_nos": "EntityClasses",
+      "acf_chips": "EntityClasses",
+      "acf_supercharger": "EntityClasses",
+      "acf_engine_custom": "EntityClasses",
+      "acf_engine_maker": "EntityClasses"
+    },
+    "links": {
+      "radLinked": true,
+      "pasteOk": true,
+      "fuelLinked": true,
+      "gearLinked": true
+    },
+    "skip_acf_gearbox_air": {
+      "spawned": false
+    },
+    "skip_acf_turbo": {
+      "spawned": false
+    },
+    "engine_custom": {
+      "hasParams": true,
+      "class": "acf_engine",
+      "valid": true,
+      "cylinders": 4,
+      "torque": 156.4199590955945,
+      "displacement": 1.6024711174238575,
+      "fuel": "Petrol",
+      "weight": 76.0286310929527,
+      "displacementOk": true
+    }
+  },
+  "ok": true,
+  "problems": []
+}

@@ -616,8 +616,16 @@ local function NewEvaluator( Ctx, Targets )
 		local Cached = Evaluator.Cache[Key]
 		if Cached then return Cached end
 
-		local Spec = ACE.EngineSpec.Resolve( nil, Copy( Clean ) )
+		-- In-game a full design is thousands of resolves of several hundred microseconds
+		-- each - far too much for one server tick. Run inside a coroutine the search yields
+		-- every few resolves, so a driver can spread it across ticks; outside one (the menu,
+		-- the locked tests) the coroutine check costs nothing and the run is synchronous.
 		Evaluator.Resolves = Evaluator.Resolves + 1
+		if coroutine and coroutine.running and coroutine.running() and Evaluator.Resolves % 8 == 0 then
+			coroutine.yield()
+		end
+
+		local Spec = ACE.EngineSpec.Resolve( nil, Copy( Clean ) )
 
 		local Metrics = MetricsFor( Spec, Clean )
 		local Errors  = TargetErrors( Spec, Targets )

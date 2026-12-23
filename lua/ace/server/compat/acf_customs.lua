@@ -179,6 +179,45 @@ function Compat.ConvertMakerStats( EngineType, FuelType, PeakTorque, PeakMaxRPM,
 	return MotType, Result.best[1].Params, Notes
 end
 
+--- The design targets a maker's stats produce, without running the solver. The async paste
+-- path builds its coroutine on these; the synchronous ConvertMakerStats above stays for the
+-- locked test. Same target rules in both.
+-- @return string|nil Motor type name, or nil and the reason.
+-- @return table Targets for ACE.EngineDesign.Design, or the reason string on failure.
+function Compat.MakerTargets( EngineType, FuelType, PeakTorque, PeakMaxRPM, LimitRPM )
+	if type( PeakTorque ) ~= "number" or PeakTorque ~= PeakTorque or PeakTorque < 1 then
+		return nil, "maker torque missing or invalid"
+	end
+	if type( PeakMaxRPM ) ~= "number" or PeakMaxRPM ~= PeakMaxRPM or PeakMaxRPM < 1 then
+		return nil, "maker peak rpm missing or invalid"
+	end
+	if type( LimitRPM ) ~= "number" or LimitRPM ~= LimitRPM or LimitRPM < 100 then
+		return nil, "maker limit rpm missing or invalid"
+	end
+
+	local IsElec = EngineType == "Electric"
+	local IsTurbine = EngineType == "Turbine" or EngineType == "Pulsejet"
+	local MotType = IsElec and "Electric" or IsTurbine and "Turbine" or "Piston"
+
+	local PowerKW
+	if IsElec or IsTurbine then
+		PowerKW = PeakTorque * ( 1 + PeakMaxRPM / LimitRPM ) * LimitRPM / ( 4 * 9548.8 )
+	else
+		PowerKW = PeakTorque * PeakMaxRPM / 9548.8
+	end
+
+	local Targets = {
+		Type = MotType, Power = PowerKW,
+		Sliders = { Efficiency = 0.6, Reliability = 0.6, Size = 0.3, Weight = 0.3 },
+	}
+	if MotType == "Piston" then
+		Targets.Torque = PeakTorque
+		Targets.Fuel = FuelType == "Diesel" and "Diesel" or FuelType == "Multifuel" and "Multifuel" or "Petrol"
+	end
+
+	return MotType, Targets
+end
+
 -- Everything below needs the game. The locked test only exercises the pure half.
 if not duplicator then return end
 
@@ -226,23 +265,113 @@ end
 --- Spawns an ACE engine from a pasted acf_engine_maker entity. The maker's fields are the
 -- free-form stats of the original: Data4 fuel, Data5 engine type, Data6 peak torque, Data9
 -- and Data10 the rpm figures, in the maker's own positional layout.
+-- A pasted maker spawns at once on placeholder params; the solver runs inside a coroutine,
+-- sliced across ticks by the yield in the solver's evaluator, and the finished design replaces
+-- the placeholder through the entity's own update path. Without the slicing a single paste
+-- would freeze the server for seconds: a design is thousands of resolves.
+local DesignQueue = {}
+
+-- Default-params placeholder for the motor type, so the pasted entity is valid and linkable
+-- while its design runs.
+local function PlaceholderParams( MotType )
+	local TypeDef = ACE.MotorTypes and ACE.MotorTypes[MotType]
+	if not TypeDef then return nil end
+
+	local Params = { Type = MotType }
+	for _, Field in ipairs( TypeDef.Params ) do
+		Params[Field.Name] = Field.Default
+	end
+	return Params
+end
+
+local function FinishDesign( Job, Result )
+	if not Result or not Result.best or not Result.best[1] then
+		Notify( Job.Player, "engine maker " .. Job.Label .. ": no physically valid engine reaches the maker's stats, keeping the placeholder" )
+		return
+	end
+
+	local Engine = Job.Engine
+	if IsValid( Engine ) then
+		local Updated, Why = Engine:Update( { nil, nil, nil, "ace_custom", Result.best[1].Params } )
+		if not Updated then
+			Notify( Job.Player, "engine maker " .. Job.Label .. ": " .. tostring( Why or "the design could not be applied" ) )
+			return
+		end
+	end
+
+	local Notes = {}
+	if Result.impossible then
+		Notes[#Notes + 1] = "maker stats exceed what physics allows: " .. tostring( Result.impossible.message or "capped to the closest valid engine" )
+	end
+
+	if IsValid( Engine ) then
+		local Spec = Engine.Spec
+		local What = Spec and string.format( "%s (%.0f kW, %.0f kg)", tostring( Spec.name ), Spec.peakpower or 0, Spec.weight or 0 ) or "a custom engine"
+		local Extra = #Notes > 0 and " - " .. table.concat( Notes, "; " ) or ""
+		Notify( Job.Player, "engine maker " .. Job.Label .. " is now " .. What .. Extra )
+	end
+end
+
+-- One slice is 8 solver resolves (the yield quantum), a millisecond or four depending on how
+-- cheap resolves are on this server. The pump resumes within a small wall-clock budget per
+-- tick instead of once, so fast servers finish designs proportionally sooner.
+local function PumpDesigns()
+	local Deadline = SysTime() + 0.005
+
+	while true do
+		local Job = DesignQueue[1]
+		if not Job then
+			timer.Remove( "ACE_AcfCustomsDesigns" )
+			return
+		end
+
+		if not IsValid( Job.Engine ) then
+			table.remove( DesignQueue, 1 )
+		else
+			local Ok, Result = coroutine.resume( Job.Co )
+			if not Ok then
+				table.remove( DesignQueue, 1 )
+				Notify( Job.Player, "engine maker " .. Job.Label .. ": the design failed (" .. tostring( Result ) .. "), keeping the placeholder" )
+			elseif coroutine.status( Job.Co ) == "dead" then
+				table.remove( DesignQueue, 1 )
+				FinishDesign( Job, Result )
+			end
+
+			if SysTime() >= Deadline then break end
+		end
+	end
+end
+
 local function MakeMakerEngine( Player, Pos, Angle, Id, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10 )
 	local PeakMax = tonumber( D9 )
 	local Limit = tonumber( D10 )
 	if PeakMax and Limit and PeakMax > Limit then PeakMax = Limit end
 
-	local MotType, Params, Notes = Compat.ConvertMakerStats( tostring( D5 or "" ), tostring( D4 or "" ), tonumber( D6 ), PeakMax, Limit )
+	local MotType, Targets = Compat.MakerTargets( tostring( D5 or "" ), tostring( D4 or "" ), tonumber( D6 ), PeakMax, Limit )
 	if not MotType then
-		Notify( Player, "engine maker " .. tostring( D1 or Id ) .. " skipped (" .. tostring( Params ) .. ")" )
+		Notify( Player, "engine maker " .. tostring( D1 or Id ) .. " skipped (" .. tostring( Targets ) .. ")" )
+		return nil
+	end
+
+	local Params = PlaceholderParams( MotType )
+	if not Params then
+		Notify( Player, "engine maker " .. tostring( D1 or Id ) .. " skipped (motor type " .. tostring( MotType ) .. " is not registered)" )
 		return nil
 	end
 
 	local Engine = ACE.MakeEngine( Player, Pos, Angle, "ace_custom", 1, Params )
-	if IsValid( Engine ) then
-		local Spec = Engine.Spec
-		local What = Spec and string.format( "%s (%.0f kW, %.0f kg)", tostring( Spec.name ), Spec.peakpower or 0, Spec.weight or 0 ) or "a custom engine"
-		local Extra = type( Notes ) == "table" and #Notes > 0 and " - " .. table.concat( Notes, "; " ) or ""
-		Notify( Player, "engine maker " .. tostring( D1 or "maker" ) .. " is now " .. What .. Extra )
+	if not IsValid( Engine ) then return Engine end
+
+	DesignQueue[#DesignQueue + 1] = {
+		Engine = Engine, Player = Player, Label = tostring( D1 or "maker" ),
+		Co = coroutine.create( function() return ACE.EngineDesign.Design( Targets ) end ),
+	}
+	Compat.DesignsInFlight = #DesignQueue
+	if not timer.Exists( "ACE_AcfCustomsDesigns" ) then
+		timer.Create( "ACE_AcfCustomsDesigns", 0, 0, function()
+			PumpDesigns()
+			Compat.DesignsInFlight = #DesignQueue
+		end )
 	end
 	return Engine
 end
