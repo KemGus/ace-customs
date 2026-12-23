@@ -40,6 +40,20 @@ Tables.Engines = {
 	["6.6-I6"]      = { Layout = "I", Cylinders = 6,  Displacement = 5.9, Fuel = "Diesel" },
 }
 
+-- The 45 manual gearbox ids of the extraction. They convert algorithmically
+-- (acf_customs.lua); the list guards the coverage: every one must convert.
+Tables.GearboxManual = {}
+for _, Id in ipairs( {
+	"4Gear-L-LM", "4Gear-L-LMD", "4Gear-L-MM", "4Gear-L-MMD", "4Gear-L-SM", "4Gear-L-SMD",
+	"4Gear-ST-LM", "4Gear-ST-MM", "4Gear-ST-SM", "4Gear-T-LM", "4Gear-T-LMD", "4Gear-T-MM",
+	"4Gear-T-MMD", "4Gear-T-SM", "4Gear-T-SMD", "6Gear-L-LM", "6Gear-L-LMD", "6Gear-L-MM",
+	"6Gear-L-MMD", "6Gear-L-SM", "6Gear-L-SMD", "6Gear-ST-LM", "6Gear-ST-MM", "6Gear-ST-SM",
+	"6Gear-T-LM", "6Gear-T-LMD", "6Gear-T-MM", "6Gear-T-MMD", "6Gear-T-SM", "6Gear-T-SMD",
+	"8Gear-L-LM", "8Gear-L-LMD", "8Gear-L-MM", "8Gear-L-MMD", "8Gear-L-SM", "8Gear-L-SMD",
+	"8Gear-ST-LM", "8Gear-ST-MM", "8Gear-ST-SM", "8Gear-T-LM", "8Gear-T-LMD", "8Gear-T-MM",
+	"8Gear-T-MMD", "8Gear-T-SM", "8Gear-T-SMD",
+} ) do Tables.GearboxManual[Id] = true end
+
 -- The foreign duplicator classes and what paste does with them. Engines convert; the rest is
 -- skipped with a chat notice until its ACE counterpart exists (plan section 4).
 Tables.Classes = {

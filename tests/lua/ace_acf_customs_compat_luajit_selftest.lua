@@ -101,4 +101,29 @@ local Cummins = ACE.EngineSpec.Resolve(nil, CumminsParams)
 assert(Cummins.fuel == "Diesel", "Cummins conversion must burn diesel")
 assert(Cummins.displacement > 5.6 and Cummins.displacement < 6.2, "Cummins displacement wrong: " .. Cummins.displacement)
 
+-- Gearbox ids: every manual customs id converts onto the ACE legacy manual of the same layout,
+-- size and gear count, dual clutch carried into the ACE dual layout letter.
+local GearboxExpected = {
+	["4Gear-L-SM"]   = "4Gear-L-S",
+	["4Gear-L-SMD"]  = "4Gear-LD-S",
+	["4Gear-ST-MM"]  = "4Gear-ST-M",
+		["6Gear-T-LM"]   = "6Gear-T-L",
+	["6Gear-T-LMD"]  = "6Gear-TD-L",
+	["8Gear-L-LM"]   = "8Gear-L-L",
+}
+for CustomsId, AceId in pairs( GearboxExpected ) do
+	local Converted, Why = Compat.ConvertGearboxId( CustomsId )
+	assert(Converted, CustomsId .. ": gearbox conversion failed: " .. tostring( Why ) )
+	assert(Converted == AceId, CustomsId .. ": converted to " .. tostring( Converted ) .. ", expected " .. AceId )
+end
+-- Every extracted manual id converts; none are dropped.
+for cid in pairs( Compat.Tables.Engines ) do end -- engines above; gearbox coverage below
+local GearboxCount = 0
+for cid in pairs( Compat.Tables.GearboxManual or {} ) do
+	GearboxCount = GearboxCount + 1
+	assert( Compat.ConvertGearboxId( cid ), "manual gearbox " .. cid .. " must convert" )
+end
+assert( GearboxCount == 45, "gearbox table must cover all 45 manual ids, has " .. GearboxCount )
+assert( Compat.ConvertGearboxId( "9Gear-X-ZZ" ) == nil, "unknown gearbox ids must fail cleanly" )
+
 print("acf_customs compat selftest: ok")
