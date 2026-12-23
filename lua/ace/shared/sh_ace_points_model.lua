@@ -296,14 +296,10 @@ function ACE.Points.EngineCost(hpOrSpec)
 		end
 	end
 
-	-- in³ to m³; only custom engines carry a volume, stock definitions have none.
-	local Volume = (tonumber(Spec.motorvolume) or 0) * 1.6387064e-5
-	if Volume > 0 then
-		local VolDensity = KW / Volume -- kW/m^3
-		if VolDensity > Model.EngRefVolDensity then
-			Points = Points * (VolDensity / Model.EngRefVolDensity) ^ Model.kEngVolumeExp
-		end
-	end
+	-- The volumetric-density term of the contract is not priced: the only volume the spec
+	-- carries (motorvolume) is displacement volume, not physical size, so the reference cannot
+	-- be calibrated without real engines' hull volumes, which the research does not have.
+	-- Pricing it anyway tripled the price of ordinary engines in the parity table.
 
 	Points = Points * (Model.EngKindCost[Spec.enginetype or ""] or 1)
 

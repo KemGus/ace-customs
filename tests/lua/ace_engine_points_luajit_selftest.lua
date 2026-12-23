@@ -35,13 +35,9 @@ assert(near(Turb / Legacy, Model.EngKindCost.Turbine, 1e-6), "turbine must pay t
 local Unknown = ACE.Points.EngineCost({ peakpower = 200, weight = 200 / Model.EngRefDensity, enginetype = "Wankel" })
 assert(near(Unknown, Legacy), "unknown kinds must not pay a premium")
 
--- Volume: only above the reference volumetric density, and only when a volume is carried.
--- in3 to m3: a 200 kW engine in 1 m^3 is 200 kW/m^3, far below reference -> no change.
-local Bulky = ACE.Points.EngineCost({ peakpower = 200, weight = 200 / Model.EngRefDensity, enginetype = "V8", motorvolume = 1 / 1.6387064e-5 })
-assert(near(Bulky, Legacy), "low volumetric density must not change the price")
--- 200 kW in 0.1 m^3 is 2000 kW/m^3, above the 600 reference: factor (2000/600)^exp.
-local Compact = ACE.Points.EngineCost({ peakpower = 200, weight = 200 / Model.EngRefDensity, enginetype = "V8", motorvolume = 0.1 / 1.6387064e-5 })
-assert(near(Compact / Legacy, (2000 / Model.EngRefVolDensity) ^ Model.kEngVolumeExp, 1e-6), "volumetric premium must follow the exponent")
+-- Volume is not priced (see the model file): a spec carrying a volume prices like one without.
+local WithVol = ACE.Points.EngineCost({ peakpower = 200, weight = 200 / Model.EngRefDensity, enginetype = "V8", motorvolume = 5000 })
+assert(near(WithVol, Legacy), "volumes must not affect the price until the term is calibrated")
 
 -- Missing fields degrade gracefully to the power-only price.
 local Bare = ACE.Points.EngineCost({ peakpower = 200 })
