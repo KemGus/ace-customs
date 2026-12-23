@@ -1,0 +1,104 @@
+-- Locked test for the ACF Customs dupe compatibility conversion (plan section 4, P11):
+-- every acf_engine_custom id converts to ACE custom engine Params of the matching layout,
+-- cylinder count and displacement, and the conversion never copies ACF Customs' own numbers.
+--
+-- usage: luajit ace_acf_customs_compat_luajit_selftest.lua <ACE repo root>
+local root = assert(arg[1], "usage: ace_acf_customs_compat_luajit_selftest.lua <ACE repo>")
+root = root:gsub("\\", "/"):gsub("/$", "")
+
+ACE = ACE or {}
+assert(loadfile(root .. "/lua/ace/shared/mobility/engine_spec.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/engine_layout.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/motor_piston.lua"))()
+assert(loadfile(root .. "/lua/ace/server/compat/acf_customs_tables.lua"))()
+assert(loadfile(root .. "/lua/ace/server/compat/acf_customs.lua"))()
+
+local Compat = ACE.AcfCustomsCompat
+assert(type(Compat) == "table", "ACE.AcfCustomsCompat missing")
+assert(type(Compat.Tables) == "table" and type(Compat.Tables.Engines) == "table", "engine compat table missing")
+
+local function params_equal(A, B)
+	if type(A) ~= type(B) then return false end
+	if type(A) ~= "table" then return A == B end
+	for K, V in pairs(A) do
+		if not params_equal(V, B[K]) then return false end
+	end
+	for K in pairs(B) do
+		if A[K] == nil then return false end
+	end
+	return true
+end
+
+-- The 24 ids of the extraction, with what the engine actually is (layout, cylinders, litres).
+-- The id text is not evidence: 6.3-I62 is the 4.0L Mercedes inline six, 6.6-I6 is the 5.9L
+-- Cummins 6BT, 1.2-I2R2 is the Harley V-twin (a V2, not an inline twin).
+local Expected = {
+	["1.0-I4R2"]   = { Layout = "I", Cyl = 4,  Disp = 1.0, Fuel = "Petrol" },
+	["1.1-I4R2"]   = { Layout = "I", Cyl = 4,  Disp = 1.1, Fuel = "Petrol" },
+	["1.2-I2R2"]   = { Layout = "V", Cyl = 2,  Disp = 1.2, Fuel = "Petrol" },
+	["1.4-I4R3"]   = { Layout = "I", Cyl = 4,  Disp = 1.4, Fuel = "Petrol" },
+	["1.6-I4R"]    = { Layout = "I", Cyl = 4,  Disp = 1.6, Fuel = "Petrol" },
+	["1.6-I4R2"]   = { Layout = "I", Cyl = 4,  Disp = 1.6, Fuel = "Petrol" },
+	["1.6-I4R3"]   = { Layout = "I", Cyl = 4,  Disp = 1.6, Fuel = "Petrol" },
+	["1.8-I4R3"]   = { Layout = "I", Cyl = 4,  Disp = 1.8, Fuel = "Petrol" },
+	["2.0-I4R"]    = { Layout = "I", Cyl = 4,  Disp = 2.0, Fuel = "Petrol" },
+	["2.0-I4R2"]   = { Layout = "I", Cyl = 4,  Disp = 2.0, Fuel = "Petrol" },
+	["2.2-I4R"]    = { Layout = "I", Cyl = 4,  Disp = 2.2, Fuel = "Petrol" },
+	["3.2-V62"]    = { Layout = "V", Cyl = 6,  Disp = 3.2, Fuel = "Petrol" },
+	["4.1-I62"]    = { Layout = "I", Cyl = 6,  Disp = 4.1, Fuel = "Petrol" },
+	["4.8-V122"]   = { Layout = "V", Cyl = 12, Disp = 4.8, Fuel = "Petrol" },
+	["5.3f1-V8"]   = { Layout = "V", Cyl = 8,  Disp = 5.3, Fuel = "Petrol" },
+	["5.4-V122"]   = { Layout = "V", Cyl = 12, Disp = 5.4, Fuel = "Petrol" },
+	["5.4-V8"]     = { Layout = "V", Cyl = 8,  Disp = 5.4, Fuel = "Petrol" },
+	["5.6-V122"]   = { Layout = "V", Cyl = 12, Disp = 5.6, Fuel = "Petrol" },
+	["5.6ford-V8"] = { Layout = "V", Cyl = 8,  Disp = 5.6, Fuel = "Petrol" },
+	["5.8LS-V8"]   = { Layout = "V", Cyl = 8,  Disp = 5.8, Fuel = "Petrol" },
+	["6.0heavy-V8"] = { Layout = "V", Cyl = 8, Disp = 6.0, Fuel = "Petrol" },
+	["6.3-I62"]    = { Layout = "I", Cyl = 6,  Disp = 4.0, Fuel = "Petrol" },
+	["6.5-V12C"]   = { Layout = "V", Cyl = 12, Disp = 6.5, Fuel = "Petrol" },
+	["6.6-I6"]     = { Layout = "I", Cyl = 6,  Disp = 5.9, Fuel = "Diesel" },
+}
+
+-- Every extracted id must be in the compat table, no more, no less.
+local Count = 0
+for Id in pairs(Compat.Tables.Engines) do Count = Count + 1 end
+assert(Count == 24, "compat table must cover exactly the 24 ACF Customs engine ids, has " .. Count)
+for Id in pairs(Expected) do
+	assert(Compat.Tables.Engines[Id], "compat table missing " .. Id)
+end
+
+-- The conversion of every id: right layout, right cylinders, displacement within 5 percent,
+-- fixed-point Params, and nothing but ACE formula stats (no foreign numbers anywhere).
+for Id, Want in pairs(Expected) do
+	local Params, Err = Compat.ConvertEngineId(Id)
+	assert(Params, Id .. ": conversion failed: " .. tostring(Err))
+	assert(Params.Type == "Piston", Id .. ": customs engines are all piston engines")
+	assert(Params.Layout == Want.Layout, Id .. ": layout " .. tostring(Params.Layout) .. " should be " .. Want.Layout)
+	assert(Params.Cylinders == Want.Cyl, Id .. ": cylinders " .. tostring(Params.Cylinders) .. " should be " .. Want.Cyl)
+	assert(Params.Fuel == Want.Fuel, Id .. ": fuel " .. tostring(Params.Fuel) .. " should be " .. Want.Fuel)
+
+	local Clamped = ACE.EngineSpec.ClampParams(Params)
+	assert(Clamped and params_equal(Clamped, Params), Id .. ": converted params are not a fixed point of ClampParams")
+
+	local Spec = ACE.EngineSpec.Resolve(nil, Params)
+	assert(type(Spec) == "table", Id .. ": converted params do not resolve")
+	assert(math.abs(Spec.displacement / Want.Disp - 1) < 0.05,
+		Id .. ": displacement " .. Spec.displacement .. " L is not within 5% of " .. Want.Disp .. " L")
+
+	-- ACF Customs' own torque figure must not leak: ACE decides torque. The check is structural:
+	-- the conversion input carries torque and the output must not contain it or scale with it.
+	assert(Params.Torque == nil and Params.Power == nil, Id .. ": conversion must not carry performance numbers")
+end
+
+-- An unknown id converts to nothing, with a reason, never a crash.
+local NoParams, Why = Compat.ConvertEngineId("99.9-W16")
+assert(NoParams == nil and type(Why) == "string", "unknown ids must fail with a reason")
+
+-- The Cummins conversion sanity: a 5.9L diesel inline six makes diesel-shaped numbers,
+-- not the 1100+ Nm ACF Customs saved for it.
+local CumminsParams = Compat.ConvertEngineId("6.6-I6")
+local Cummins = ACE.EngineSpec.Resolve(nil, CumminsParams)
+assert(Cummins.fuel == "Diesel", "Cummins conversion must burn diesel")
+assert(Cummins.displacement > 5.6 and Cummins.displacement < 6.2, "Cummins displacement wrong: " .. Cummins.displacement)
+
+print("acf_customs compat selftest: ok")

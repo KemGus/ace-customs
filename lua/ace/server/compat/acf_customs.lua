@@ -1,0 +1,123 @@
+-- ACF Customs dupe compatibility (plan section 4, contracts section 8): dupes saved with ACF
+-- Customs entities paste into ACE with ACF Customs not installed. ACE registers the foreign
+-- entity classes with the duplicator and builds ACE entities from the saved fields.
+--
+-- Scope of this pass: acf_engine_custom ids convert to ACE custom engines of the matching
+-- layout, cylinders and displacement, with every stat decided by ACE's formulas. The other
+-- classes are registered so a paste does not fail, but spawn nothing yet: each one produces
+-- a chat notice saying why. Gearbox and engine-maker conversion follow in their own passes.
+--
+-- The pure half (ConvertEngineId, the bore/stroke math) loads in plain LuaJIT for the locked
+-- test; the duplicator registrations guard on the duplicator library existing.
+
+ACE = ACE or {}
+local Compat = ACE.AcfCustomsCompat or {}
+ACE.AcfCustomsCompat = Compat
+
+local Tables = Compat.Tables
+
+--- Builds fixed-point piston Params for a compat table entry.
+-- Bore and stroke are set equal (a square engine) and sized for the displacement; every other
+-- setting is the motor type's default, so ACE's formulas decide the character of the engine.
+-- @param Entry table Layout, Cylinders, Displacement (litres) and Fuel.
+-- @return table|nil Params, or nil and the reason.
+local function ParamsForEntry(Entry)
+	local TypeDef = ACE.MotorTypes and ACE.MotorTypes.Piston
+	if not TypeDef then return nil, "the piston motor type is not registered" end
+
+	-- A square cylinder: volume = pi/4 * bore^2 * stroke, with bore == stroke.
+	local PerCylinder = Entry.Displacement * 1e6 / Entry.Cylinders -- mm^3
+	local Bore = ( 4 * PerCylinder / math.pi ) ^ ( 1 / 3 )
+	Bore = math.floor( Bore * 10 + 0.5 ) / 10 -- the editor's 0.1 mm step
+
+	local Params = { Type = "Piston" }
+	for _, Field in ipairs( TypeDef.Params ) do
+		Params[Field.Name] = Field.Default
+	end
+	Params.Layout    = Entry.Layout
+	Params.Cylinders = Entry.Cylinders
+	Params.Bore      = Bore
+	Params.Stroke    = Bore
+	Params.Fuel      = Entry.Fuel
+
+	-- ClampParams decides validity: a combination the editor could not produce is a bug here,
+	-- not something to silently repair.
+	local Clamped = ACE.EngineSpec.ClampParams( Params )
+	if not Clamped then return nil, "the piston motor type rejected the converted settings" end
+	return Clamped
+end
+
+--- Converts an acf_engine_custom id to ACE custom engine Params.
+-- @param Id string The ACF Customs engine id.
+-- @return table|nil Params, or nil and the reason.
+function Compat.ConvertEngineId( Id )
+	local Entry = Tables and Tables.Engines[Id]
+	if not Entry then return nil, "unknown ACF Customs engine id " .. tostring( Id ) end
+	return ParamsForEntry( Entry )
+end
+
+-- Everything below needs the game. The locked test only exercises the pure half.
+if not duplicator then return end
+
+local NotifyBuffer = {}
+
+--- One chat notice per paste, listing what was converted or skipped, instead of one per entity.
+-- Messages collect while the paste runs and flush shortly after the last one arrives.
+local function Notify( Player, Text )
+	if not IsValid( Player ) then return end
+
+	local Buffer = NotifyBuffer[Player]
+	if not Buffer then
+		Buffer = {}
+		NotifyBuffer[Player] = Buffer
+	end
+	Buffer[#Buffer + 1] = Text
+
+	local TimerName = "ACE_AcfCustomsNotify" .. ( Player.SteamID64 and Player:SteamID64() or "x" )
+	timer.Create( TimerName, 1.5, 1, function()
+		local Lines = NotifyBuffer[Player]
+		NotifyBuffer[Player] = nil
+		if not Lines or not IsValid( Player ) then return end
+
+		Player:ChatPrint( "ACF Customs dupe pasted: " .. table.concat( Lines, "; " ) )
+	end )
+end
+
+--- Spawns an ACE engine from a pasted acf_engine_custom entity.
+local function MakeCustomsEngine( Player, Pos, Angle, Id )
+	local Params, Err = Compat.ConvertEngineId( Id )
+	if not Params then
+		Notify( Player, "engine " .. tostring( Id ) .. " skipped (" .. tostring( Err ) .. ")" )
+		return nil
+	end
+
+	local Engine = ACE.MakeEngine( Player, Pos, Angle, "ace_custom", 1, Params )
+	if IsValid( Engine ) then
+		local Spec = Engine.Spec
+		local What = Spec and string.format( "%s, %.1f L", tostring( Spec.name ), Spec.displacement or 0 ) or "a custom engine"
+		Notify( Player, "engine " .. tostring( Id ) .. " is now " .. What )
+	end
+	return Engine
+end
+
+-- The registrations. Every class of the extraction is covered, so no paste hits an unknown
+-- class: engines convert, everything else is a notice until its ACE counterpart exists.
+if Tables and Tables.Classes then
+	for Class, Entry in pairs( Tables.Classes ) do
+		if Entry.Kind == "engine" then
+			duplicator.RegisterEntityClass( Class, MakeCustomsEngine, "Pos", "Angle", "Id" )
+		elseif Entry.Kind == "skip" then
+			local Why = Entry.Why
+			duplicator.RegisterEntityClass( Class, function( Player )
+				Notify( Player, Class .. " skipped (" .. Why .. ")" )
+				return nil
+			end, "Pos", "Angle" )
+		else
+			-- maker and gearboxes: registered, conversion follows in its own pass.
+			duplicator.RegisterEntityClass( Class, function( Player )
+				Notify( Player, Class .. " skipped (conversion not implemented yet)" )
+				return nil
+			end, "Pos", "Angle" )
+		end
+	end
+end

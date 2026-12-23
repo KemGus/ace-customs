@@ -18,6 +18,8 @@ include("ace/shared/sh_ace_engine_sounds.lua")
 if SERVER then
 	include("ace/server/sv_ace_engine_sounds.lua")
 	include("ace/server/sv_ace_engine_custom.lua")
+	include("ace/server/compat/acf_customs_tables.lua")
+	include("ace/server/compat/acf_customs.lua")
 else
 	include("ace/client/cl_ace_engine_sounds.lua")
 	include("ace/client/cl_ace_exhaust_smoke.lua")
