@@ -725,7 +725,7 @@ local function BuildDesignPage()
 	local Go = vgui.Create( "DButton" )
 	Go:SetText( "Design" )
 	Go:SetTall( 24 )
-	Go:SetTooltip( "Runs the solver. This takes a moment and briefly freezes the menu." )
+	Go:SetTooltip( "Runs the solver in the background; the designs appear here when it finishes." )
 	Menu.CustomDisplay:AddItem( Go )
 
 	-- The results list, filled by the Design button.
