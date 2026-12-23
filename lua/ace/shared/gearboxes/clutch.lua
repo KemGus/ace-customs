@@ -21,7 +21,7 @@ local CDesc = "A standalone clutch for when a full size gearbox is unnecessary o
 ACE.DefineGearbox( "Clutch-S-T", {
 	name = "Clutch, Straight, Tiny",
 	desc = CDesc,
-	model = "models/engines/flywheelclutcht.mdl",
+	model = "models/ace/engines/flywheelclutcht.mdl",
 	category = "Clutch",
 	weight = CTW,
 	parentable = true,

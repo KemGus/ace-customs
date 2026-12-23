@@ -29,7 +29,7 @@ OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "research"))
 BASE = "E:/Programs/Steam/steamapps/common/GarrysMod/garrysmod"
 
 ADDONS = [
-    ("ACE", "E:/GMODDS/ace-worktrees/mobility"),
+    ("ACE", "E:/GMODDS/ace-worktrees/engines-p1"),
     ("ACF-Extra", "E:/GMODDS/research/extra"),
     ("ACF Customs", "E:/GMODDS/research/cm"),
 ]

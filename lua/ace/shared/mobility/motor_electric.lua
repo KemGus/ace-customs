@@ -38,7 +38,7 @@ local FlywheelK = 0.001
 
 -- Model sizing: geometric scale (T / T_ref) ^ (1/3) per size class, clamped like the piston models.
 local Classes = {
-	{ Model = "models/engines/emotor-standalone-tiny.mdl", RefTorque = 100,
+	{ Model = "models/ace/engines/emotor-standalone-tiny.mdl", RefTorque = 100,
 		Mins = { -9.902, -7.462, -5.805 }, Maxs = { 9.012, 7.451, 7.386 }, Sound = "acf_engines/electric_small.wav" },
 	{ Model = "models/engines/emotor-standalone-sml.mdl", RefTorque = 300,
 		Mins = { -3.816, -11.19, -8.281 }, Maxs = { 22.6, 11.18, 11.08 }, Sound = "acf_engines/electric_small.wav" },

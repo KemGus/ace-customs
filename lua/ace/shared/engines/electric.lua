@@ -69,7 +69,7 @@ ACE.DefineEngine( "Electric-Large", {
 ACE.DefineEngine( "Electric-Tiny-NoBatt", {
 	name = "Electric motor, Tiny, Standalone",
 	desc = "Basically a Nissan Leaf motor.  Can power electric razors, desk fans, or your hopes and dreams\n\nElectric motors provide huge amounts of torque, but are very heavy.\n\nStandalone electric motors have no built-in radiator, saving on weight and volume: link a radiator to keep them cool under sustained load.",
-	model = "models/engines/emotor-standalone-tiny.mdl",
+	model = "models/ace/engines/emotor-standalone-tiny.mdl",
 	sound = "acf_engines/electric_small.wav",
 	category = "Electric",
 	fuel = "Electric",
