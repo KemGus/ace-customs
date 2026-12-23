@@ -123,11 +123,11 @@ do
 			end
 			Ent.EntityMods.FuelLink = nil
 		end
-		--radiator link Pasting
-		if Ent.EntityMods and Ent.EntityMods.RadLink and Ent.EntityMods.RadLink.entities then
-			local RadLink = Ent.EntityMods.RadLink
-			if RadLink.entities and next(RadLink.entities) then
-				for _,ID in pairs(RadLink.entities) do
+		--radiator link Pasting (RadiatorLink is the ACF Customs key for the same thing)
+		local RadMod = Ent.EntityMods and ( Ent.EntityMods.RadLink or Ent.EntityMods.RadiatorLink )
+		if RadMod and RadMod.entities then
+			if next( RadMod.entities ) then
+				for _,ID in pairs( RadMod.entities ) do
 					local Linked = CreatedEntities[ ID ]
 					if IsValid( Linked ) then
 						self:Link( Linked )
@@ -135,6 +135,7 @@ do
 				end
 			end
 			Ent.EntityMods.RadLink = nil
+			Ent.EntityMods.RadiatorLink = nil
 		end
 		-- Heater link pasting
 		local HeaterMod = Ent.EntityMods and Ent.EntityMods.HeaterLink

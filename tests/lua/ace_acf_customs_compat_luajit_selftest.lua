@@ -10,6 +10,9 @@ ACE = ACE or {}
 assert(loadfile(root .. "/lua/ace/shared/mobility/engine_spec.lua"))()
 assert(loadfile(root .. "/lua/ace/shared/mobility/engine_layout.lua"))()
 assert(loadfile(root .. "/lua/ace/shared/mobility/motor_piston.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/motor_turbine.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/motor_electric.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/engine_design.lua"))()
 assert(loadfile(root .. "/lua/ace/server/compat/acf_customs_tables.lua"))()
 assert(loadfile(root .. "/lua/ace/server/compat/acf_customs.lua"))()
 
@@ -161,5 +164,46 @@ for CustomsId, Want in pairs( CvtExpected ) do
 	assert( Dual == Want[3], CustomsId .. ": dual " .. tostring( Dual ) .. ", expected " .. tostring( Want[3] ) )
 end
 assert( Compat.ConvertCvtId( "3Gear-L-M2" ) == nil, "unknown CVT ids must fail cleanly" )
+
+-- Engine maker conversion: free-form stats become solver targets, so the result is always a
+-- physically valid ACE engine. A mild petrol maker lands as a plausible piston engine.
+local MotType, Params, Notes = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 200, 5000, 6000 )
+assert( MotType == "Piston", "petrol maker: type " .. tostring( MotType ) )
+assert( type( Params ) == "table", "petrol maker: no params" )
+local MildSpec = ACE.EngineSpec.Resolve( nil, Params )
+assert( MildSpec, "petrol maker: params do not resolve" )
+assert( MildSpec.torque and math.abs( MildSpec.torque / 200 - 1 ) < 0.35,
+	"petrol maker: torque " .. tostring( MildSpec.torque ) .. " vs 200 target" )
+assert( MildSpec.fuel == "Petrol", "petrol maker: fuel " .. tostring( MildSpec.fuel ) )
+
+-- Diesel fuel carries over.
+local DieselType, DieselParams = Compat.ConvertMakerStats( "GenericDiesel", "Diesel", 400, 2200, 3000 )
+assert( DieselType == "Piston", "diesel maker: type" )
+local DieselSpec = ACE.EngineSpec.Resolve( nil, DieselParams )
+assert( DieselSpec and DieselSpec.fuel == "Diesel", "diesel maker: fuel " .. tostring( DieselSpec and DieselSpec.fuel ) )
+
+-- The cheat case: 100000 Nm typed into the maker cannot stay a small light engine - the
+-- conversion must come out as the monster the torque physically requires (or not at all).
+local CheatType, CheatParams = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 100000, 8000, 9000 )
+if CheatType then
+	local CheatSpec = ACE.EngineSpec.Resolve( nil, CheatParams )
+	assert( CheatSpec, "cheat maker: params do not resolve" )
+	assert( CheatSpec.weight > 1500, "cheat maker: a 100000 Nm engine cannot weigh " .. tostring( CheatSpec.weight ) .. " kg" )
+	assert( CheatSpec.torque < 100000 * 1.35, "cheat maker: torque not capped at all: " .. tostring( CheatSpec.torque ) )
+end
+
+-- Electric and turbine makers land on their own types.
+local ElecType, ElecParams = Compat.ConvertMakerStats( "Electric", "Electric", 500, 3000, 6000 )
+assert( ElecType == "Electric", "electric maker: type " .. tostring( ElecType ) )
+assert( ACE.EngineSpec.Resolve( nil, ElecParams ), "electric maker: params do not resolve" )
+local TurbType, TurbParams = Compat.ConvertMakerStats( "Turbine", "Multifuel", 2000, 2000, 3000 )
+assert( TurbType == "Turbine", "turbine maker: type " .. tostring( TurbType ) )
+assert( ACE.EngineSpec.Resolve( nil, TurbParams ), "turbine maker: params do not resolve" )
+
+-- Garbage in: missing or impossible numbers fail cleanly with a reason.
+assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", nil, 5000, 6000 ) == nil, "nil torque must fail" )
+assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 200, -5, 6000 ) == nil, "negative rpm must fail" )
+assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 200, 5000, 50 ) == nil, "limit under 100 must fail" )
+assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 0/0, 5000, 6000 ) == nil, "NaN torque must fail" )
 
 print("acf_customs compat selftest: ok")

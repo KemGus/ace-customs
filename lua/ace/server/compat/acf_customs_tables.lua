@@ -63,7 +63,7 @@ Tables.Classes = {
 	acf_gearbox_auto    = { Kind = "gearbox", Family = "automatic" },
 	acf_gearbox_cvt     = { Kind = "gearbox", Family = "cvt" },
 	acf_gearbox_air     = { Kind = "skip", Why = "airplane gearboxes have no ACE counterpart yet" },
-	acf_rads            = { Kind = "skip", Why = "ACF Customs radiators have no ACE counterpart yet" },
+	acf_rads            = { Kind = "radiator" },
 	acf_turbo           = { Kind = "skip", Why = "turbos are a future ACE boost part" },
 	acf_supercharger    = { Kind = "skip", Why = "superchargers are a future ACE boost part" },
 	acf_nos             = { Kind = "skip", Why = "nitrous has no ACE counterpart" },

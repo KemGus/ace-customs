@@ -114,6 +114,71 @@ function Compat.ConvertCvtId( Id )
 	return "CVT-" .. Layout, Scale, Dual == "D" and 1 or 0
 end
 
+--- Converts an acf_engine_maker's free-form stats into ACE custom params by treating them as
+-- design targets for the solver. This is where the foreign-engine caps live, and there is no
+-- cap table: the solver can only answer with physically valid engines, so a maker whose typed
+-- in torque implies impossible specific power comes out as the big, heavy, expensive engine
+-- the torque actually requires. The cheat stats evaporate into displacement and mass.
+-- Pure function; the locked test drives it.
+-- @param EngineType string The maker's engine type string (GenericPetrol, Turbine, Electric, ...).
+-- @param FuelType string The maker's fuel type string.
+-- @param PeakTorque number Maker peak torque in Nm.
+-- @param PeakMaxRPM number Maker peak power rpm.
+-- @param LimitRPM number Maker limiter rpm.
+-- @return string|nil Motor type name, or nil and the reason.
+-- @return table Params for ACE.EngineSpec.Resolve, or the reason string on failure.
+-- @return table Human-readable conversion notes (losses, impossibility).
+function Compat.ConvertMakerStats( EngineType, FuelType, PeakTorque, PeakMaxRPM, LimitRPM )
+	if type( PeakTorque ) ~= "number" or PeakTorque ~= PeakTorque or PeakTorque < 1 then
+		return nil, "maker torque missing or invalid"
+	end
+	if type( PeakMaxRPM ) ~= "number" or PeakMaxRPM ~= PeakMaxRPM or PeakMaxRPM < 1 then
+		return nil, "maker peak rpm missing or invalid"
+	end
+	if type( LimitRPM ) ~= "number" or LimitRPM ~= LimitRPM or LimitRPM < 100 then
+		return nil, "maker limit rpm missing or invalid"
+	end
+
+	local IsElec = EngineType == "Electric"
+	local IsTurbine = EngineType == "Turbine" or EngineType == "Pulsejet"
+	local MotType = IsElec and "Electric" or IsTurbine and "Turbine" or "Piston"
+
+	-- The maker's own peak-power formulas, so the conversion targets what the original
+	-- actually produced in ACF Customs rather than a reinterpretation of it.
+	local PowerKW
+	if IsElec or IsTurbine then
+		PowerKW = PeakTorque * ( 1 + PeakMaxRPM / LimitRPM ) * LimitRPM / ( 4 * 9548.8 )
+	else
+		PowerKW = PeakTorque * PeakMaxRPM / 9548.8
+	end
+
+	-- Moderate quality preferences: the maker carries no build-quality intent, and with every
+	-- slider at zero the solver breaks ties towards extreme parameter corners. These weights
+	-- only choose among designs that hit the same stats; they never change the stats.
+	local Targets = {
+		Type = MotType, Power = PowerKW,
+		Sliders = { Efficiency = 0.6, Reliability = 0.6, Size = 0.3, Weight = 0.3 },
+	}
+	if MotType == "Piston" then
+		-- Torque is a real target only for pistons: turbines and electrics derive theirs
+		-- from power, and a maker pair inconsistent with that is unsatisfiable by design.
+		Targets.Torque = PeakTorque
+		Targets.Fuel = FuelType == "Diesel" and "Diesel" or FuelType == "Multifuel" and "Multifuel" or "Petrol"
+	end
+
+	local Result = ACE.EngineDesign.Design( Targets )
+	if not Result or not Result.best or not Result.best[1] then
+		return nil, "no physically valid engine reaches the maker's stats"
+	end
+
+	local Notes = {}
+	if Result.impossible then
+		Notes[#Notes + 1] = "maker stats exceed what physics allows: " .. tostring( Result.impossible.message or "capped to the closest valid engine" )
+	end
+
+	return MotType, Result.best[1].Params, Notes
+end
+
 -- Everything below needs the game. The locked test only exercises the pure half.
 if not duplicator then return end
 
@@ -158,6 +223,30 @@ local function MakeCustomsEngine( Player, Pos, Angle, Id )
 	return Engine
 end
 
+--- Spawns an ACE engine from a pasted acf_engine_maker entity. The maker's fields are the
+-- free-form stats of the original: Data4 fuel, Data5 engine type, Data6 peak torque, Data9
+-- and Data10 the rpm figures, in the maker's own positional layout.
+local function MakeMakerEngine( Player, Pos, Angle, Id, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10 )
+	local PeakMax = tonumber( D9 )
+	local Limit = tonumber( D10 )
+	if PeakMax and Limit and PeakMax > Limit then PeakMax = Limit end
+
+	local MotType, Params, Notes = Compat.ConvertMakerStats( tostring( D5 or "" ), tostring( D4 or "" ), tonumber( D6 ), PeakMax, Limit )
+	if not MotType then
+		Notify( Player, "engine maker " .. tostring( D1 or Id ) .. " skipped (" .. tostring( Params ) .. ")" )
+		return nil
+	end
+
+	local Engine = ACE.MakeEngine( Player, Pos, Angle, "ace_custom", 1, Params )
+	if IsValid( Engine ) then
+		local Spec = Engine.Spec
+		local What = Spec and string.format( "%s (%.0f kW, %.0f kg)", tostring( Spec.name ), Spec.peakpower or 0, Spec.weight or 0 ) or "a custom engine"
+		local Extra = type( Notes ) == "table" and #Notes > 0 and " - " .. table.concat( Notes, "; " ) or ""
+		Notify( Player, "engine maker " .. tostring( D1 or "maker" ) .. " is now " .. What .. Extra )
+	end
+	return Engine
+end
+
 -- The registrations. Every class of the extraction is covered, so no paste hits an unknown
 -- class: engines convert, everything else is a notice until its ACE counterpart exists.
 if Tables and Tables.Classes then
@@ -169,6 +258,18 @@ if Tables and Tables.Classes then
 			duplicator.RegisterEntityClass( Class, function( Player )
 				Notify( Player, Class .. " skipped (" .. Why .. ")" )
 				return nil
+			end, "Pos", "Angle" )
+		elseif Entry.Kind == "radiator" then
+			-- ACF Customs has exactly one radiator, a fixed prop; ACE radiators are free-sized
+			-- and their cooling capacity comes from the size. The conversion picks a middle
+			-- size in the shape of a car radiator - close to the original prop's bulk, and the
+			-- link (RadiatorLink) restores through the engine's own paste handling.
+			duplicator.RegisterEntityClass( Class, function( Player, Pos, Angle )
+				local Radiator = ACE.MakeRadiator( Player, Pos, Angle, "ace_radiator", "40:10:30" )
+				if IsValid( Radiator ) then
+					Notify( Player, "radiator is now an ACE radiator (middle size; resize as needed)" )
+				end
+				return Radiator
 			end, "Pos", "Angle" )
 		elseif Entry.Kind == "gearbox" and Entry.Family == "manual" then
 			duplicator.RegisterEntityClass( Class, function( Player, Pos, Angle, Id, G1, G2, G3, G4, G5, G6, G7, G8, G9, G0 )
@@ -213,11 +314,8 @@ if Tables and Tables.Classes then
 				return Gearbox
 			end, "Pos", "Angle", "Id", "Gear1", "Gear2", "Gear3", "Gear4", "Gear5", "Gear6", "Gear7", "Gear8", "Gear9", "Gear0" )
 		else
-			-- the engine maker: registered, conversion follows in its own pass.
-			duplicator.RegisterEntityClass( Class, function( Player )
-				Notify( Player, Class .. " skipped (conversion not implemented yet)" )
-				return nil
-			end, "Pos", "Angle" )
+			duplicator.RegisterEntityClass( Class, MakeMakerEngine, "Pos", "Angle", "Id",
+				"Mod1", "Mod2", "Mod3", "Mod4", "Mod5", "Mod6", "Mod7", "Mod8", "Mod9", "Mod10" )
 		end
 	end
 end
