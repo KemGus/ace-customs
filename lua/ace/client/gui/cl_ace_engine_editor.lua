@@ -807,29 +807,49 @@ local function BuildDesignPage()
 
 	Go.DoClick = function()
 		ClearResults()
+
+		-- The search is thousands of resolves: far too much for one frame even on a fast
+		-- client. It runs inside a coroutine (the solver yields every few resolves) pumped
+		-- one slice per frame, so the game never hitches; the panel fills when it finishes.
 		Message( "DeMsg", "Designing..." )
 
 		local Targets = GatherTargets()
-		local Ok, Result = pcall( ACE.EngineDesign.Design, Targets )
-		if not Ok then
-			Message( "DeMsg", "The solver failed: " .. tostring( Result ) )
+		local Co = coroutine.create( function() return ACE.EngineDesign.Design( Targets ) end )
+
+		timer.Create( "ACE_EngineDesignUI", 0, 0, function()
+			-- The menu can close with a design in flight; nothing needs doing then.
+			if not IsValid( ResultsPanel ) then
+				timer.Remove( "ACE_EngineDesignUI" )
+				return
+			end
+
+			local Ok, Result = coroutine.resume( Co )
+
+			if not Ok then
+				timer.Remove( "ACE_EngineDesignUI" )
+				ClearResults()
+				Message( "DeMsg", "The solver failed: " .. tostring( Result ) )
+				ResultsPanel:InvalidateLayout()
+				return
+			end
+			if coroutine.status( Co ) ~= "dead" then return end
+			timer.Remove( "ACE_EngineDesignUI" )
+			ClearResults()
+
+			if Result.impossible and Result.impossible.message then
+				Message( "DeMsg", tostring( Result.impossible.message ) )
+			elseif #( Result.best or {} ) == 0 then
+				Message( "DeMsg", "No design satisfies these targets within the limits." )
+			else
+				Message( "DeMsg", string.format( "%d designs found (%d candidates tried). Pick one to load it into the editor.", #Result.best, Result.candidates or 0 ) )
+			end
+
+			for Index, Entry in ipairs( Result.best or {} ) do
+				AddCandidate( Index, Entry )
+			end
 			ResultsPanel:InvalidateLayout()
-			return
-		end
-
-		if Result.impossible and Result.impossible.message then
-			Message( "DeMsg", tostring( Result.impossible.message ) )
-		elseif #( Result.best or {} ) == 0 then
-			Message( "DeMsg", "No design satisfies these targets within the limits." )
-		else
-			Message( "DeMsg", string.format( "%d designs found (%d candidates tried). Pick one to load it into the editor.", #Result.best, Result.candidates or 0 ) )
-		end
-
-		for Index, Entry in ipairs( Result.best or {} ) do
-			AddCandidate( Index, Entry )
-		end
-		ResultsPanel:InvalidateLayout()
-		ResultsPanel:InvalidateParent( true )
+			ResultsPanel:InvalidateParent( true )
+		end )
 	end
 
 	Menu.CustomDisplay:PerformLayout()
