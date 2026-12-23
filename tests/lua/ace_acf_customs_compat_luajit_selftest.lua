@@ -145,4 +145,21 @@ for CustomsId, Want in pairs( AutoExpected ) do
 end
 assert( Compat.ConvertAutoId( "9Gear-Q-QA" ) == nil, "unknown automatic ids must fail cleanly" )
 
+-- CVTs convert onto the scalable system; the trailing 2 is a series marker.
+local CvtExpected = {
+	["2Gear-L-M2"]  = { "CVT-L", 1.5, 0 },
+	["2Gear-L-M2D"] = { "CVT-L", 1.5, 1 },
+	["2Gear-T-L2"]  = { "CVT-T", 2.5, 0 },
+	["2Gear-S-S2"]  = { "CVT-ST", 1, 0 },
+	["2Gear-S-L2"]  = { "CVT-ST", 2, 0 },
+}
+for CustomsId, Want in pairs( CvtExpected ) do
+	local AceId, Scale, Dual = Compat.ConvertCvtId( CustomsId )
+	assert( AceId, CustomsId .. ": CVT conversion failed: " .. tostring( Scale ) )
+	assert( AceId == Want[1], CustomsId .. ": id " .. tostring( AceId ) .. ", expected " .. Want[1] )
+	assert( Scale == Want[2], CustomsId .. ": scale " .. tostring( Scale ) .. ", expected " .. tostring( Want[2] ) )
+	assert( Dual == Want[3], CustomsId .. ": dual " .. tostring( Dual ) .. ", expected " .. tostring( Want[3] ) )
+end
+assert( Compat.ConvertCvtId( "3Gear-L-M2" ) == nil, "unknown CVT ids must fail cleanly" )
+
 print("acf_customs compat selftest: ok")

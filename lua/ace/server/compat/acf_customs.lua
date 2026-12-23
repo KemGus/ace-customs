@@ -96,6 +96,24 @@ function Compat.ConvertAutoId( Id )
 	return "Auto-" .. Layout, Scale, tonumber( Gears ), Dual == "D" and 1 or 0
 end
 
+--- Converts an acf_gearbox_cvt id onto the scalable CVT. The trailing 2 in the foreign id is
+-- a series marker, not a gear count: CVTs have no speeds to count. Same size mapping as the
+-- automatics. Note the family letters differ from the automatics': here L is inline.
+-- @param Id string The ACF Customs CVT id.
+-- @return string|nil The scalable ACE id, or nil and the reason.
+-- @return number Scale for the size letter.
+-- @return number Dual setup, 1 or 0.
+function Compat.ConvertCvtId( Id )
+	local Family, Size, Dual = string.match( Id, "^2Gear%-([LST])%-([SML])2(D?)$" )
+	if not Family then return nil, "unknown ACF Customs CVT id " .. tostring( Id ) end
+
+	local Layout = Family == "L" and "L" or Family == "T" and "T" or Family == "S" and "ST" or nil
+	if not Layout then return nil, "unknown ACF Customs CVT family in " .. tostring( Id ) end
+
+	local Scale = Size == "S" and 1 or Size == "M" and 1.5 or Layout == "ST" and 2 or 2.5
+	return "CVT-" .. Layout, Scale, Dual == "D" and 1 or 0
+end
+
 -- Everything below needs the game. The locked test only exercises the pure half.
 if not duplicator then return end
 
@@ -180,8 +198,22 @@ if Tables and Tables.Classes then
 				end
 				return Gearbox
 			end, "Pos", "Angle", "Id", "Gear1", "Gear2", "Gear3", "Gear4", "Gear5", "Gear6", "Gear7", "Gear8", "Gear9", "Gear0" )
+		elseif Entry.Kind == "gearbox" and Entry.Family == "cvt" then
+			duplicator.RegisterEntityClass( Class, function( Player, Pos, Angle, Id, G1, G2, G3, G4, G5, G6, G7, G8, G9, G0 )
+				local AceId, Scale, Dual = Compat.ConvertCvtId( Id )
+				if not AceId then
+					Notify( Player, "gearbox " .. tostring( Id ) .. " skipped (" .. tostring( Scale ) .. ")" )
+					return nil
+				end
+
+				local Gearbox = ACE.MakeGearbox( Player, Pos, Angle, AceId, G1, G2, G3, G4, G5, G6, G7, G8, G9, G0, Scale, 2, Dual )
+				if IsValid( Gearbox ) then
+					Notify( Player, "gearbox " .. tostring( Id ) .. " is now a " .. tostring( AceId ) )
+				end
+				return Gearbox
+			end, "Pos", "Angle", "Id", "Gear1", "Gear2", "Gear3", "Gear4", "Gear5", "Gear6", "Gear7", "Gear8", "Gear9", "Gear0" )
 		else
-			-- maker and CVTs: registered, conversion follows in its own pass.
+			-- the engine maker: registered, conversion follows in its own pass.
 			duplicator.RegisterEntityClass( Class, function( Player )
 				Notify( Player, Class .. " skipped (conversion not implemented yet)" )
 				return nil
