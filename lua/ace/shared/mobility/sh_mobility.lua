@@ -8,6 +8,7 @@ local Files = {
 	"engine_layout.lua",
 	"motor_piston.lua",
 	"motor_turbine.lua",
+	"motor_electric.lua",
 	"engine_editor.lua",
 	"thermal_model.lua",
 	"battery_model.lua",
