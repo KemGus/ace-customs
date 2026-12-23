@@ -2,7 +2,7 @@
  "sources": [
   {
    "addon": "ACE",
-   "root": "E:/GMODDS/ace-worktrees/mobility"
+   "root": "E:/GMODDS/ace-worktrees/engines-p1"
   },
   {
    "addon": "ACF-Extra",
@@ -54,19 +54,7 @@
  },
  "engine_count_total": 403,
  "unparsed_total": 1,
- "model_clashes": [
-  {
-   "model": "models/engines/emotor-standalone-tiny.mdl",
-   "addons": {
-    "ACE": [
-     "f9b984cfbc967217c64b21dc014660d1"
-    ],
-    "ACF Customs": [
-     "01a3d1f9db599843e41679cd56dae940"
-    ]
-   }
-  }
- ],
+ "model_clashes": [],
  "model_shared_identical": [
   {
    "model": "models/engines/1cylb.mdl",
@@ -3202,7 +3190,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b4small.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b4small.mdl",
    "mdl_size": 2388,
    "mdl_md5": "d3f300a46492a8958001cd7a846e2ccc",
    "hull_min": [
@@ -3260,7 +3248,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b4small.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b4small.mdl",
    "mdl_size": 2388,
    "mdl_md5": "d3f300a46492a8958001cd7a846e2ccc",
    "hull_min": [
@@ -3318,7 +3306,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b4med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b4med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "3ecab511210b3d086fce3063e709a7f8",
    "hull_min": [
@@ -3376,7 +3364,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b4med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b4med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "3ecab511210b3d086fce3063e709a7f8",
    "hull_min": [
@@ -3434,7 +3422,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b4med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b4med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "3ecab511210b3d086fce3063e709a7f8",
    "hull_min": [
@@ -3492,7 +3480,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b4med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b4med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "3ecab511210b3d086fce3063e709a7f8",
    "hull_min": [
@@ -3550,7 +3538,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6small.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6small.mdl",
    "mdl_size": 2388,
    "mdl_md5": "96b9c9da452882fc4813a268146dc5aa",
    "hull_min": [
@@ -3608,7 +3596,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "79e7462babfcf518344589021a9e25b3",
    "hull_min": [
@@ -3666,7 +3654,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "79e7462babfcf518344589021a9e25b3",
    "hull_min": [
@@ -3724,7 +3712,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "79e7462babfcf518344589021a9e25b3",
    "hull_min": [
@@ -3782,7 +3770,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6large.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6large.mdl",
    "mdl_size": 2388,
    "mdl_md5": "987f11dca03e823426af536978e3912d",
    "hull_min": [
@@ -3840,7 +3828,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6large.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6large.mdl",
    "mdl_size": 2388,
    "mdl_md5": "987f11dca03e823426af536978e3912d",
    "hull_min": [
@@ -3898,7 +3886,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6large.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6large.mdl",
    "mdl_size": 2388,
    "mdl_md5": "987f11dca03e823426af536978e3912d",
    "hull_min": [
@@ -3956,7 +3944,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6xlarge.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6xlarge.mdl",
    "mdl_size": 2412,
    "mdl_md5": "e124a6df180a4e80c87d01f1a64e8edc",
    "hull_min": [
@@ -4014,7 +4002,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6huge.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6huge.mdl",
    "mdl_size": 2420,
    "mdl_md5": "e9657475dc630ab65df95aa84c5a68a0",
    "hull_min": [
@@ -4072,7 +4060,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/b6med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/b6med.mdl",
    "mdl_size": 2388,
    "mdl_md5": "79e7462babfcf518344589021a9e25b3",
    "hull_min": [
@@ -4130,7 +4118,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotorsmall.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/emotorsmall.mdl",
    "mdl_size": 2504,
    "mdl_md5": "087250780c43f6691138a15419b83654",
    "hull_min": [
@@ -4188,7 +4176,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotormed.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/emotormed.mdl",
    "mdl_size": 2500,
    "mdl_md5": "118f481dc641bdd0c55fb645afc5b88c",
    "hull_min": [
@@ -4246,7 +4234,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotorlarge.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/emotorlarge.mdl",
    "mdl_size": 2504,
    "mdl_md5": "00c1c29e12b6f59c38009a2dac17542c",
    "hull_min": [
@@ -4284,7 +4272,7 @@
    "file": "lua/ace/shared/engines/electric.lua",
    "line": 69,
    "name": "Electric motor, Tiny, Standalone",
-   "model": "models/engines/emotor-standalone-tiny.mdl",
+   "model": "models/ace/engines/emotor-standalone-tiny.mdl",
    "category": "Electric",
    "fuel": "Electric",
    "enginetype": "Electric",
@@ -4304,7 +4292,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotor-standalone-tiny.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/ace/engines/emotor-standalone-tiny.mdl",
    "mdl_size": 4480,
    "mdl_md5": "f9b984cfbc967217c64b21dc014660d1",
    "hull_min": [
@@ -4333,7 +4321,7 @@
     335.04
    ],
    "mdl_error": null,
-   "model_path_norm": "models/engines/emotor-standalone-tiny.mdl"
+   "model_path_norm": "models/ace/engines/emotor-standalone-tiny.mdl"
   },
   {
    "addon": "ACE",
@@ -4362,7 +4350,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotor-standalone-sml.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/emotor-standalone-sml.mdl",
    "mdl_size": 4648,
    "mdl_md5": "237c8c1efae12f97efcee337788e2eaa",
    "hull_min": [
@@ -4420,7 +4408,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotor-standalone-mid.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/emotor-standalone-mid.mdl",
    "mdl_size": 4648,
    "mdl_md5": "4653e5ec45f2be896f7b7d3aa934f428",
    "hull_min": [
@@ -4478,7 +4466,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/emotor-standalone-big.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/emotor-standalone-big.mdl",
    "mdl_size": 4648,
    "mdl_md5": "5822c1d276013bb886d7e794b130e1de",
    "hull_min": [
@@ -4536,7 +4524,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline2s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline2s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "14246559ba3755ae9552694272e0a0b2",
    "hull_min": [
@@ -4594,7 +4582,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline2s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline2s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "14246559ba3755ae9552694272e0a0b2",
    "hull_min": [
@@ -4652,7 +4640,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline2b.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline2b.mdl",
    "mdl_size": 3136,
    "mdl_md5": "376fc6b32fe426053dbe0b3f40648040",
    "hull_min": [
@@ -4710,7 +4698,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline3s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline3s.mdl",
    "mdl_size": 3200,
    "mdl_md5": "73b176c5f90282d34b1e85fc3f9ba581",
    "hull_min": [
@@ -4768,7 +4756,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline3m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline3m.mdl",
    "mdl_size": 3200,
    "mdl_md5": "3bea1c2e40ad7be7daa1d014582c9742",
    "hull_min": [
@@ -4826,7 +4814,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline3b.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline3b.mdl",
    "mdl_size": 3200,
    "mdl_md5": "55db5e9b8edccff4daa2f3d57e9e6ddc",
    "hull_min": [
@@ -4884,7 +4872,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline3s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline3s.mdl",
    "mdl_size": 3200,
    "mdl_md5": "73b176c5f90282d34b1e85fc3f9ba581",
    "hull_min": [
@@ -4942,7 +4930,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline3m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline3m.mdl",
    "mdl_size": 3200,
    "mdl_md5": "3bea1c2e40ad7be7daa1d014582c9742",
    "hull_min": [
@@ -5000,7 +4988,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline3b.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline3b.mdl",
    "mdl_size": 3200,
    "mdl_md5": "55db5e9b8edccff4daa2f3d57e9e6ddc",
    "hull_min": [
@@ -5058,7 +5046,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "1bee99d14369cf5ef421f0c3b837349a",
    "hull_min": [
@@ -5116,7 +5104,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4m.mdl",
    "mdl_size": 3136,
    "mdl_md5": "78c451fd2c0a3587de8a09ef31ea77be",
    "hull_min": [
@@ -5174,7 +5162,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4l.mdl",
    "mdl_size": 3136,
    "mdl_md5": "4009ebdce31983c9d7e0ce1e6c1a4636",
    "hull_min": [
@@ -5232,7 +5220,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "1bee99d14369cf5ef421f0c3b837349a",
    "hull_min": [
@@ -5290,7 +5278,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4m.mdl",
    "mdl_size": 3136,
    "mdl_md5": "78c451fd2c0a3587de8a09ef31ea77be",
    "hull_min": [
@@ -5348,7 +5336,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4l.mdl",
    "mdl_size": 3136,
    "mdl_md5": "4009ebdce31983c9d7e0ce1e6c1a4636",
    "hull_min": [
@@ -5406,7 +5394,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline5s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline5s.mdl",
    "mdl_size": 3200,
    "mdl_md5": "6f6624567a883efa8887f68bb8e2e186",
    "hull_min": [
@@ -5464,7 +5452,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline5m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline5m.mdl",
    "mdl_size": 3200,
    "mdl_md5": "072e3f5643a95d440c7c81957158f304",
    "hull_min": [
@@ -5522,7 +5510,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline5s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline5s.mdl",
    "mdl_size": 3200,
    "mdl_md5": "6f6624567a883efa8887f68bb8e2e186",
    "hull_min": [
@@ -5580,7 +5568,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline5m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline5m.mdl",
    "mdl_size": 3200,
    "mdl_md5": "072e3f5643a95d440c7c81957158f304",
    "hull_min": [
@@ -5638,7 +5626,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "809d5c1e7cc22ac117f7b3211d12334c",
    "hull_min": [
@@ -5696,7 +5684,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6m.mdl",
    "mdl_size": 3136,
    "mdl_md5": "99a9402ad4642e0dbe890658651e06f6",
    "hull_min": [
@@ -5754,7 +5742,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6l.mdl",
    "mdl_size": 3136,
    "mdl_md5": "6de50017fc6cb272c5c44a2a9bb17f7b",
    "hull_min": [
@@ -5812,7 +5800,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "809d5c1e7cc22ac117f7b3211d12334c",
    "hull_min": [
@@ -5870,7 +5858,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6m.mdl",
    "mdl_size": 3136,
    "mdl_md5": "99a9402ad4642e0dbe890658651e06f6",
    "hull_min": [
@@ -5928,7 +5916,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6l.mdl",
    "mdl_size": 3136,
    "mdl_md5": "6de50017fc6cb272c5c44a2a9bb17f7b",
    "hull_min": [
@@ -5986,7 +5974,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/radial7s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/radial7s.mdl",
    "mdl_size": 2036,
    "mdl_md5": "792ca619150c83e7424b5700a28bddc8",
    "hull_min": [
@@ -6044,7 +6032,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/radial7m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/radial7m.mdl",
    "mdl_size": 2036,
    "mdl_md5": "fa89f994c6467e85294b193fe5c4a154",
    "hull_min": [
@@ -6102,7 +6090,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/radial7l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/radial7l.mdl",
    "mdl_size": 2036,
    "mdl_md5": "2a219fba39127bdbbdb0f969bd499036",
    "hull_min": [
@@ -6160,7 +6148,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/radial7m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/radial7m.mdl",
    "mdl_size": 2036,
    "mdl_md5": "fa89f994c6467e85294b193fe5c4a154",
    "hull_min": [
@@ -6218,7 +6206,7 @@
    "layout_field": "model",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/wankel_2_small.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/wankel_2_small.mdl",
    "mdl_size": 2428,
    "mdl_md5": "08ed3d068f4db242dfe08948afadca0e",
    "hull_min": [
@@ -6276,7 +6264,7 @@
    "layout_field": "model",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/wankel_2_med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/wankel_2_med.mdl",
    "mdl_size": 2428,
    "mdl_md5": "0b4da47fa90ceb2fe7b99fc4cc0606c1",
    "hull_min": [
@@ -6334,7 +6322,7 @@
    "layout_field": "model",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/wankel_3_med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/wankel_3_med.mdl",
    "mdl_size": 2428,
    "mdl_md5": "534b7f2c0e21d75236247328f87ee062",
    "hull_min": [
@@ -6392,7 +6380,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/wankel_4_med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/wankel_4_med.mdl",
    "mdl_size": 2428,
    "mdl_md5": "c07406b4bb905d3325f628d6361687e3",
    "hull_min": [
@@ -6450,7 +6438,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/1cylsml.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/1cylsml.mdl",
    "mdl_size": 3732,
    "mdl_md5": "8c6da8c6bc43743bf65b01409ecf78f0",
    "hull_min": [
@@ -6508,7 +6496,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/1cylmed.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/1cylmed.mdl",
    "mdl_size": 3732,
    "mdl_md5": "53641f8c73ffe529f0aa492916c69544",
    "hull_min": [
@@ -6566,7 +6554,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/1cylbig.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/1cylbig.mdl",
    "mdl_size": 3732,
    "mdl_md5": "70fb99424df5d36d6a83c3f839a9ef16",
    "hull_min": [
@@ -6624,7 +6612,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline2s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline2s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "14246559ba3755ae9552694272e0a0b2",
    "hull_min": [
@@ -6682,7 +6670,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "1bee99d14369cf5ef421f0c3b837349a",
    "hull_min": [
@@ -6740,7 +6728,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v4s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v4s.mdl",
    "mdl_size": 7464,
    "mdl_md5": "e07b1ba5f9e5a7d2396024595e21646f",
    "hull_min": [
@@ -6798,7 +6786,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline4s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline4s.mdl",
    "mdl_size": 3136,
    "mdl_md5": "1bee99d14369cf5ef421f0c3b837349a",
    "hull_min": [
@@ -6856,7 +6844,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v6small.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v6small.mdl",
    "mdl_size": 7468,
    "mdl_md5": "8753b58385f50f67da1491870c34da6a",
    "hull_min": [
@@ -6914,7 +6902,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8s.mdl",
    "mdl_size": 7468,
    "mdl_md5": "d5c7655e8510ad319ee2badc17b220fe",
    "hull_min": [
@@ -6972,7 +6960,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/inline6m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/inline6m.mdl",
    "mdl_size": 3136,
    "mdl_md5": "99a9402ad4642e0dbe890658651e06f6",
    "hull_min": [
@@ -7030,7 +7018,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8m.mdl",
    "mdl_size": 7468,
    "mdl_md5": "8861da00d027d3958a1a76838b85aec3",
    "hull_min": [
@@ -7088,7 +7076,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v10sml.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v10sml.mdl",
    "mdl_size": 7456,
    "mdl_md5": "bb39b89c244d09f16cc327c83bf4ed1a",
    "hull_min": [
@@ -7146,7 +7134,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v10sml.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v10sml.mdl",
    "mdl_size": 7456,
    "mdl_md5": "bb39b89c244d09f16cc327c83bf4ed1a",
    "hull_min": [
@@ -7204,7 +7192,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12s.mdl",
    "mdl_size": 7464,
    "mdl_md5": "c235dc8020832dfaba8bfd5eadf3e8f9",
    "hull_min": [
@@ -7262,7 +7250,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12l.mdl",
    "mdl_size": 7464,
    "mdl_md5": "0c09856903094c20a19935ecc1867344",
    "hull_min": [
@@ -7320,7 +7308,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/turbine_s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/turbine_s.mdl",
    "mdl_size": 2768,
    "mdl_md5": "abe7bb6f0f5b877cb878377d0cd0b73b",
    "hull_min": [
@@ -7378,7 +7366,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/turbine_m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/turbine_m.mdl",
    "mdl_size": 2768,
    "mdl_md5": "d82436dd8963478b47476ddd85849e8d",
    "hull_min": [
@@ -7436,7 +7424,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/turbine_l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/turbine_l.mdl",
    "mdl_size": 2768,
    "mdl_md5": "243a96bc0273f57f45482995c2fc0c51",
    "hull_min": [
@@ -7494,7 +7482,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_s.mdl",
    "mdl_size": 2968,
    "mdl_md5": "8139e65ba58a62e7b353936b1d2e487c",
    "hull_min": [
@@ -7552,7 +7540,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_m.mdl",
    "mdl_size": 2968,
    "mdl_md5": "a8dbf62ae28ed5f83fca582150ec8263",
    "hull_min": [
@@ -7610,7 +7598,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_l.mdl",
    "mdl_size": 2968,
    "mdl_md5": "c3da46946aef91fb10485b83582ee534",
    "hull_min": [
@@ -7668,7 +7656,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_s.mdl",
    "mdl_size": 2968,
    "mdl_md5": "8139e65ba58a62e7b353936b1d2e487c",
    "hull_min": [
@@ -7726,7 +7714,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_m.mdl",
    "mdl_size": 2968,
    "mdl_md5": "a8dbf62ae28ed5f83fca582150ec8263",
    "hull_min": [
@@ -7784,7 +7772,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_l.mdl",
    "mdl_size": 2968,
    "mdl_md5": "c3da46946aef91fb10485b83582ee534",
    "hull_min": [
@@ -7842,7 +7830,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/turbine_s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/turbine_s.mdl",
    "mdl_size": 2768,
    "mdl_md5": "abe7bb6f0f5b877cb878377d0cd0b73b",
    "hull_min": [
@@ -7900,7 +7888,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/turbine_m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/turbine_m.mdl",
    "mdl_size": 2768,
    "mdl_md5": "d82436dd8963478b47476ddd85849e8d",
    "hull_min": [
@@ -7958,7 +7946,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/turbine_l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/turbine_l.mdl",
    "mdl_size": 2768,
    "mdl_md5": "243a96bc0273f57f45482995c2fc0c51",
    "hull_min": [
@@ -8016,7 +8004,7 @@
    "layout_field": null,
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/gasturbine_l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/gasturbine_l.mdl",
    "mdl_size": 2968,
    "mdl_md5": "c3da46946aef91fb10485b83582ee534",
    "hull_min": [
@@ -8074,7 +8062,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v10sml.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v10sml.mdl",
    "mdl_size": 7456,
    "mdl_md5": "bb39b89c244d09f16cc327c83bf4ed1a",
    "hull_min": [
@@ -8132,7 +8120,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v10med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v10med.mdl",
    "mdl_size": 7456,
    "mdl_md5": "c518b19a9eb26e0599e9931918e6f1f4",
    "hull_min": [
@@ -8190,7 +8178,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v10big.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v10big.mdl",
    "mdl_size": 7456,
    "mdl_md5": "cf4f972e63873ef18511e197db3f9acd",
    "hull_min": [
@@ -8248,7 +8236,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v10big.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v10big.mdl",
    "mdl_size": 7456,
    "mdl_md5": "cf4f972e63873ef18511e197db3f9acd",
    "hull_min": [
@@ -8306,7 +8294,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12s.mdl",
    "mdl_size": 7464,
    "mdl_md5": "c235dc8020832dfaba8bfd5eadf3e8f9",
    "hull_min": [
@@ -8364,7 +8352,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12s.mdl",
    "mdl_size": 7464,
    "mdl_md5": "c235dc8020832dfaba8bfd5eadf3e8f9",
    "hull_min": [
@@ -8422,7 +8410,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12l.mdl",
    "mdl_size": 7464,
    "mdl_md5": "0c09856903094c20a19935ecc1867344",
    "hull_min": [
@@ -8480,7 +8468,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12l.mdl",
    "mdl_size": 7464,
    "mdl_md5": "0c09856903094c20a19935ecc1867344",
    "hull_min": [
@@ -8538,7 +8526,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12s.mdl",
    "mdl_size": 7464,
    "mdl_md5": "c235dc8020832dfaba8bfd5eadf3e8f9",
    "hull_min": [
@@ -8596,7 +8584,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12m.mdl",
    "mdl_size": 7464,
    "mdl_md5": "2cc7ddd70a9b490d45f4006b9b55f5a4",
    "hull_min": [
@@ -8654,7 +8642,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12l.mdl",
    "mdl_size": 7464,
    "mdl_md5": "0c09856903094c20a19935ecc1867344",
    "hull_min": [
@@ -8712,7 +8700,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12m.mdl",
    "mdl_size": 7464,
    "mdl_md5": "2cc7ddd70a9b490d45f4006b9b55f5a4",
    "hull_min": [
@@ -8770,7 +8758,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8l.mdl",
    "mdl_size": 7468,
    "mdl_md5": "c4a860fb188a57d07d47d2141a4d0ce8",
    "hull_min": [
@@ -8828,7 +8816,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12l.mdl",
    "mdl_size": 7464,
    "mdl_md5": "0c09856903094c20a19935ecc1867344",
    "hull_min": [
@@ -8886,7 +8874,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12lbig.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12lbig.mdl",
    "mdl_size": 7504,
    "mdl_md5": "609458bbed3c921a8a4e01c537f3ff04",
    "hull_min": [
@@ -8944,7 +8932,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v12lbig.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v12lbig.mdl",
    "mdl_size": 7504,
    "mdl_md5": "609458bbed3c921a8a4e01c537f3ff04",
    "hull_min": [
@@ -9002,7 +8990,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v-twins2.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v-twins2.mdl",
    "mdl_size": 3308,
    "mdl_md5": "568d9ad83106baaec65cd915f78fcba1",
    "hull_min": [
@@ -9060,7 +9048,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v-twinm2.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v-twinm2.mdl",
    "mdl_size": 3308,
    "mdl_md5": "ced1875cf77c6d6d9ff1fa553b1bfd59",
    "hull_min": [
@@ -9118,7 +9106,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v-twinl2.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v-twinl2.mdl",
    "mdl_size": 3308,
    "mdl_md5": "3849f79768ae730183bd75f84dd6a404",
    "hull_min": [
@@ -9176,7 +9164,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v4s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v4s.mdl",
    "mdl_size": 7464,
    "mdl_md5": "e07b1ba5f9e5a7d2396024595e21646f",
    "hull_min": [
@@ -9234,7 +9222,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v4m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v4m.mdl",
    "mdl_size": 7464,
    "mdl_md5": "cb9fd0b7537b4d371e608f77878ec388",
    "hull_min": [
@@ -9292,7 +9280,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v6small.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v6small.mdl",
    "mdl_size": 7468,
    "mdl_md5": "8753b58385f50f67da1491870c34da6a",
    "hull_min": [
@@ -9334,7 +9322,7 @@
    "category": "V6",
    "fuel": "Petrol",
    "enginetype": "V6",
-   "desc": "Heavy duty 6V71 v6, throatier than an LA whore, but loaded with torque\\n\\nV6s are more torquey than the Boxer and Inline 6s but suffer in power",
+   "desc": "Heavy duty petrol V6, throatier than an LA whore, but loaded with torque\\n\\nV6s are more torquey than the Boxer and Inline 6s but suffer in power",
    "sound": "acf_engines/v6_petrolmedium.wav",
    "weight": 360.0,
    "torque": 708.0,
@@ -9350,7 +9338,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v6med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v6med.mdl",
    "mdl_size": 7464,
    "mdl_md5": "8eaea3864a3668547b9623bf8b7fb44a",
    "hull_min": [
@@ -9386,7 +9374,7 @@
    "id": "5.2-V6",
    "kind": "DefineEngine",
    "file": "lua/ace/shared/engines/v6.lua",
-   "line": 35,
+   "line": 32,
    "name": "5.2L V6 Diesel",
    "model": "models/engines/v6med.mdl",
    "category": "V6",
@@ -9408,7 +9396,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v6med.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v6med.mdl",
    "mdl_size": 7464,
    "mdl_md5": "8eaea3864a3668547b9623bf8b7fb44a",
    "hull_min": [
@@ -9444,7 +9432,7 @@
    "id": "12.0-V6",
    "kind": "DefineEngine",
    "file": "lua/ace/shared/engines/v6.lua",
-   "line": 50,
+   "line": 47,
    "name": "12.0L V6 Petrol",
    "model": "models/engines/v6large.mdl",
    "category": "V6",
@@ -9466,7 +9454,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v6large.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v6large.mdl",
    "mdl_size": 7468,
    "mdl_md5": "6005ef411e371c23ef5e0bc7d14fed47",
    "hull_min": [
@@ -9502,7 +9490,7 @@
    "id": "15.0-V6",
    "kind": "DefineEngine",
    "file": "lua/ace/shared/engines/v6.lua",
-   "line": 65,
+   "line": 62,
    "name": "15.0L V6 Diesel",
    "model": "models/engines/v6large.mdl",
    "category": "V6",
@@ -9524,7 +9512,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v6large.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v6large.mdl",
    "mdl_size": 7468,
    "mdl_md5": "6005ef411e371c23ef5e0bc7d14fed47",
    "hull_min": [
@@ -9582,7 +9570,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8s.mdl",
    "mdl_size": 7468,
    "mdl_md5": "d5c7655e8510ad319ee2badc17b220fe",
    "hull_min": [
@@ -9640,7 +9628,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8m.mdl",
    "mdl_size": 7468,
    "mdl_md5": "8861da00d027d3958a1a76838b85aec3",
    "hull_min": [
@@ -9698,7 +9686,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8l.mdl",
    "mdl_size": 7468,
    "mdl_md5": "c4a860fb188a57d07d47d2141a4d0ce8",
    "hull_min": [
@@ -9756,7 +9744,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8s.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8s.mdl",
    "mdl_size": 7468,
    "mdl_md5": "d5c7655e8510ad319ee2badc17b220fe",
    "hull_min": [
@@ -9814,7 +9802,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8m.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8m.mdl",
    "mdl_size": 7468,
    "mdl_md5": "8861da00d027d3958a1a76838b85aec3",
    "hull_min": [
@@ -9872,7 +9860,7 @@
    "layout_field": "id",
    "model_exists": true,
    "model_source": "addon",
-   "mdl_path": "E:/GMODDS/ace-worktrees/mobility\\models/engines/v8l.mdl",
+   "mdl_path": "E:/GMODDS/ace-worktrees/engines-p1\\models/engines/v8l.mdl",
    "mdl_size": 7468,
    "mdl_md5": "c4a860fb188a57d07d47d2141a4d0ce8",
    "hull_min": [

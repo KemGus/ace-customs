@@ -37,7 +37,7 @@ do
 end
 
 local EngineModel = ACE.EngineModel
-local LayoutAlias = { Single = "I", W = "V" }
+local LayoutAlias = { Single = "I" }
 local AxisIndex   = { x = 1, y = 2, z = 3 }
 
 -- Models of a layout, built once (the data is static).

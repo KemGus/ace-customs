@@ -2,7 +2,9 @@
 """Generate lua/ace/shared/mobility/engine_model_data.lua for ACE.EngineModel.Resolve.
 
 Input : docs/engines/research/model_inventory.json (P3: hulls read from the .mdl headers, inches)
-        and the ACE engine definitions in lua/ace/shared/engines (for displacement, stroke, bore).
+        and the engine definitions of ACE and ACF-Extra (for displacement, stroke, bore).
+        ACF-Extra engines count only for the models ACE has adopted into models/ace/engines/;
+        they extend coverage to the layouts and cylinder counts ACE has no models of its own for.
 Output: one row per ACE piston/radial/Wankel model that exists under models/, plus the crank axis
         per layout, worked out from the hulls.
 
@@ -51,9 +53,16 @@ def read_header_hull(path):
     return struct.unpack_from("<3f", head, 104), struct.unpack_from("<3f", head, 116)
 
 
+EXTRA_ROOT = "E:/GMODDS/research/extra"
+
+
+def addon_root(engine):
+    return EXTRA_ROOT if engine.get("addon") == "ACF-Extra" else REPO
+
+
 def definition_fields(engine):
     """displacement (L), stroke (m), bore (m), cylinders written in the engine's definition block."""
-    path = os.path.join(REPO, engine["file"])
+    path = os.path.join(addon_root(engine), engine["file"])
     with open(path, encoding="utf-8", errors="replace") as f:
         lines = f.read().splitlines()
     out = {}
@@ -69,9 +78,27 @@ def definition_fields(engine):
 def id_litres(engine_id):
     m = re.match(r"([0-9.]+)\s*(cc|L)?", engine_id)
     if not m:
+        # ACF-Extra ids put the litres after the layout letters: B8-3.8, R3-1.2, I12-13.0.
+        m = re.search(r"-([0-9.]+)\s*(cc|L)?", engine_id)
+    if not m:
         return None
     v = float(m.group(1))
     return v / 1000 if m.group(2) == "cc" else v
+
+
+def name_litres(name):
+    """Litres written out in the engine name: "B8 3.8L Flat 8 Petrol", "13.0L I12"."""
+    if not name:
+        return None
+    m = re.search(r"([0-9.]+)\s*L", name)
+    if m:
+        return float(m.group(1))
+    m = re.search(r"([0-9.]+)\s*cc", name)
+    return float(m.group(1)) / 1000 if m else None
+
+
+def litres_of(engine):
+    return definition_fields(engine).get("displacement") or name_litres(engine.get("name")) or id_litres(engine["id"])
 
 
 def model_class(engine):
@@ -91,13 +118,13 @@ def file_digits(model):
 
 
 def displacement_l(engine):
-    """Displacement in litres: the definition's `displacement`, else read from the id."""
-    return definition_fields(engine).get("displacement") or id_litres(engine["id"])
+    """Displacement in litres: the definition's `displacement`, else the name, else the id."""
+    return litres_of(engine)
 
 
 def bore_stroke_mm(engine, cyl):
     f = definition_fields(engine)
-    vd = f.get("displacement") or id_litres(engine["id"])
+    vd = litres_of(engine)
     if not vd:
         return None
     n = f.get("cylinders", cyl)
@@ -118,7 +145,10 @@ def crank_axes(rows):
         by_layout[r["layout"]].append(r)
     result = {}
     for layout, rs in by_layout.items():
-        if len({r["cyl"] for r in rs}) < 2:
+        # Radials never grow a crank axis: the cylinders wrap the shaft, so more of them means
+        # a wider disk, not a longer engine. They scale uniformly and pick the model of the
+        # nearest cylinder count instead of stretching one.
+        if layout == "R" or len({r["cyl"] for r in rs}) < 2:
             result[layout] = None
             continue
         best, best_slope = None, -1e9
@@ -167,14 +197,32 @@ def size_classes(rows, axes):
 
 def main():
     inv = json.load(open(INVENTORY, encoding="utf-8"))
+
+    # Layouts the piston motor type can express. ACF-Extra also covers VR and X engines and
+    # pulsejets; those models sit in models/ace/engines/ unused until a motor type wants them.
+    supported = {"I", "V", "B", "W", "R", "Wankel"}
+
+    def adopted_path(mp):
+        """The in-tree path of an adopted ACF-Extra model, or None when ACE does not ship it."""
+        base = os.path.basename(mp)
+        cand = "models/ace/engines/" + base
+        return cand if os.path.isfile(os.path.join(REPO, cand)) else None
+
     by_model = defaultdict(list)
     for e in inv["engines"]:
-        if e["addon"] != "ACE" or not e["model_exists"] or not e["hull_min"]:
+        if not e["model_exists"] or not e["hull_min"]:
             continue
         mp = e["model_path_norm"]
+        if e["addon"] == "ACF-Extra":
+            mp = adopted_path(mp)
+            if mp is None:
+                continue
+        elif e["addon"] != "ACE":
+            continue
         if not os.path.isfile(os.path.join(REPO, mp)):
             continue
-        if model_class(e) is None:
+        cls = model_class(e)
+        if cls is None or cls[0] not in supported:
             continue
         by_model[mp].append(e)
 
