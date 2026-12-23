@@ -464,10 +464,26 @@ do
 	for _, Gpath in ipairs(Paths) do
 		for _, folder in ipairs(folders) do
 
+			-- Definitions from the legacy path are foreign: written for other addons' balance,
+			-- not ACE's. Engines they register are marked so the resolver can cap them to what
+			-- ACE's own physics would allow (ACE.EngineCaps, engine_spec.lua).
+			local Foreign = Gpath == "acf/shared/"
 			local folderData = file.Find( Gpath .. folder .. "/*.lua", "LUA" )
 			for _, v in pairs( folderData ) do
 				AddCSLuaFile( Gpath .. folder .. "/" .. v )
-				include( Gpath .. folder .. "/" .. v )
+				if Foreign and folder == "engines" then
+					local Real = ACE.DefineEngine
+					ACE.DefineEngine = function( Id, Data )
+						Data.foreign = true
+						return Real( Id, Data )
+					end
+					-- Protected so an erroring extension can't leak the wrapper into other files.
+					local Ok, Err = pcall( include, Gpath .. folder .. "/" .. v )
+					ACE.DefineEngine = Real
+					if not Ok then error( Err, 0 ) end
+				else
+					include( Gpath .. folder .. "/" .. v )
+				end
 			end
 
 		end

@@ -7,9 +7,14 @@
 ACE = ACE or {}
 
 ACE.MotorTypes    = ACE.MotorTypes or {}
--- Caps by motor type id: { KWPerKg = n, KWPerHullL = n, NmPerDispL = n }. Empty until P5 fills it
--- from the sourced real-engine data. A nil limit is not checked.
+-- Caps by motor type id: { KWPerKg = n, KWPerHullL = n, NmPerDispL = n }. A nil limit is not
+-- checked. Foreign engines (anything not written for ACE, loaded through the legacy acf/shared
+-- path) are capped by their enginetype's entry, falling back to ACE.EngineCaps.Foreign. The
+-- Foreign values are the edge of ACE's own piston design space, measured over the whole legal
+-- parameter envelope (tests/lua/ace_engine_foreign_caps_luajit_selftest.lua remeasures them):
+-- a foreign engine can be exactly as strong as the strongest custom ACE allows, never stronger.
 ACE.EngineCaps    = ACE.EngineCaps or {}
+ACE.EngineCaps.Foreign = ACE.EngineCaps.Foreign or { NmPerDispL = 245, KWPerKg = 8.3 }
 -- Balance multiplier by fuel type. A missing entry is 1.
 ACE.EngineBalance = ACE.EngineBalance or {}
 
@@ -253,8 +258,16 @@ function EngineSpec.Resolve( Def, Params )
 		local Spec = DeepCopy( Def )
 
 		if Def.foreign then
+			-- Foreign definitions carry no displacement, but their ids do: ACE-style "3.8-B8"
+			-- leads with it, ACF-Extra-style "B8-3.8" trails it. Needed for the torque cap.
+			if not IsNumber( Spec.displacement ) and type( Spec.id ) == "string" then
+				local Litres = tonumber( Spec.id:match( "^%s*([%d.]+)%s*[A-Za-z-]" ) )
+					or tonumber( Spec.id:match( "%-%s*([%d.]+)%s*$" ) )
+				if Litres then Spec.displacement = Litres end
+			end
+
 			Spec.real = { torque = Spec.torque, peakpower = Spec.peakpower, weight = Spec.weight }
-			ApplyCaps( Spec, ACE.EngineCaps[Spec.enginetype] )
+			ApplyCaps( Spec, ACE.EngineCaps[Spec.enginetype] or ACE.EngineCaps.Foreign )
 		end
 		return Spec
 	end
