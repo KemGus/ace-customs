@@ -593,8 +593,13 @@ local function GatherTargets()
 		Targets.RpmMin = T.RpmMin
 		Targets.RpmMax = T.RpmMax
 	end
-	if T.Fuel and T.Fuel ~= "" then Targets.Fuel = T.Fuel end
-	if T.Aspiration and T.Aspiration ~= "" then Targets.Aspiration = T.Aspiration end
+	-- Fuel and aspiration only exist on motor types that have those parameters; sending them
+	-- to a type that doesn't (a turbine is always multifuel) makes the solver reject them.
+	local Def = ACE.MotorTypes and ACE.MotorTypes[T.Type]
+	local Has = {}
+	for _, Field in ipairs( Def and Def.Params or {} ) do Has[Field.Name] = true end
+	if Has.Fuel and T.Fuel and T.Fuel ~= "" then Targets.Fuel = T.Fuel end
+	if Has.Aspiration and T.Aspiration and T.Aspiration ~= "" then Targets.Aspiration = T.Aspiration end
 	return Targets
 end
 
