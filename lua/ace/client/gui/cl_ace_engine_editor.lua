@@ -823,7 +823,13 @@ local function BuildDesignPage()
 				return
 			end
 
-			local Ok, Result = coroutine.resume( Co )
+			local Ok, Result
+			-- One resume is one solver slice (8 resolves). Fast clients spare several
+			-- milliseconds a frame, so pump within a small budget instead of once.
+			local Deadline = SysTime() + 0.004
+			repeat
+				Ok, Result = coroutine.resume( Co )
+			until coroutine.status( Co ) == "dead" or not Ok or SysTime() >= Deadline
 
 			if not Ok then
 				timer.Remove( "ACE_EngineDesignUI" )
