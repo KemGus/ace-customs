@@ -126,4 +126,23 @@ end
 assert( GearboxCount == 45, "gearbox table must cover all 45 manual ids, has " .. GearboxCount )
 assert( Compat.ConvertGearboxId( "9Gear-X-ZZ" ) == nil, "unknown gearbox ids must fail cleanly" )
 
+-- Automatics convert onto the scalable system: family and layout, size scale, gear count,
+-- dual setup. A straight large is scale 2, an inline large 2.5 (the legacy model sizes).
+local AutoExpected = {
+	["4Gear-I-MA"]  = { "Auto-L", 1.5, 4, 0 },
+	["4Gear-I-MAD"] = { "Auto-L", 1.5, 4, 1 },
+	["6Gear-T-LA"]  = { "Auto-T", 2.5, 6, 0 },
+	["4Gear-S-SA"]  = { "Auto-ST", 1, 4, 0 },
+	["4Gear-S-LA"]  = { "Auto-ST", 2, 4, 0 },
+}
+for CustomsId, Want in pairs( AutoExpected ) do
+	local AceId, Scale, Gears, Dual = Compat.ConvertAutoId( CustomsId )
+	assert( AceId, CustomsId .. ": automatic conversion failed: " .. tostring( Scale ) )
+	assert( AceId == Want[1], CustomsId .. ": id " .. tostring( AceId ) .. ", expected " .. Want[1] )
+	assert( Scale == Want[2], CustomsId .. ": scale " .. tostring( Scale ) .. ", expected " .. tostring( Want[2] ) )
+	assert( Gears == Want[3], CustomsId .. ": gears " .. tostring( Gears ) .. ", expected " .. tostring( Want[3] ) )
+	assert( Dual == Want[4], CustomsId .. ": dual " .. tostring( Dual ) .. ", expected " .. tostring( Want[4] ) )
+end
+assert( Compat.ConvertAutoId( "9Gear-Q-QA" ) == nil, "unknown automatic ids must fail cleanly" )
+
 print("acf_customs compat selftest: ok")
