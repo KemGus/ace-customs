@@ -212,6 +212,33 @@ ACE.DefineMotorType( "Turbine", {
 	},
 	Presets = Presets,
 	Resolve = Resolve,
+	-- Design-mode seeds (contracts section 7): the power target maps onto the Power parameter
+	-- one to one, so the choice the solver actually makes is the duty and the output speed.
+	-- Both duties are offered because the tradeoff is real: aero is lighter, ground pulls
+	-- harder at low shaft speed. A slow and a fast output shaft cover the torque/rpm spread.
+	Design = {
+		Options = function( Targets )
+			local function Snap( Value, Step, Lo, Hi )
+				return math.max( Lo, math.min( Hi, math.floor( Value / Step + 0.5 ) * Step ) )
+			end
+
+			local KW = Snap( Targets.PowerKW or 400, 5, 30, 2000 )
+			local Rpms
+			if Targets.RPMMax then
+				Rpms = { Snap( Targets.RPMMax, 100, 1500, 20000 ) }
+			else
+				Rpms = { 3000, 6000 }
+			end
+
+			local Out = {}
+			for _, Duty in ipairs( { "Ground", "Aero" } ) do
+				for _, Rpm in ipairs( Rpms ) do
+					Out[#Out + 1] = { Params = { Type = "Turbine", Power = KW, MaxRpm = Rpm, Duty = Duty, Output = "Rear" } }
+				end
+			end
+			return Out
+		end,
+	},
 	Model = function( P )
 		local Parts, Hull = PartsFor( P.Power or 400, P.Output == "Side" )
 		return Parts, Hull

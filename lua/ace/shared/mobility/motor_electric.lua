@@ -195,6 +195,42 @@ ACE.DefineMotorType( "Electric", {
 	},
 	Presets = Presets,
 	Resolve = Resolve,
+	-- Design-mode seeds (contracts section 7): power maps onto the Power parameter one to one,
+	-- so the choice the solver actually makes is the torque character. A low corner rpm means
+	-- more torque but a heavier motor; a high corner is light but gutless off the line. Both
+	-- coolings are offered because liquid cooling is lighter where air cooling is simpler.
+	Design = {
+		Options = function( Targets )
+			local function Snap( Value, Step, Lo, Hi )
+				return math.max( Lo, math.min( Hi, math.floor( Value / Step + 0.5 ) * Step ) )
+			end
+
+			local KW = Snap( Targets.PowerKW or 150, 5, 20, 500 )
+			local Corners
+			if Targets.RPMMin then
+				-- The corner sits below the band, so the band rides the constant-power plateau.
+				Corners = { Snap( math.max( 500, Targets.RPMMin * 0.8 ), 100, 500, 8000 ) }
+			else
+				Corners = { 1000, 3500 }
+			end
+
+			local Top = Targets.RPMMax and Snap( Targets.RPMMax, 100, 3000, 22000 ) or 12000
+
+			local Out = {}
+			for _, Cooling in ipairs( { "Liquid", "Air" } ) do
+				for _, Corner in ipairs( Corners ) do
+					if Corner < Top then
+						Out[#Out + 1] = { Params = {
+							Type = "Electric", Power = KW,
+							RatedRpm = Corner, MaxRpm = Top,
+							Voltage = 400, Cooling = Cooling,
+						} }
+					end
+				end
+			end
+			return Out
+		end,
+	},
 	Model = function( P )
 		local KW    = P.Power or 150
 		local Rated = math.min( P.RatedRpm or 3500, P.MaxRpm or 12000 )

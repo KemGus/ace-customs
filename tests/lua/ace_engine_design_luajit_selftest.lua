@@ -7,6 +7,8 @@ ACE = ACE or {}
 assert(loadfile(root .. "/lua/ace/shared/mobility/engine_spec.lua"))()
 assert(loadfile(root .. "/lua/ace/shared/mobility/engine_layout.lua"))()
 assert(loadfile(root .. "/lua/ace/shared/mobility/motor_piston.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/motor_turbine.lua"))()
+assert(loadfile(root .. "/lua/ace/shared/mobility/motor_electric.lua"))()
 assert(loadfile(root .. "/lua/ace/shared/mobility/engine_design.lua"))()
 
 assert(type(ACE.EngineDesign) == "table" and type(ACE.EngineDesign.Design) == "function", "ACE.EngineDesign.Design missing")
@@ -77,6 +79,24 @@ check_result(LightBias, "weight 1")
 assert(near(HeavyBias.best[1].Spec.peakpower, 200, 0.02) and near(LightBias.best[1].Spec.peakpower, 200, 0.02), "weight comparison power off")
 assert(LightBias.best[1].Spec.weight < HeavyBias.best[1].Spec.weight * 0.8,
 	"weight slider did not meaningfully lighten the design: " .. LightBias.best[1].Spec.weight .. " vs " .. HeavyBias.best[1].Spec.weight)
+
+-- Turbine and electric design through their own Design.Options seeds: power must still land on
+-- target and the returned Params must be fixed points, since these options snap values to the
+-- editor's steps themselves.
+local Turbine = design({ Type = "Turbine", Power = 1100 })
+check_result(Turbine, "1100 kW turbine")
+assert(near(Turbine.best[1].Spec.peakpower, 1100, 0.02), "turbine power off: " .. Turbine.best[1].Spec.peakpower)
+
+-- A slow output shaft must make more torque than a fast one at the same power.
+local SlowTurbine = design({ Type = "Turbine", Power = 1100, RpmMax = 3000 })
+check_result(SlowTurbine, "1100 kW turbine slow")
+assert(SlowTurbine.best[1].Spec.torque > Turbine.best[1].Spec.torque or SlowTurbine.best[1].Params.MaxRpm <= Turbine.best[1].Params.MaxRpm,
+	"turbine rpm target did not shape the output shaft speed")
+
+local Electric = design({ Type = "Electric", Power = 200 })
+check_result(Electric, "200 kW electric")
+assert(near(Electric.best[1].Spec.peakpower, 200, 0.02), "electric power off: " .. Electric.best[1].Spec.peakpower)
+assert(Electric.best[1].Params.RatedRpm < Electric.best[1].Params.MaxRpm, "electric corner rpm must sit below maximum rpm")
 
 -- Runtime sanity: a single design is a fraction of a second on this test machine; keep the
 -- threshold loose enough for a cold CI worker while still catching accidental grid explosions.

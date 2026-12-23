@@ -545,6 +545,293 @@ local function BuildSavedPage()
 	Menu.CustomDisplay:PerformLayout()
 end
 
+-- The design-by-targets page: the player states what the engine must do, the solver picks the
+-- settings. A chosen design is copied into the advanced editor, where every value can still be
+-- changed - design mode is a starting point, not a separate kind of engine.
+local DesignPage
+
+-- The priority sliders the solver understands, in display order.
+local Priorities = {
+	{ Key = "Size",        Label = "Small size",      Tip = "How much a compact engine matters. High: small engines are preferred even when they cost or wear more." },
+	{ Key = "Weight",      Label = "Low weight",      Tip = "How much a light engine matters." },
+	{ Key = "Price",       Label = "Low price",       Tip = "How much a cheap, simple engine matters." },
+	{ Key = "Efficiency",  Label = "Fuel efficiency", Tip = "How much low fuel consumption matters." },
+	{ Key = "Reliability", Label = "Reliability",     Tip = "How much a durable, unstressed engine matters." },
+}
+
+-- The targets as the player last set them; kept while the menu is closed.
+Editor.DesignTargets = Editor.DesignTargets or {
+	Type = "Piston", Power = 150,
+	UseTorque = false, Torque = 400,
+	UseBand = false, RpmMin = 1500, RpmMax = 5000,
+	Fuel = "", Aspiration = "",
+	Sliders = { Size = 0.5, Weight = 0.5, Price = 0.5, Efficiency = 0.5, Reliability = 0.5 },
+}
+
+-- Types the solver can actually design for: its own piston search, or a motor type that seeds itself.
+local function DesignableTypes()
+	local Out = {}
+	for _, Entry in ipairs( Editor.TypeList() ) do
+		local Def = ACE.MotorTypes[Entry.Id]
+		if Entry.Id == "Piston" or ( Def and Def.Design and type( Def.Design.Options ) == "function" ) then
+			Out[#Out + 1] = Entry
+		end
+	end
+	return Out
+end
+
+-- Reads the design target controls into the solver's target table.
+local function GatherTargets()
+	local T = Editor.DesignTargets
+	local Targets = {
+		Type  = T.Type,
+		Power = T.Power,
+		Sliders = table.Copy( T.Sliders ),
+	}
+	if T.UseTorque then Targets.Torque = T.Torque end
+	if T.UseBand then
+		Targets.RpmMin = T.RpmMin
+		Targets.RpmMax = T.RpmMax
+	end
+	if T.Fuel and T.Fuel ~= "" then Targets.Fuel = T.Fuel end
+	if T.Aspiration and T.Aspiration ~= "" then Targets.Aspiration = T.Aspiration end
+	return Targets
+end
+
+local function TargetSlider( Form, Text, Min, Max, Default, Get, Set, Tip )
+	local Slider = vgui.Create( "DNumSlider" )
+	Slider:SetText( Text )
+	Slider:SetDark( true )
+	Slider:SetMinMax( Min, Max )
+	Slider:SetDecimals( 0 )
+	Slider:SetValue( Get() or Default )
+	if Tip then Slider:SetTooltip( Tip ) end
+	Slider.OnValueChanged = function( _, Value ) Set( math.floor( Value + 0.5 ) ) end
+	Form:AddItem( Slider )
+	return Slider
+end
+
+local function BuildDesignPage()
+	local Menu = Panel()
+	if not Menu then return end
+
+	Menu.CustomDisplay:EnableVerticalScrollbar( true )
+	Menu:CPanelText( "DeHeader", "Design an engine by targets", "DermaDefaultBold" )
+
+	local Types = DesignableTypes()
+	if #Types == 0 then
+		Menu:CPanelText( "DeNone", "No motor type can be designed by targets yet. Use New custom engine to pick every setting yourself." )
+		Menu.CustomDisplay:PerformLayout()
+		return
+	end
+
+	Menu:CPanelText( "DeHelp", "Say what the engine must do; the solver works out the settings. Pick one of the closest designs to load it into the editor, where every value can still be adjusted." )
+
+	local T = Editor.DesignTargets
+	if not ACE.MotorTypes[T.Type] then T.Type = Types[1].Id end
+
+	-- Motor type.
+	Menu:CPanelText( "DeTypeLabel", "Motor type:", "DermaDefaultBold" )
+	local TypeBox = vgui.Create( "DComboBox" )
+	TypeBox:SetTall( 20 )
+	for _, Entry in ipairs( Types ) do
+		TypeBox:AddChoice( Entry.Name, Entry.Id, Entry.Id == T.Type )
+	end
+	TypeBox.OnSelect = function( _, _, _, Id ) T.Type = Id end
+	Menu.CustomDisplay:AddItem( TypeBox )
+
+	-- Targets.
+	local TargetForm = vgui.Create( "DForm" )
+	TargetForm:SetName( "Targets" )
+	TargetForm:DockMargin( 0, 4, 0, 0 )
+
+	TargetSlider( TargetForm, "Power (kW)", 5, 2000, 150,
+		function() return T.Power end, function( V ) T.Power = V end,
+		"The power the engine must make. This is the one target that is always required." )
+
+	local TorqueCheck = vgui.Create( "DCheckBoxLabel" )
+	TorqueCheck:SetText( "Torque must be at least:" )
+	TorqueCheck:SetDark( true )
+	TorqueCheck:SetValue( T.UseTorque )
+	TorqueCheck:SetTooltip( "Off: any torque is fine. On: designs that fall short score worse." )
+	TorqueCheck.OnChange = function( _, Value ) T.UseTorque = Value and true or false end
+	TargetForm:AddItem( TorqueCheck )
+
+	TargetSlider( TargetForm, "Torque (Nm)", 20, 8000, 400,
+		function() return T.Torque end, function( V ) T.Torque = V end )
+
+	local BandCheck = vgui.Create( "DCheckBoxLabel" )
+	BandCheck:SetText( "Power band between these rpm:" )
+	BandCheck:SetDark( true )
+	BandCheck:SetValue( T.UseBand )
+	BandCheck:SetTooltip( "The rev range the engine should pull in. A low band means a slow-torquey engine, a high band a peaky one." )
+	BandCheck.OnChange = function( _, Value ) T.UseBand = Value and true or false end
+	TargetForm:AddItem( BandCheck )
+
+	TargetSlider( TargetForm, "Band from (rpm)", 200, 20000, 1500,
+		function() return T.RpmMin end, function( V ) T.RpmMin = V end )
+	TargetSlider( TargetForm, "Band to (rpm)", 300, 30000, 5000,
+		function() return T.RpmMax end, function( V ) T.RpmMax = V end )
+
+	-- Fuel and aspiration preferences; empty means the solver may choose.
+	local function OptionalCombo( Title, Options, Get, Set )
+		local Label = vgui.Create( "DLabel" )
+		Label:SetText( Title )
+		Label:SetDark( true )
+		local Box = vgui.Create( "DComboBox" )
+		Box:SetTall( 20 )
+		Box:AddChoice( "Any", "" )
+		for _, Option in ipairs( Options ) do
+			Box:AddChoice( Option, Option, Get() == Option )
+		end
+		if Get() == "" then Box:SetValue( "Any" ) end
+		Box.OnSelect = function( _, _, _, Value ) Set( Value or "" ) end
+		TargetForm:AddItem( Label, Box )
+		return Box
+	end
+
+	OptionalCombo( "Fuel:", { "Petrol", "Diesel", "Multifuel" },
+		function() return T.Fuel end, function( V ) T.Fuel = V end )
+	OptionalCombo( "Aspiration:", { "NA", "Turbo", "Supercharged" },
+		function() return T.Aspiration end, function( V ) T.Aspiration = V end )
+
+	Menu.CustomDisplay:AddItem( TargetForm )
+
+	-- Priorities.
+	local PrioForm = vgui.Create( "DForm" )
+	PrioForm:SetName( "Priorities" )
+	PrioForm:DockMargin( 0, 4, 0, 0 )
+	for _, Priority in ipairs( Priorities ) do
+		local Slider = vgui.Create( "DNumSlider" )
+		Slider:SetText( Priority.Label )
+		Slider:SetDark( true )
+		Slider:SetMinMax( 0, 1 )
+		Slider:SetDecimals( 2 )
+		Slider:SetValue( T.Sliders[Priority.Key] or 0.5 )
+		Slider:SetTooltip( Priority.Tip )
+		Slider.OnValueChanged = function( _, Value ) T.Sliders[Priority.Key] = math.Round( Value, 2 ) end
+		PrioForm:AddItem( Slider )
+	end
+	PrioForm:ControlHelp( "How much each quality matters, from 0 (ignore it) to 1 (care a lot)." )
+	Menu.CustomDisplay:AddItem( PrioForm )
+
+	Menu:CPanelText( "DeMsg", "" )
+
+	local Go = vgui.Create( "DButton" )
+	Go:SetText( "Design" )
+	Go:SetTall( 24 )
+	Go:SetTooltip( "Runs the solver. This takes a moment and briefly freezes the menu." )
+	Menu.CustomDisplay:AddItem( Go )
+
+	-- The results list, filled by the Design button.
+	local ResultsPanel = vgui.Create( "DPanel" )
+	ResultsPanel:SetPaintBackground( false )
+	ResultsPanel.Items = {}
+	function ResultsPanel:PerformLayout()
+		local Y = 0
+		local W = self:GetWide()
+		for _, Item in ipairs( self.Items ) do
+			if IsValid( Item ) then
+				-- Heights are set at creation: wrapped labels stretch themselves, the rest were
+				-- sized to contents. Resizing here would collapse the wrapped ones.
+				Item:SetWide( W )
+				Item:SetPos( 0, Y )
+				Y = Y + Item:GetTall() + 4
+			end
+		end
+		self:SetTall( math.max( Y, 1 ) )
+	end
+	Menu.CustomDisplay:AddItem( ResultsPanel )
+
+	local function ClearResults()
+		for _, Item in ipairs( ResultsPanel.Items ) do
+			if IsValid( Item ) then Item:Remove() end
+		end
+		ResultsPanel.Items = {}
+	end
+
+	local function AddResultLine( Text, Bold, Wrap )
+		local Line = vgui.Create( "DLabel", ResultsPanel )
+		Line:SetText( Text )
+		if Bold then Line:SetFont( "DermaDefaultBold" ) end
+		Line:SetDark( true )
+		Line:SetWide( ResultsPanel:GetWide() )
+		if Wrap then
+			Line:SetWrap( true )
+			Line:SetAutoStretchVertical( true )
+		else
+			Line:SizeToContentsY()
+		end
+		ResultsPanel.Items[#ResultsPanel.Items + 1] = Line
+		return Line
+	end
+
+	local function AddCandidate( Index, Entry )
+		local Lines, Spec = Editor.StatsLines( Entry.Params )
+		local Name = istable( Spec ) and Spec.name or "design"
+
+		local Header = AddResultLine( string.format( "%d. %s - score %d%%", Index, tostring( Name ), math.floor( ( Entry.Score or 0 ) * 100 + 0.5 ) ), true )
+		Header:SetMouseInputEnabled( true )
+		Header:SetTooltip( "How close this design is to the ideal answer to your targets." )
+
+		if Lines then
+			-- The first line is the name, already in the header.
+			for LineIndex = 2, #Lines do
+				AddResultLine( "   " .. Lines[LineIndex] )
+			end
+		end
+
+		for _, Note in ipairs( Entry.Tradeoffs or {} ) do
+			AddResultLine( "   - " .. tostring( Note ), false, true )
+		end
+
+		for _, Miss in ipairs( Entry.Misses or {} ) do
+			AddResultLine( "   ! misses the " .. tostring( Miss ) .. " target" )
+		end
+
+		local Use = vgui.Create( "DButton", ResultsPanel )
+		Use:SetText( "Use this design" )
+		Use:SetTall( 22 )
+		Use.DoClick = function()
+			if not Editor.SetParams( CopyParams( Entry.Params ) ) then return end
+			Editor.SaveName = ""
+			Show( CustomPage )
+		end
+		ResultsPanel.Items[#ResultsPanel.Items + 1] = Use
+	end
+
+	Go.DoClick = function()
+		ClearResults()
+		Message( "DeMsg", "Designing..." )
+
+		local Targets = GatherTargets()
+		local Ok, Result = pcall( ACE.EngineDesign.Design, Targets )
+		if not Ok then
+			Message( "DeMsg", "The solver failed: " .. tostring( Result ) )
+			ResultsPanel:InvalidateLayout()
+			return
+		end
+
+		if Result.impossible and Result.impossible.message then
+			Message( "DeMsg", tostring( Result.impossible.message ) )
+		elseif #( Result.best or {} ) == 0 then
+			Message( "DeMsg", "No design satisfies these targets within the limits." )
+		else
+			Message( "DeMsg", string.format( "%d designs found (%d candidates tried). Pick one to load it into the editor.", #Result.best, Result.candidates or 0 ) )
+		end
+
+		for Index, Entry in ipairs( Result.best or {} ) do
+			AddCandidate( Index, Entry )
+		end
+		ResultsPanel:InvalidateLayout()
+		ResultsPanel:InvalidateParent( true )
+	end
+
+	Menu.CustomDisplay:PerformLayout()
+end
+
+DesignPage = { id = "ace_custom", type = "Engines", name = "Design by targets", guicreate = BuildDesignPage }
+
 -- Both pages keep the engine id ace_custom: the tool spawns whatever design the editor holds.
 CustomPage = { id = "ace_custom", type = "Engines", name = "New custom engine", guicreate = BuildCustomPage }
 SavedPage  = { id = "ace_custom", type = "Engines", name = "Saved designs", guicreate = BuildSavedPage }
@@ -555,6 +842,9 @@ SavedPage  = { id = "ace_custom", type = "Engines", name = "Saved designs", guic
 function Editor.BuildNodes( Parent, Icon )
 	local Custom = Parent:AddNode( "Custom", "icon16/wrench.png" )
 	local Empty = next( ACE.MotorTypes or {} ) == nil
+
+	local Design = Custom:AddNode( "Design by targets" .. ( Empty and " (no motor types)" or "" ), Icon )
+	function Design:DoClick() Show( DesignPage ) end
 
 	local New = Custom:AddNode( "New custom engine" .. ( Empty and " (no motor types)" or "" ), Icon )
 	function New:DoClick() Show( CustomPage ) end
