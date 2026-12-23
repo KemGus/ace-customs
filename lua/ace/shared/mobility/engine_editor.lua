@@ -167,6 +167,14 @@ function Editor.StatsLines( Params )
 	if Spec.displacement then Add( "Displacement: " .. Num( Spec.displacement, 2 ) .. " L" ) end
 	if Spec.fuel then Add( "Fuel: " .. tostring( Spec.fuel ) ) end
 
+	-- The two cost numbers of contract section 6: combat points and manufacturing price.
+	if ACE.Points and ACE.Points.EngineCost then
+		Add( "Points: " .. Num( ACE.Points.EngineCost( Spec ), 0 ) )
+	end
+	if ACE.EngineCost and ACE.EngineCost.TotalCost then
+		Add( "Mfg. cost: $" .. Num( ACE.EngineCost.TotalCost( Spec ), 0 ) )
+	end
+
 	for _, Line in ipairs( Editor.CapLines( Spec ) ) do Add( Line ) end
 
 	return Lines, Spec
