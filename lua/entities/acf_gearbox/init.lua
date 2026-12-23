@@ -150,8 +150,17 @@ do
 		Gearbox.Category	= GearboxData.category
 
 		if Gearbox.CVT then
-			Gearbox.TargetMinRPM = Data[3]
-			Gearbox.TargetMaxRPM = math.max(Data[4],Data[3] + 100)
+			-- The target RPM band rides data3/data4. Spawns that never went through the menu
+			-- editor carry nothing usable there (or a foreign gear ratio from a conversion):
+			-- implausible values fall back to the definition's own defaults, carried in the
+			-- negative geartable slots. 100 rpm is below any real target, so it marks unset.
+			local MinDefault = GearboxData.geartable and GearboxData.geartable[-3] or 3000
+			local MaxDefault = GearboxData.geartable and GearboxData.geartable[-2] or 5000
+			local MinRPM, MaxRPM = tonumber( Data[3] ), tonumber( Data[4] )
+			if not MinRPM or MinRPM < 100 then MinRPM = MinDefault end
+			if not MaxRPM or MaxRPM < 100 then MaxRPM = MaxDefault end
+			Gearbox.TargetMinRPM = MinRPM
+			Gearbox.TargetMaxRPM = math.max( MaxRPM, MinRPM + 100 )
 			Gearbox.CVTRatio = nil
 		end
 
@@ -183,8 +192,18 @@ do
 		Gearbox.GearRatio = (Gearbox.GearTable[0] or 0) * Gearbox.GearTable.Final
 
 		if Gearbox.Auto then
+			-- Data9 carries the upshift speeds as a comma-separated string, serialized by the
+			-- menu in inch/sec. Spawns that never went through the menu editor (dupes, converted
+			-- foreign gearboxes, the default data9 = 0 cvar) carry nothing usable here; missing
+			-- or non-positive entries fall back to the menu's own default of 10 km/h per gear,
+			-- so the box always has a full set. 10.936 inch/sec is 1 km/h.
 			Gearbox.ShiftPoints = {}
-			for part in string.gmatch(Data[9], "[^,]+") do Gearbox.ShiftPoints[#Gearbox.ShiftPoints + 1] = tonumber(part) end
+			for part in string.gmatch( tostring( Data[9] or "" ), "[^,]+" ) do Gearbox.ShiftPoints[#Gearbox.ShiftPoints + 1] = tonumber( part ) end
+			for i = 1, Gearbox.Gears do
+				if not Gearbox.ShiftPoints[i] or Gearbox.ShiftPoints[i] <= 0 then
+					Gearbox.ShiftPoints[i] = 10 * i * 10.936
+				end
+			end
 			Gearbox.ShiftPoints[0] = -1
 			Gearbox.Reverse = Gearbox.Gears + 1
 			Gearbox.GearTable[Gearbox.Reverse] = Data[8]

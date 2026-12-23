@@ -293,7 +293,9 @@ if Tables and Tables.Classes then
 					return nil
 				end
 
-				local Gearbox = ACE.MakeGearbox( Player, Pos, Angle, AceId, G1, G2, G3, G4, G5, G6, G7, G8, G9, G0, Scale, Gears, Dual )
+				-- Data9 in an automatic is the upshift-speed string, which the foreign format has
+				-- no equivalent of; empty hands the box ACE's default shift speeds.
+				local Gearbox = ACE.MakeGearbox( Player, Pos, Angle, AceId, G1, G2, G3, G4, G5, G6, G7, G8, "", G0, Scale, Gears, Dual )
 				if IsValid( Gearbox ) then
 					Notify( Player, "gearbox " .. tostring( Id ) .. " is now a " .. tostring( Gears ) .. "-speed " .. tostring( AceId ) )
 				end
