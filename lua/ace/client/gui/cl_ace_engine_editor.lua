@@ -244,9 +244,9 @@ local function Diagram()
 		local HalfW  = math.max( G.Bore / 2, G.Crank * 1.3 )
 
 		local Left   = W * 0.6
-		local Scale  = math.min( ( Left - 70 ) / ( 2 * HalfW ), ( H - 30 ) / ( MaxY - MinY ) )
-		local CX     = 50 + HalfW * Scale
-		local function Y( Mm ) return 15 + ( Mm - MinY ) * Scale end
+		local Scale  = math.min( ( Left - 115 ) / ( 2 * HalfW ), ( H - 30 ) / ( MaxY - MinY ) )
+		local CX     = 95 + HalfW * Scale
+		local function Y( Mm ) return 34 + ( Mm - MinY ) * Scale end
 		local HalfB  = G.Bore / 2 * Scale
 
 		-- Liner and head.
@@ -287,7 +287,7 @@ local function Diagram()
 			MinX, MaxX = math.min( MinX, Pt.X ), math.max( MaxX, Pt.X )
 			MinPY, MaxPY = math.min( MinPY, Pt.Y ), math.max( MaxPY, Pt.Y )
 		end
-		local Cell = math.min( PW / ( MaxX - MinX + 1.2 ), ( H - 60 ) / ( MaxPY - MinPY + 1.2 ), 40 )
+		local Cell = math.min( PW / ( MaxX - MinX + 1.6 ), ( H - 60 ) / ( MaxPY - MinPY + 1.6 ), 40 )
 		local MX, MY = PX0 + PW / 2, H / 2 - 5
 		for _, Pt in ipairs( Plan.Points ) do
 			local Col = DiagramBank[( ( Pt.Bank or 1 ) - 1 ) % #DiagramBank + 1]
@@ -689,9 +689,18 @@ local function BuildDesignPage()
 	TargetForm:SetName( "Targets" )
 	TargetForm:DockMargin( 0, 4, 0, 0 )
 
-	TargetSlider( TargetForm, "Power (kW)", 5, 2000, 150,
+	local PowerSlider = TargetSlider( TargetForm, "Power (kW)", 5, 2000, 150,
 		function() return T.Power end, function( V ) T.Power = V end,
 		"The power the engine must make. This is the one target that is always required." )
+	do
+		-- kW means little to most people building an engine; mirror horsepower live.
+		local Base = PowerSlider.OnValueChanged
+		PowerSlider.OnValueChanged = function( Self, Value )
+			Base( Self, Value )
+			Self:SetText( string.format( "Power (kW) = %d hp", math.floor( Value * 1.34102 + 0.5 ) ) )
+		end
+		PowerSlider:OnValueChanged( T.Power or 150 )
+	end
 
 	local TorqueCheck = vgui.Create( "DCheckBoxLabel" )
 	TorqueCheck:SetText( "Torque must be at least:" )
@@ -701,8 +710,16 @@ local function BuildDesignPage()
 	TorqueCheck.OnChange = function( _, Value ) T.UseTorque = Value and true or false end
 	TargetForm:AddItem( TorqueCheck )
 
-	TargetSlider( TargetForm, "Torque (Nm)", 20, 8000, 400,
+	local TorqueSlider = TargetSlider( TargetForm, "Torque (Nm)", 20, 8000, 400,
 		function() return T.Torque end, function( V ) T.Torque = V end )
+	do
+		local Base = TorqueSlider.OnValueChanged
+		TorqueSlider.OnValueChanged = function( Self, Value )
+			Base( Self, Value )
+			Self:SetText( string.format( "Torque (Nm) = %d lb-ft", math.floor( Value * 0.737562 + 0.5 ) ) )
+		end
+		TorqueSlider:OnValueChanged( T.Torque or 400 )
+	end
 
 	local BandCheck = vgui.Create( "DCheckBoxLabel" )
 	BandCheck:SetText( "Power band between these rpm:" )

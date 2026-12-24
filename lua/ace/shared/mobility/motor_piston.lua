@@ -436,7 +436,7 @@ ACE.DefineMotorType( "Piston", {
 			Options = { 2, 3, 4, 5 },
 			Desc = "Valves per cylinder",
 			Help = "More valves let the engine breathe better, and on petrol 4 or more lets it rev higher." } ),
-		Field( "Aspiration", "enum", "NA", { Group = "Air", Labels = { NA = "Naturally aspirated (NA)", Turbo = "Turbo", Supercharged = "Supercharged" },
+		Field( "Aspiration", "enum", "NA", { Group = "Air", Labels = { NA = "NA", Turbo = "Turbo", Supercharged = "Supercharged" },
 			Options = { "NA", "Turbo", "Supercharged" },
 			Desc = "How air gets in: naturally aspirated (NA), turbo or supercharged",
 			Help = "A turbo runs off the exhaust and costs nothing from the shaft. A supercharger is driven by the crank and takes some power back." } ),
