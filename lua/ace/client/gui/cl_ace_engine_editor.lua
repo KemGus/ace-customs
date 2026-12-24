@@ -161,6 +161,12 @@ local function DeepRelayout( Pnl )
 	end
 end
 
+-- DForm seats a two-control row's label inside the row padding (y=10) but the control
+-- itself at raw y=0, so combos float above their labels. Level them after AddItem.
+local function LevelRow( Control )
+	Control:SetPos( 110, 10 )
+end
+
 local function RelayoutWhileShown( Page )
 	local Menu = Panel()
 	if not Menu or not Menu.CustomDisplay then return end
@@ -448,6 +454,7 @@ local function BuildCustomPage()
 				-- column is fixed at 100, so the combo takes the rest of the row.
 				Box:SetSize( 130, 20 )
 				Form:AddItem( Label, Box )
+				LevelRow( Box )
 
 			elseif Field.Kind == "bool" then
 				local Check = vgui.Create( "DCheckBoxLabel" )
@@ -724,6 +731,8 @@ local function BuildDesignPage()
 		if Get() == "" then Box:SetValue( "Any" ) end
 		Box.OnSelect = function( _, _, _, Value ) Set( Value or "" ) end
 		TargetForm:AddItem( Label, Box )
+		Box:SetSize( 130, 20 )
+		LevelRow( Box )
 		return Box
 	end
 
