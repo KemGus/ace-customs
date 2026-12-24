@@ -149,6 +149,31 @@ end
 -- Which editor sections are open, by name; kept across rebuilds. Sections start open.
 Editor.Expanded = Editor.Expanded or {}
 
+-- Wrapped help labels correct their own height every frame, but the rows that contain
+-- them only re-measure when invalidated - and nothing invalidates them after the first
+-- build, so a width change (the scrollbar appearing) leaves rows overlapping forever.
+-- While a generated page is shown, re-lay the chain out a few times a second.
+local function DeepRelayout( Pnl )
+	if not IsValid( Pnl ) then return end
+	Pnl:InvalidateLayout( true )
+	for _, Child in ipairs( Pnl:GetChildren() ) do
+		DeepRelayout( Child )
+	end
+end
+
+local function RelayoutWhileShown( Page )
+	local Menu = Panel()
+	if not Menu or not Menu.CustomDisplay then return end
+	timer.Create( "ACE_EngineEditorRelayout", 0.25, 0, function()
+		local M = Panel()
+		if not M or M.ActiveDisplayTable ~= Page or not IsValid( M.CustomDisplay ) then
+			timer.Remove( "ACE_EngineEditorRelayout" )
+			return
+		end
+		DeepRelayout( M.CustomDisplay )
+	end )
+end
+
 -- Rebuilds the page on the next frame, keeping the scroll position: used when a choice changes
 -- which fields apply, so hidden fields disappear and limits narrow.
 local function Rebuild()
@@ -358,7 +383,10 @@ local function BuildCustomPage()
 		timer.Create( "ACE_EngineEditorRefresh", 0.1, 1, RefreshStats )
 	end
 
-	Menu.CustomDisplay:AddItem( Diagram() )
+	-- Only piston engines have a mechanism diagram; an empty box is worse than none.
+	if Params.Type == "Piston" then
+		Menu.CustomDisplay:AddItem( Diagram() )
+	end
 
 	-- Fields, one collapsible section per Group, only those that apply to this design.
 	local States = Editor.States( Params.Type, Params )
@@ -416,6 +444,9 @@ local function BuildCustomPage()
 					Editor.Params[Name] = Option
 					Changed( true )
 				end
+				-- DForm seats the right-hand control at x=110 without sizing it; the label
+				-- column is fixed at 100, so the combo takes the rest of the row.
+				Box:SetSize( 130, 20 )
 				Form:AddItem( Label, Box )
 
 			elseif Field.Kind == "bool" then
@@ -439,6 +470,7 @@ local function BuildCustomPage()
 	end
 
 	RefreshStats()
+	RelayoutWhileShown( CustomPage )
 
 	-- Defaults and saving.
 	local Reset = vgui.Create( "DButton" )
@@ -859,6 +891,7 @@ local function BuildDesignPage()
 	end
 
 	Menu.CustomDisplay:PerformLayout()
+	RelayoutWhileShown( DesignPage )
 end
 
 DesignPage = { id = "ace_custom", type = "Engines", name = "Design by targets", guicreate = BuildDesignPage }
