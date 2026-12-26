@@ -26,7 +26,7 @@ local GunClasses = ACE.Classes.GunClass
 local GunTable = ACE.Weapons.Guns
 
 
-ACE.SoundToolSupport = ACE.SoundToolSupport or {
+local Support = {
 
 	acf_gun = {
 
@@ -243,6 +243,13 @@ ACE.SoundToolSupport = ACE.SoundToolSupport or {
 	end
 
 }
+
+-- Entry-wise on purpose: when ACE Customs' copy of this file loads after ACE's, each entry
+-- replaces its base version while entries only the base knows stay untouched.
+ACE.SoundToolSupport = ACE.SoundToolSupport or {}
+for Class, Entry in pairs( Support ) do
+	ACE.SoundToolSupport[ Class ] = Entry
+end
 
 local function ReplaceSound( _ , Entity , data)
 	if not IsValid( Entity ) then return end

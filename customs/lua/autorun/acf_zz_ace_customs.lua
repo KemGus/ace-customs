@@ -6,9 +6,10 @@
 	Runs after ACE's autorun (acf_globals.lua sorts before this file) and then:
 	  - applies the small hand patches in ace_customs/patches/ (globals, loader, server base),
 	  - re-runs Customs' versions of the shared ACE files it changes (ace_customs/override/),
-	  - swaps in Customs' acf_engine, acf_gearbox, acf_fueltank and torch as GMod registers
-	    them (PreRegisterSENT / PreRegisterSWEP), and its acemenu and acesound tools
-	    (PreRegisterTOOL). Class names stay the same, so dupes paste with or without Customs.
+	  - refills the registered acf_engine, acf_gearbox, acf_fueltank, torch, acemenu and
+	    acesound tables with Customs' versions (GMod registers classes before autorun, so
+	    registration hooks cannot intercept them). Class names stay the same, so dupes
+	    paste with or without Customs.
 ]]
 AddCSLuaFile()
 
@@ -63,12 +64,17 @@ Server(Override .. "ace/server/sv_adminsettings.lua")
 -- Customs' menu GUI (override/ace/client/cl_acemenu_gui.lua) is a vgui panel file: Customs'
 -- acemenu tool registers it with vgui.RegisterFile when its panel is built.
 
--- Entities and weapons: Customs' version replaces ACE's as GMod registers the class.
--- t is the table GMod is about to register; it is refilled in place from Customs' files.
+-- Entities, weapons and tools: GMod registers every class before autorun runs, so the
+-- registration hooks never see them. Instead the already-registered tables are refilled
+-- in place from Customs' files; instances resolve methods through these same tables, so
+-- everything spawned afterwards behaves as Customs' version.
 local function Refill(t, Global, Dir, ServerFile, ClientFile)
-	local Folder = t.Folder
+	local Kept = {}
+	for _, Key in ipairs({ "Folder", "ClassName", "Base", "Type", "Category", "Spawnable", "AdminOnly" }) do
+		Kept[Key] = t[Key]
+	end
 	for Key in pairs(t) do t[Key] = nil end
-	t.Folder = Folder
+	for Key, Value in pairs(Kept) do t[Key] = Value end
 	-- GMod starts every SWEP table with these before including its files.
 	if Global == "SWEP" then
 		t.Primary   = {}
@@ -85,28 +91,37 @@ local function Refill(t, Global, Dir, ServerFile, ClientFile)
 	_G[Global] = Old
 end
 
-local Entities = { acf_engine = true, acf_gearbox = true, acf_fueltank = true }
-hook.Add("PreRegisterSENT", "ACE_Customs", function(t, Class)
-	if not Entities[Class] then return end
-	Refill(t, "ENT", Override .. "entities/" .. Class .. "/", "init.lua", "cl_init.lua")
-end)
+for _, Class in ipairs({ "acf_engine", "acf_gearbox", "acf_fueltank" }) do
+	local Stored = scripted_ents.GetStored(Class)
+	if Stored and Stored.t then
+		Refill(Stored.t, "ENT", Override .. "entities/" .. Class .. "/", "init.lua", "cl_init.lua")
+	else
+		ErrorNoHalt("[ACE Customs] " .. Class .. " is not registered; is ACE installed fully?\n")
+	end
+end
 
-local Weapons = { weapon_ace_torch = true }
-hook.Add("PreRegisterSWEP", "ACE_Customs", function(t, Class)
-	if not Weapons[Class] then return end
-	Refill(t, "SWEP", Override .. "weapons/" .. Class .. "/", "init.lua", "cl_init.lua")
-end)
+for _, Class in ipairs({ "weapon_ace_torch" }) do
+	local Stored = weapons.GetStored(Class)
+	if Stored then
+		Refill(Stored, "SWEP", Override .. "weapons/" .. Class .. "/", "init.lua", "cl_init.lua")
+	end
+end
 
--- Sandbox registers the global TOOL after this hook, so a fresh tool object built from
--- Customs' file takes the old one's place.
-local Tools = { acemenu = true, acesound = true }
-hook.Add("PreRegisterTOOL", "ACE_Customs", function(_, Mode)
-	if not Tools[Mode] or not ToolObj then return end
-	TOOL = ToolObj:Create()
-	TOOL.Mode = Mode
-	include(Override .. "weapons/gmod_tool/stools/" .. Mode .. ".lua")
-	TOOL:CreateConVars()
-end)
+-- Tools live in the registered gmod_tool weapons' Tool table. Re-including Customs' tool
+-- file with TOOL pointing at the live object rewrites its methods in place.
+local ToolGun = weapons.GetStored("gmod_tool")
+local Registry = ToolGun and ToolGun.Tool
+for _, Mode in ipairs({ "acemenu", "acesound" }) do
+	local Obj = Registry and Registry[Mode]
+	if Obj then
+		TOOL = Obj
+		include(Override .. "weapons/gmod_tool/stools/" .. Mode .. ".lua")
+		TOOL:CreateConVars()
+		TOOL = nil
+	else
+		ErrorNoHalt("[ACE Customs] tool " .. Mode .. " is not registered\n")
+	end
+end
 
 -- Starfall: swap the server acf library module for Customs' version once Starfall has
 -- loaded its modules (its Initialize hook).
