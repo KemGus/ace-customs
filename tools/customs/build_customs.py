@@ -56,6 +56,7 @@ HAND = {
     "lua/ace/shared/sv_ace_networking.lua": None,
     "lua/ace/shared/fueltanks/basic.lua": None,
     "lua/ace/shared/ammocrates/ammocrates.lua": None,
+    "lua/entities/gmod_wire_expression2/core/custom/acf.lua": None,
 }
 HAND_FINGERPRINTS = {
     "lua/autorun/acf_globals.lua": "eb71739f05ea",               # patches/sh_globals.lua
@@ -64,6 +65,7 @@ HAND_FINGERPRINTS = {
     "lua/ace/shared/sv_ace_networking.lua": "b2d7644e919e",      # patches/sh_globals.lua
     "lua/ace/shared/fueltanks/basic.lua": "a01a5f2e3a5e",        # patches/sh_loader.lua
     "lua/ace/shared/ammocrates/ammocrates.lua": "7a39c4b7162f",  # patches/sh_loader.lua
+    "lua/entities/gmod_wire_expression2/core/custom/acf.lua": "a0e35c0c46cc",  # entities/.../acf_customs.lua
 }
 
 E2_SV = "lua/entities/gmod_wire_expression2/core/custom/acf.lua"
@@ -201,14 +203,12 @@ def build(ref, out):
             continue
 
         if path == E2_SV:
-            removed = [l for l in diff_lines(ref, path) if l.startswith("-")]
-            if removed:
-                print(f"warning: {path} modifies {len(removed)} lines; the re-registered "
-                      f"signatures in acf_customs.lua are expected to shadow the originals")
-            added = [l[1:] for l in diff_lines(ref, path) if l.startswith("+")]
-            body = E2_HEADER + "\n".join(added) + "\nend\n"
-            write(out, path.replace("acf.lua", "acf_customs.lua"), body.encode("utf-8"))
-            counts["override"] += 1
+            # Hand-written at customs/lua/entities/gmod_wire_expression2/core/custom/
+            # acf_customs.lua, copied into the build with the rest of customs/. The
+            # functions re-registered there shadow ACE's originals; extracting them from
+            # diff hunks is unsound because modified lines are fragments, not functions.
+            # The fingerprint below stops the build when the branch diff moves.
+            counts["hand"] += 1
             continue
 
         if path == E2_CL:

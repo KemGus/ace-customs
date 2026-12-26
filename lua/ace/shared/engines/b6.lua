@@ -91,6 +91,21 @@ ACE.DefineEngine( "15.8-B6", {
 	limitrpm = 4900
 } )
 
+ACE.DefineEngine( "13.6-B6", {
+	name = "13.6L Flat 6 Multifuel",
+	desc = "5TDF. Compact flat tank engine, with great power reserve, but with comparably high consumption. T-64 classic.",
+	model = "models/engines/b6med.mdl",
+	sound = "acf_extra/vehiclefx/engines/gnomefather/t64.wav",
+	category = "B6",
+	fuel = "Multifuel",
+	enginetype = "B6",
+	weight = 1040,
+	torque = 3320,
+	flywheelmass = 6,
+	idlerpm = 600,
+	limitrpm = 2800
+} )
+
 ACE.DefineEngine( "20.7-B6", {
 	name = "20.7L Flat 6 Multifuel",
 	desc = "A compact and torquey boxer engine with great power and torque.",

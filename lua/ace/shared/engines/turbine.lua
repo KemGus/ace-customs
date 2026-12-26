@@ -242,3 +242,21 @@ ACE.DefineEngine( "AGT 1500 Large Turbine", {
 	pitch = 130,
 	flywheeloverride = 2500
 } )
+
+ACE.DefineEngine( "(+)Turbine-Small-SuperAero", {
+	name = "(+)Turboshaft, Small",
+	desc = "Gaghr Aerobine, notorious for being used in littlebirds. Experimental.",
+	model = "models/engines/gasturbine_s.mdl",
+	sound = "acf_engines/turbine_small.wav",
+	category = "Turbine",
+	fuel = "Multifuel",
+	enginetype = "Turbine",
+	weight = 72,
+	torque = 525,
+	flywheelmass = 0.5,
+	idlerpm = 1000,
+	limitrpm = 14000,
+	iselec = true,
+	pitch = 70,
+	flywheeloverride = 12000
+} )
