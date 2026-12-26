@@ -64,7 +64,7 @@ Server(Override .. "ace/server/sv_adminsettings.lua")
 -- Customs' menu GUI (override/ace/client/cl_acemenu_gui.lua) is a vgui panel file: Customs'
 -- acemenu tool registers it with vgui.RegisterFile when its panel is built.
 
--- Entities, weapons and tools: the PreRegister hooks no longer exist in GMod, and at
+-- Entities, weapons and tools: the PreRegister hooks never reached this file in testing, and at
 -- autorun time the registries are still empty. At InitPostEntity registration is complete,
 -- so the registered tables are refilled in place from Customs' files; instances resolve
 -- methods through these same tables, so everything spawned behaves as Customs' version.
