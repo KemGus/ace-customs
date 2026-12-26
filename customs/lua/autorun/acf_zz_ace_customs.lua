@@ -98,6 +98,8 @@ local function RefillRegistered()
 		local Stored = scripted_ents.GetStored(Class)
 		if Stored and Stored.t then
 			Refill(Stored.t, "ENT", Override .. "entities/" .. Class .. "/", "init.lua", "cl_init.lua")
+			-- Inheritance is resolved from the outer record, not from the table itself.
+			Stored.Base = Stored.t.Base or Stored.Base
 		else
 			ErrorNoHalt("[ACE Customs] " .. Class .. " is not registered; is ACE installed fully?\n")
 		end
