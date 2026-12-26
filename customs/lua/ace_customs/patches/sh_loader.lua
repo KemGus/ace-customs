@@ -48,8 +48,11 @@ end
 local DefineEngine = ACE.Customs.DefineEngine or ACE.DefineEngine
 ACE.Customs.DefineEngine = DefineEngine
 
+local StockIds = {}
+
 function ACE.DefineEngine( id, data )
 	DefineEngine( id, data )
+	StockIds[id] = true
 	if ACE.Weapons.Engines[ id ] ~= data then return end
 
 	local engineData = ACE.CalcEnginePerformanceData(ACE.GetEngineTorqueCurve(data), data.torque, data.idlerpm, data.limitrpm, data.fuel)
@@ -67,6 +70,17 @@ end
 for _, Name in ipairs( file.Find( "ace/shared/engines/*.lua", "LUA" ) ) do
 	local Path = "ace_customs/override/ace/shared/engines/" .. Name
 	include( file.Exists( Path, "LUA" ) and Path or "ace/shared/engines/" .. Name )
+end
+
+-- Definitions that did not come from ACE's own engine files are foreign: written for other
+-- addons' balance. The branch marks them inside the loader; the overlay can't hook there,
+-- so it marks them retroactively here. Base ACE already registered every stock engine once,
+-- but the re-run above passed each through the wrapped DefineEngine, so StockIds is the
+-- stock set and anything outside it is foreign. Caps apply at spawn time, long after this.
+for Id, Data in pairs( ACE.Weapons.Engines ) do
+	if not StockIds[Id] and type( Data ) == "table" then
+		Data.foreign = true
+	end
 end
 
 --Radiator. DefaultSize has issues with 3d vectors. Using external scaling for now.

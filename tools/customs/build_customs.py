@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CANARY_BASE = "ea401eaa3299c0e290d1a0f1a1c0be80d7c33470"
+CANARY_BASE = "32fef8914b27360d08852d3bfbfe7439cc0d3ae7"
 DEFAULT_OUT = r"E:\GMODDS\ace-customs-build\ace_customs"
 GMAD = r"E:\Programs\Steam\steamapps\common\GarrysMod\bin\gmad.exe"
 
@@ -59,7 +59,7 @@ HAND = {
 }
 HAND_FINGERPRINTS = {
     "lua/autorun/acf_globals.lua": "eb71739f05ea",               # patches/sh_globals.lua
-    "lua/ace/shared/sh_ace_loader.lua": "6f4c29925f29",          # patches/sh_loader.lua
+    "lua/ace/shared/sh_ace_loader.lua": "51a9b0bff026",          # patches/sh_loader.lua
     "lua/ace/server/sv_acfbase.lua": "df4304fa3529",             # patches/sv_acfbase.lua
     "lua/ace/shared/sv_ace_networking.lua": "b2d7644e919e",      # patches/sh_globals.lua
     "lua/ace/shared/fueltanks/basic.lua": "a01a5f2e3a5e",        # patches/sh_loader.lua
