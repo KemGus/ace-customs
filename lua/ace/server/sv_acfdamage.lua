@@ -92,6 +92,14 @@ function ACE.HE( Hitpos , _ , FillerMass, FragMass, Inflictor, NoOcc, Gun, Blast
 	)
 
 	local Radius       = ACE.CalculateHERadius(FillerMass) -- Scalling law found on the net, based on 1PSI overpressure from 1 kg of TNT at 15m.
+
+	--- Fires for every HE explosion, before any damage is dealt.
+	-- @tparam Vector pos Where the explosion is centred.
+	-- @tparam number radius The blast radius, in units.
+	-- @tparam Entity inflictor Whoever caused it, which may be NULL.
+	-- @tparam Entity gun The gun, missile or grenade it came from, which may be NULL.
+	-- @realm server
+	hook.Run("ACE_OnExplosion", Hitpos, Radius, Inflictor, Gun)
 	local MaxSphere    = 4 * PI * (Radius * 2.54) ^ 2 -- Surface Area of the sphere at maximum radius
 	local Power        = FillerMass * ACE.HEPower -- Power in KiloJoules of the filler mass of  TNT
 	local Amp          = math.min(Power / 2000, 50)
@@ -887,6 +895,13 @@ function ACE.SpallTrace(HitVec, Index, SpallEnergy, SpallArea, Inflictor, SpallV
 	end
 end
 
+--Ricochet tuning
+ACE.RicochetMinRetention    = 0.05 -- Minimum fraction of impact energy kept by a ricochet
+ACE.RicochetMaxRetention    = 0.2  -- Maximum fraction of impact energy kept by a ricochet
+ACE.RicochetSurfaceOffset   = 0.05 -- Source units to lift the bullet off the hit surface so the next trace does not immediately re-collide (~1.3 mm)
+ACE.RicochetDirectionJitter = 0.05 -- Random deflection added to the reflected direction (up to ~3 degrees)
+ACE.RicochetMaxCount        = 5    -- Maximum ricochets a projectile may perform against entities
+
 --Calculates the vector of the ricochet of a round upon impact at a set angle
 function ACE.RicochetVector(Flight, HitNormal)
 	local Vec = Flight:GetNormalized()
@@ -909,10 +924,16 @@ function ACE.RoundImpact( Bullet, Speed, Energy, Target, HitPos, HitNormal , Bon
 	Bullet.Ricochets = Bullet.Ricochets or 0
 
 	local Angle	= ACE.GetHitAngle( HitNormal , Bullet["Flight"] )
-	local HitRes	= ACE.Damage( Target, Energy, Bullet["PenArea"], Angle, Bullet["Owner"], Bone, Bullet["Gun"], Bullet["Type"] )
+	local HitRes	= ACE.Damage( Target, Energy, Bullet["PenArea"], Angle, Bullet["Owner"], Bone, Bullet["Gun"], Bullet["Type"], HitPos, Bullet["Flight"] )
 
 	HitRes.Ricochet = false
 	HitRes.RicochetSelected = false
+
+	-- Body armor on a player reports the surface the bullet met, since the hitbox is only a box
+	if HitRes.HitNormal then
+		HitNormal = HitRes.HitNormal
+		Angle = ACE.GetHitAngle( HitNormal , Bullet["Flight"] )
+	end
 
 	local Ricochet  = 0
 	local ricoProb  = 1
@@ -927,7 +948,7 @@ function ACE.RoundImpact( Bullet, Speed, Energy, Target, HitPos, HitNormal , Bon
 			ricoProb = 0
 
 		--Guarenteed to not richochet
-		elseif Bullet.Caliber * 3.33 > Target.ACE.Armour  then -- / math.max(math.sin(90-Angle),0.0001)
+		elseif Bullet.Caliber * 3.33 > (HitRes.RicochetArmour or Target.ACE.Armour)  then -- / math.max(math.sin(90-Angle),0.0001)
 			ricoProb = 1
 
 		else
@@ -935,9 +956,12 @@ function ACE.RoundImpact( Bullet, Speed, Energy, Target, HitPos, HitNormal , Bon
 		end
 	end
 
+	-- A kinetic round that defeats the plate goes through it instead of ricocheting.
+	local Penetrated = ACE.IsKineticDamageType(Bullet.Type) and (HitRes.Overkill or 0) > 0
+
 	-- Checking for ricochet. The angle value is clamped but can cause game crashes if this overflow check doesnt exist. Why?
-	if ricoProb < math.Rand(0,1) and Angle < 90 then
-		Ricochet	= math.Clamp( Angle / 90, 0.05, 0.2) -- atleast 5% of energy is kept, but no more than 20%
+	if not Penetrated and not HitRes.NoRicochet and ricoProb < math.Rand(0,1) and Angle < 90 then
+		Ricochet	= math.Clamp( Angle / 90, ACE.RicochetMinRetention, ACE.RicochetMaxRetention )
 		HitRes.Loss	= 1 - Ricochet
 		-- Keep Energy as the incoming impact budget. The shared post-penetration
 		-- contract applies HitRes.Loss exactly once to derive spent/residual energy.
@@ -950,13 +974,12 @@ function ACE.RoundImpact( Bullet, Speed, Energy, Target, HitPos, HitNormal , Bon
 		HitRes.RicochetSelected = true
 	end
 
-	if Ricochet > 0 and Bullet.Ricochets < 5 and IsValid(Target) then
+	if Ricochet > 0 and Bullet.Ricochets < ACE.RicochetMaxCount and IsValid(Target) then
 
 		Bullet.Ricochets	= Bullet.Ricochets + 1
-		Bullet["Pos"]	= HitPos + HitNormal * 0.05
+		Bullet["Pos"]	= HitPos + HitNormal * ACE.RicochetSurfaceOffset
 		Bullet.FlightTime	= 0
-		Bullet.Flight = Bullet.Flight * 0.05 --0.05 = ~35 m/s for a 700 m/s projectile
-		Bullet.Flight	= (ACE.RicochetVector(Bullet.Flight, HitNormal) + VectorRand() * 0.05):GetNormalized() * Ricochet
+		Bullet.Flight	= (ACE.RicochetVector(Bullet.Flight, HitNormal) + VectorRand() * ACE.RicochetDirectionJitter):GetNormalized() * Speed * Ricochet
 
 		if IsValid( ACE.GetPhysicalParent(Target):GetPhysicsObject() ) then
 			Bullet.TraceBackComp = math.max(ACE.GetPhysicalParent(Target):GetPhysicsObject():GetVelocity():Dot(Bullet["Flight"]:GetNormalized()),0)
@@ -1024,7 +1047,7 @@ function ACE.PenetrateGround( Bullet, Energy, HitPos, HitNormal )
 		if Ricochet > 0 and Bullet.GroundRicos < 2 then
 			Bullet.GroundRicos  = Bullet.GroundRicos + 1
 			Bullet.Pos		= HitPos + HitNormal * 1
-			Bullet.Flight	= (ACE.RicochetVector(Bullet.Flight, HitNormal) + VectorRand() * 0.05):GetNormalized() * Speed * Ricochet
+			Bullet.Flight	= (ACE.RicochetVector(Bullet.Flight, HitNormal) + VectorRand() * ACE.RicochetDirectionJitter):GetNormalized() * Speed * Ricochet
 			HitRes.Ricochet	= true
 		end
 

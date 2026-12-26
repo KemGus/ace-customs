@@ -4,6 +4,8 @@ AddCSLuaFile("shared.lua")
 include("shared.lua")
 local TraceMissileLOS = include("ace/shared/sh_ace_missiletrace.lua")
 
+local LauncherIgnoreTime = 0.5 --Seconds a player or NPC launcher can't be hit by its own missile
+
 DEFINE_BASECLASS("acf_explosive")
 
 --local GunTable	= ACE.Weapons.Guns
@@ -114,6 +116,7 @@ end
 function ENT:Think()
 
 	if self.Exploded then return true end
+	if not self.LastThink then return true end --Initialize did not finish, so there is no flight state to step
 
 	local CT = ACE.CurTime
 	DeltaTime = CT - self.LastThink
@@ -483,11 +486,41 @@ function ENT:Think()
 		--Detonation by fuse, if available
 
 		if self.CanDetonate == true then
-			local tr = TraceMissileLOS(
-				Pos + self.Flight * DeltaTime * -30,
-				Pos + self.Flight * DeltaTime * 49,
-				{self}
-			)
+			local tr = { Hit = false }
+
+			--Missiles that leave through the top of the skybox keep flying untraced until they fall back below the exit level
+			local AboveSky = false
+
+			if self.SkyLvL then
+				if Pos.z + ACE.SkyboxGraceZone > self.SkyLvL then
+					AboveSky = true
+				elseif not util.IsInWorld(Pos) then
+					self:Remove()
+					return
+				else
+					self.SkyLvL = nil
+				end
+			end
+
+			--Nothing is hit during the missile's ghost time, so it clears whatever launched it
+			if not AboveSky and CT >= self.TimeOfLaunch + (self.GhostTime or 0) then
+				local Back = self.Flight * DeltaTime * -30
+
+				--Never look back past the launch point, or the first step reaches into the launcher
+				if self.LaunchPos then
+					local Flown = Pos:Distance(self.LaunchPos)
+					if Back:Length() > Flown then Back = Back:GetNormalized() * Flown end
+				end
+
+				--A player or NPC launcher is not part of a contraption, so it is filtered out for the first moments of flight
+				local Filter = {self}
+				local Launcher = self.Launcher
+				if IsValid(Launcher) and (Launcher:IsPlayer() or Launcher:IsNPC()) and CT < self.TimeOfLaunch + LauncherIgnoreTime then
+					Filter[2] = Launcher
+				end
+
+				tr = TraceMissileLOS(Pos + Back, Pos + self.Flight * DeltaTime * 49, Filter)
+			end
 
 			--[[
 			self.LOSTraceData.start = Pos + self.Flight * DeltaTime * -30
@@ -497,9 +530,16 @@ function ENT:Think()
 
 			local Exit = false
 
-			if tr.Hit then --and (not tr.HitSky) and util.IsInWorld( tr.HitPos ) -- Removed passing outside the world
+			if tr.Hit then
 
-				if tr.Entity:IsValid() then
+				--The horizontal skybox plane never detonates missiles: going up marks the exit level, coming back down passes through
+				if tr.HitSky and (tr.HitNormal == Vector(0, 0, -1) or tr.HitNormal == Vector(0, 0, 1)) then
+					if tr.HitNormal == Vector(0, 0, -1) then
+						self.SkyLvL = tr.HitPos.z
+					end
+
+					Exit = true
+				elseif tr.Entity:IsValid() then
 					local HitCont = tr.Entity:CFW_GetContraption() or {}
 					if HitCont == self.Contraption then
 						Exit = true
@@ -616,11 +656,16 @@ function ENT:ConfigureLaunch()
 
 	--self.GuidanceActivationDelay = self.GuidanceActivationDelay + CT
 	self.MissilePosition = self:GetPos()
+	self.LaunchPos = self.MissilePosition
 
 	local CT = CurTime()
 	ACE.ActiveMissiles[self] = true
 	self.Fuse:Configure(self, self.Guidance)
 	self.TimeOfLaunch = CT
+
+	self.FakeCrate = ents.Create( "acf_fakecrate2" )
+	self.FakeCrate:RegisterTo( self.Bulletdata2 )
+	self:DeleteOnRemove( self.FakeCrate )
 
 end
 
@@ -644,7 +689,7 @@ function ENT:Detonate()
 
 	if not IsValid(self) then return end
 
-	local fakecrate = ents.Create("acf_fakecrate2")
+	local fakecrate = IsValid( self.FakeCrate ) and self.FakeCrate or ents.Create( "acf_fakecrate2" )
 	self.Bulletdata2["Gun"]			= self
 	--self.FakeCrate = self.FakeCrate or ents.Create("acf_fakecrate2")
 	self.Bulletdata2["Crate"] = fakecrate:EntIndex()
@@ -669,7 +714,9 @@ function ENT:Detonate()
 	self.Bulletdata2["Flight"] = self.Flight * 39.37 * self.MissileVelocityMul
 
 	self.Bulletdata2.Pos = self:GetPos()
-	self.Bulletdata2.Owner = self:CPPIGetOwner()
+	--Prop protection only takes players as owners, so an NPC launch keeps its shooter in DamageOwner
+	local Shooter = self.DamageOwner
+	self.Bulletdata2.Owner = isentity(Shooter) and IsValid(Shooter) and Shooter or self:CPPIGetOwner()
 
 	self.CreateShell = ACE.RoundTypes[self.Bulletdata2.Type].create
 	self:CreateShell( self.Bulletdata2 )
