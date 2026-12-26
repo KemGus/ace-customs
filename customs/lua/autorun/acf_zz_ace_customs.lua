@@ -64,10 +64,12 @@ Server(Override .. "ace/server/sv_adminsettings.lua")
 -- Customs' menu GUI (override/ace/client/cl_acemenu_gui.lua) is a vgui panel file: Customs'
 -- acemenu tool registers it with vgui.RegisterFile when its panel is built.
 
--- Entities, weapons and tools: GMod registers every class before autorun runs, so the
--- registration hooks never see them. Instead the already-registered tables are refilled
--- in place from Customs' files; instances resolve methods through these same tables, so
--- everything spawned afterwards behaves as Customs' version.
+-- Entities, weapons and tools: the PreRegister hooks no longer exist in GMod, and at
+-- autorun time the registries are still empty. At InitPostEntity registration is complete,
+-- so the registered tables are refilled in place from Customs' files; instances resolve
+-- methods through these same tables, so everything spawned behaves as Customs' version.
+-- On a lua refresh autorun re-runs with registration already complete and InitPostEntity
+-- never firing again, so the refill also runs right away when the registry is populated.
 local function Refill(t, Global, Dir, ServerFile, ClientFile)
 	local Kept = {}
 	for _, Key in ipairs({ "Folder", "ClassName", "Base", "Type", "Category", "Spawnable", "AdminOnly" }) do
@@ -91,36 +93,44 @@ local function Refill(t, Global, Dir, ServerFile, ClientFile)
 	_G[Global] = Old
 end
 
-for _, Class in ipairs({ "acf_engine", "acf_gearbox", "acf_fueltank" }) do
-	local Stored = scripted_ents.GetStored(Class)
-	if Stored and Stored.t then
-		Refill(Stored.t, "ENT", Override .. "entities/" .. Class .. "/", "init.lua", "cl_init.lua")
-	else
-		ErrorNoHalt("[ACE Customs] " .. Class .. " is not registered; is ACE installed fully?\n")
+local function RefillRegistered()
+	for _, Class in ipairs({ "acf_engine", "acf_gearbox", "acf_fueltank" }) do
+		local Stored = scripted_ents.GetStored(Class)
+		if Stored and Stored.t then
+			Refill(Stored.t, "ENT", Override .. "entities/" .. Class .. "/", "init.lua", "cl_init.lua")
+		else
+			ErrorNoHalt("[ACE Customs] " .. Class .. " is not registered; is ACE installed fully?\n")
+		end
+	end
+
+	for _, Class in ipairs({ "weapon_ace_torch" }) do
+		local Stored = weapons.GetStored(Class)
+		if Stored then
+			Refill(Stored, "SWEP", Override .. "weapons/" .. Class .. "/", "init.lua", "cl_init.lua")
+		end
+	end
+
+	-- Tools live in the registered gmod_tool weapons' Tool table. Re-including Customs'
+	-- tool file with TOOL pointing at the live object rewrites its methods in place.
+	local ToolGun = weapons.GetStored("gmod_tool")
+	local Registry = ToolGun and ToolGun.Tool
+	for _, Mode in ipairs({ "acemenu", "acesound" }) do
+		local Obj = Registry and Registry[Mode]
+		if Obj then
+			TOOL = Obj
+			include(Override .. "weapons/gmod_tool/stools/" .. Mode .. ".lua")
+			TOOL:CreateConVars()
+			TOOL = nil
+		else
+			ErrorNoHalt("[ACE Customs] tool " .. Mode .. " is not registered\n")
+		end
 	end
 end
 
-for _, Class in ipairs({ "weapon_ace_torch" }) do
-	local Stored = weapons.GetStored(Class)
-	if Stored then
-		Refill(Stored, "SWEP", Override .. "weapons/" .. Class .. "/", "init.lua", "cl_init.lua")
-	end
-end
-
--- Tools live in the registered gmod_tool weapons' Tool table. Re-including Customs' tool
--- file with TOOL pointing at the live object rewrites its methods in place.
-local ToolGun = weapons.GetStored("gmod_tool")
-local Registry = ToolGun and ToolGun.Tool
-for _, Mode in ipairs({ "acemenu", "acesound" }) do
-	local Obj = Registry and Registry[Mode]
-	if Obj then
-		TOOL = Obj
-		include(Override .. "weapons/gmod_tool/stools/" .. Mode .. ".lua")
-		TOOL:CreateConVars()
-		TOOL = nil
-	else
-		ErrorNoHalt("[ACE Customs] tool " .. Mode .. " is not registered\n")
-	end
+if scripted_ents.GetStored("acf_engine") then
+	RefillRegistered()
+else
+	hook.Add("InitPostEntity", "ACE_Customs_Refill", RefillRegistered)
 end
 
 -- Starfall: swap the server acf library module for Customs' version once Starfall has
