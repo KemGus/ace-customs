@@ -114,18 +114,69 @@ local function RefillRegistered()
 
 	-- Tools live in the registered gmod_tool weapons' Tool table. Re-including Customs'
 	-- tool file with TOOL pointing at the live object rewrites its methods in place.
+	local ToolModes = { "acemenu", "acesound" }
+	local function RefillTool(Obj, Mode)
+		TOOL = Obj
+		include(Override .. "weapons/gmod_tool/stools/" .. Mode .. ".lua")
+		TOOL:CreateConVars()
+		TOOL = nil
+	end
+
 	local ToolGun = weapons.GetStored("gmod_tool")
 	local Registry = ToolGun and ToolGun.Tool
-	for _, Mode in ipairs({ "acemenu", "acesound" }) do
+	for _, Mode in ipairs(ToolModes) do
 		local Obj = Registry and Registry[Mode]
 		if Obj then
-			TOOL = Obj
-			include(Override .. "weapons/gmod_tool/stools/" .. Mode .. ".lua")
-			TOOL:CreateConVars()
-			TOOL = nil
+			RefillTool(Obj, Mode)
 		else
 			ErrorNoHalt("[ACE Customs] tool " .. Mode .. " is not registered\n")
 		end
+	end
+
+	-- A spawned toolgun holds a table.Copy snapshot of every tool, taken when the weapon
+	-- initializes; a connecting client's first toolgun snapshots them before this refill.
+	-- Rewrite those copies as well or their methods stay ACE's.
+	for _, Wep in ipairs(ents.FindByClass("gmod_tool")) do
+		if Wep.Tool then
+			for _, Mode in ipairs(ToolModes) do
+				local Obj = Wep.Tool[Mode]
+				if Obj then RefillTool(Obj, Mode) end
+			end
+		end
+	end
+end
+
+-- The spawnmenu captures every tool's BuildCPanel by value when PopulateToolMenu runs,
+-- before this refill, and builds each tool's control panel once from that frozen copy.
+-- Point the menu entries at the live tool objects and drop any panel already built from
+-- ACE's version, so it rebuilds on the next selection.
+if CLIENT then
+	local function RepairToolMenu()
+		for _, Tab in ipairs(spawnmenu.GetTools()) do
+			for _, Category in pairs(Tab.Items) do
+				for _, Item in pairs(Category) do
+					if istable(Item) and (Item.ItemName == "acemenu" or Item.ItemName == "acesound") then
+						local Mode = Item.ItemName
+						Item.CPanelFunction = function(CPanel)
+							local ToolGun = weapons.GetStored("gmod_tool")
+							local Obj = ToolGun and ToolGun.Tool and ToolGun.Tool[Mode]
+							if Obj and Obj.BuildCPanel then Obj.BuildCPanel(CPanel) end
+						end
+					end
+				end
+			end
+		end
+
+		for _, Mode in ipairs({ "acemenu", "acesound" }) do
+			local CPanel = controlpanel.Get(Mode)
+			if IsValid(CPanel) and CPanel:GetInitialized() then CPanel:Remove() end
+		end
+	end
+
+	if scripted_ents.GetStored("acf_engine") then
+		RepairToolMenu()
+	else
+		hook.Add("InitPostEntity", "ACE_Customs_ToolMenu", RepairToolMenu)
 	end
 end
 

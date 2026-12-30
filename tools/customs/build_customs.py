@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CANARY_BASE = "32fef8914b27360d08852d3bfbfe7439cc0d3ae7"
+CANARY_BASE = "723435f8ed3f0b8935ac9f1e8a581aee5a525090"
 DEFAULT_OUT = r"E:\GMODDS\ace-customs-build\ace_customs"
 GMAD = r"E:\Programs\Steam\steamapps\common\GarrysMod\bin\gmad.exe"
 
