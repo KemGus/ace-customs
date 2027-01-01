@@ -114,6 +114,51 @@ function Compat.ConvertCvtId( Id )
 	return "CVT-" .. Layout, Scale, Dual == "D" and 1 or 0
 end
 
+--- Reads the engine layout a maker's model implies. The maker let the player pick any engine
+-- model, and the choice is the only layout signal a paste carries: a v8m means the builder
+-- imagined a V8, inline4s an inline four. Without it the solver is free to answer with any
+-- arrangement, and its scoring has no reason to avoid a radial on a motorbike.
+-- @param Model string The maker entity's model path.
+-- @return string|nil Layout letter (I, V, B, W, R, Single), or nil when the model says nothing.
+-- @return number|nil Cylinder count the model is drawn with.
+function Compat.LayoutForModel( Model )
+	if type( Model ) ~= "string" then return nil end
+	local Base = string.lower( string.match( Model, "([^/\\]+)$" ) or Model )
+
+	if string.find( Base, "^1cyl" ) then return "Single", 1 end
+	if string.find( Base, "^v%-?twin" ) then return "V", 2 end
+
+	local Count = string.match( Base, "^inline(%d+)" ) if Count then return "I", tonumber( Count ) end
+	Count = string.match( Base, "^i(%d+)" )            if Count then return "I", tonumber( Count ) end
+	Count = string.match( Base, "^v(%d+)" )            if Count then return "V", tonumber( Count ) end
+	Count = string.match( Base, "^b(%d+)" )            if Count then return "B", tonumber( Count ) end
+	Count = string.match( Base, "^radial(%d+)" )       if Count then return "R", tonumber( Count ) end
+	Count = string.match( Base, "^r(%d+)" )            if Count then return "R", tonumber( Count ) end
+	Count = string.match( Base, "^w(%d+)" )            if Count then return "W", tonumber( Count ) end
+	return nil
+end
+
+--- The layout constraint a maker paste puts on the solver, as a Fixed table for the design
+-- targets. A recognised model fixes both layout and cylinders. Anything else piston-powered
+-- gets a plain inline engine, four cylinders for smaller torque figures and six above: the
+-- least surprising shape on a vehicle either way, because an unconstrained solver drifts into
+-- radials, W layouts and twelves that look nothing like what the builder pasted.
+-- @param MotType string The motor type the conversion targets.
+-- @param Model string|nil The maker entity's model path.
+-- @param PeakTorque number|nil Maker peak torque in Nm, for the fallback's cylinder count.
+-- @return table|nil Fixed for ACE.EngineDesign targets, nil for non-piston types.
+local function MakerFixed( MotType, Model, PeakTorque )
+	if MotType ~= "Piston" then return nil end
+
+	local Layout, Cylinders = Compat.LayoutForModel( Model )
+	if not Layout then
+		local Small = not PeakTorque or PeakTorque < 300
+		return { Layout = "I", Cylinders = Small and 4 or 6 }
+	end
+	if Layout == "Single" then return { Layout = "Single" } end -- cylinders is not a real parameter there
+	return { Layout = Layout, Cylinders = Cylinders }
+end
+
 --- Converts an acf_engine_maker's free-form stats into ACE custom params by treating them as
 -- design targets for the solver. This is where the foreign-engine caps live, and there is no
 -- cap table: the solver can only answer with physically valid engines, so a maker whose typed
@@ -125,10 +170,11 @@ end
 -- @param PeakTorque number Maker peak torque in Nm.
 -- @param PeakMaxRPM number Maker peak power rpm.
 -- @param LimitRPM number Maker limiter rpm.
+-- @param Model string|nil The maker entity's model path; fixes the layout the solver may use.
 -- @return string|nil Motor type name, or nil and the reason.
 -- @return table Params for ACE.EngineSpec.Resolve, or the reason string on failure.
 -- @return table Human-readable conversion notes (losses, impossibility).
-function Compat.ConvertMakerStats( EngineType, FuelType, PeakTorque, PeakMaxRPM, LimitRPM )
+function Compat.ConvertMakerStats( EngineType, FuelType, PeakTorque, PeakMaxRPM, LimitRPM, Model )
 	if type( PeakTorque ) ~= "number" or PeakTorque ~= PeakTorque or PeakTorque < 1 then
 		return nil, "maker torque missing or invalid"
 	end
@@ -165,6 +211,7 @@ function Compat.ConvertMakerStats( EngineType, FuelType, PeakTorque, PeakMaxRPM,
 		Targets.Torque = PeakTorque
 		Targets.Fuel = FuelType == "Diesel" and "Diesel" or FuelType == "Multifuel" and "Multifuel" or "Petrol"
 	end
+	Targets.Fixed = MakerFixed( MotType, Model, PeakTorque )
 
 	local Result = ACE.EngineDesign.Design( Targets )
 	if not Result or not Result.best or not Result.best[1] then
@@ -182,9 +229,10 @@ end
 --- The design targets a maker's stats produce, without running the solver. The async paste
 -- path builds its coroutine on these; the synchronous ConvertMakerStats above stays for the
 -- locked test. Same target rules in both.
+-- @param Model string|nil The maker entity's model path; fixes the layout the solver may use.
 -- @return string|nil Motor type name, or nil and the reason.
 -- @return table Targets for ACE.EngineDesign.Design, or the reason string on failure.
-function Compat.MakerTargets( EngineType, FuelType, PeakTorque, PeakMaxRPM, LimitRPM )
+function Compat.MakerTargets( EngineType, FuelType, PeakTorque, PeakMaxRPM, LimitRPM, Model )
 	if type( PeakTorque ) ~= "number" or PeakTorque ~= PeakTorque or PeakTorque < 1 then
 		return nil, "maker torque missing or invalid"
 	end
@@ -214,6 +262,7 @@ function Compat.MakerTargets( EngineType, FuelType, PeakTorque, PeakMaxRPM, Limi
 		Targets.Torque = PeakTorque
 		Targets.Fuel = FuelType == "Diesel" and "Diesel" or FuelType == "Multifuel" and "Multifuel" or "Petrol"
 	end
+	Targets.Fixed = MakerFixed( MotType, Model, PeakTorque )
 
 	return MotType, Targets
 end
@@ -347,7 +396,7 @@ local function MakeMakerEngine( Player, Pos, Angle, Id, D1, D2, D3, D4, D5, D6, 
 	local Limit = tonumber( D10 )
 	if PeakMax and Limit and PeakMax > Limit then PeakMax = Limit end
 
-	local MotType, Targets = Compat.MakerTargets( tostring( D5 or "" ), tostring( D4 or "" ), tonumber( D6 ), PeakMax, Limit )
+	local MotType, Targets = Compat.MakerTargets( tostring( D5 or "" ), tostring( D4 or "" ), tonumber( D6 ), PeakMax, Limit, D3 )
 	if not MotType then
 		Notify( Player, "engine maker " .. tostring( D1 or Id ) .. " skipped (" .. tostring( Targets ) .. ")" )
 		return nil

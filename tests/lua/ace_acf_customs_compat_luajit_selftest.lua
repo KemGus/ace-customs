@@ -184,11 +184,14 @@ assert( DieselSpec and DieselSpec.fuel == "Diesel", "diesel maker: fuel " .. tos
 
 -- The cheat case: 100000 Nm typed into the maker cannot stay a small light engine - the
 -- conversion must come out as the monster the torque physically requires (or not at all).
+-- With no model the layout falls back to an inline six, whose displacement ceiling caps the
+-- evaporation earlier than an unconstrained search did: the answer is the biggest honest
+-- inline six, still an order of magnitude above a normal car engine's ~150 kg.
 local CheatType, CheatParams = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 100000, 8000, 9000 )
 if CheatType then
 	local CheatSpec = ACE.EngineSpec.Resolve( nil, CheatParams )
 	assert( CheatSpec, "cheat maker: params do not resolve" )
-	assert( CheatSpec.weight > 1500, "cheat maker: a 100000 Nm engine cannot weigh " .. tostring( CheatSpec.weight ) .. " kg" )
+	assert( CheatSpec.weight > 1000, "cheat maker: a 100000 Nm engine cannot weigh " .. tostring( CheatSpec.weight ) .. " kg" )
 	assert( CheatSpec.torque < 100000 * 1.35, "cheat maker: torque not capped at all: " .. tostring( CheatSpec.torque ) )
 end
 
@@ -205,5 +208,50 @@ assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", nil, 5000, 6000 ) =
 assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 200, -5, 6000 ) == nil, "negative rpm must fail" )
 assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 200, 5000, 50 ) == nil, "limit under 100 must fail" )
 assert( Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 0/0, 5000, 6000 ) == nil, "NaN torque must fail" )
+
+-- The maker's model is the layout signal. Recognised engine models fix the layout and
+-- cylinder count the solver may use, so a pasted maker comes out looking like what the
+-- builder pasted instead of whatever shape scored best.
+local LayoutCases = {
+	{ "models/engines/v8m.mdl", "V", 8 },
+	{ "models/engines/inline4s.mdl", "I", 4 },
+	{ "models/engines/b4med.mdl", "B", 4 },
+	{ "models/engines/1cylsml.mdl", "Single", 1 },
+	{ "models/engines/v12s.mdl", "V", 12 },
+	{ "models/engines/v-twinm2.mdl", "V", 2 },
+	{ "models/engines/radial9s.mdl", "R", 9 },
+	{ "models/engines/wankel_4_med.mdl", nil, nil }, -- rotary: no piston equivalent
+	{ "models/props_c17/furniturefridge001a.mdl", nil, nil },
+}
+for _, Case in ipairs( LayoutCases ) do
+	local Layout, Cylinders = Compat.LayoutForModel( Case[1] )
+	assert( Layout == Case[2] and Cylinders == Case[3],
+		"LayoutForModel " .. Case[1] .. ": got " .. tostring( Layout ) .. "/" .. tostring( Cylinders )
+		.. ", want " .. tostring( Case[2] ) .. "/" .. tostring( Case[3] ) )
+end
+
+-- A v8m-modelled maker converts to a V8, an inline4s one to an inline four, a single-cylinder
+-- one to a single. Before the model was read these came out as whatever scored best, often radials.
+local V8Type, V8Params = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 550, 10000, 10000, "models/engines/v8m.mdl" )
+assert( V8Params and V8Params.Layout == "V" and V8Params.Cylinders == 8,
+	"v8m maker: layout " .. tostring( V8Params and V8Params.Layout ) .. " cyl " .. tostring( V8Params and V8Params.Cylinders ) )
+assert( ACE.EngineSpec.Resolve( nil, V8Params ), "v8m maker: params do not resolve" )
+
+local I4Type, I4Params = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 200, 6000, 7000, "models/engines/inline4s.mdl" )
+assert( I4Params and I4Params.Layout == "I" and I4Params.Cylinders == 4,
+	"inline4s maker: layout " .. tostring( I4Params and I4Params.Layout ) .. " cyl " .. tostring( I4Params and I4Params.Cylinders ) )
+
+local SingleType, SingleParams = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 80, 8000, 9000, "models/engines/1cylsml.mdl" )
+assert( SingleParams and SingleParams.Layout == "Single", "1cyl maker: layout " .. tostring( SingleParams and SingleParams.Layout ) )
+local SingleSpec = ACE.EngineSpec.Resolve( nil, SingleParams )
+assert( SingleSpec and SingleSpec.cylinders == 1, "1cyl maker: resolved cylinders " .. tostring( SingleSpec and SingleSpec.cylinders ) )
+
+-- Unknown and missing models fall back to plain inline engines, never radials or twelves.
+local FallbackType, FallbackParams = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 550, 10000, 10000, "models/props_c17/furniturefridge001a.mdl" )
+assert( FallbackParams and FallbackParams.Layout == "I" and FallbackParams.Cylinders == 6,
+	"big fallback: layout " .. tostring( FallbackParams and FallbackParams.Layout ) .. " cyl " .. tostring( FallbackParams and FallbackParams.Cylinders ) )
+local SmallFbType, SmallFbParams = Compat.ConvertMakerStats( "GenericPetrol", "Petrol", 150, 6000, 7000 )
+assert( SmallFbParams and SmallFbParams.Layout == "I" and SmallFbParams.Cylinders == 4,
+	"small fallback: layout " .. tostring( SmallFbParams and SmallFbParams.Layout ) .. " cyl " .. tostring( SmallFbParams and SmallFbParams.Cylinders ) )
 
 print("acf_customs compat selftest: ok")
