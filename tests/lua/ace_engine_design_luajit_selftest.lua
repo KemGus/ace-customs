@@ -98,6 +98,18 @@ check_result(Electric, "200 kW electric")
 assert(near(Electric.best[1].Spec.peakpower, 200, 0.02), "electric power off: " .. Electric.best[1].Spec.peakpower)
 assert(Electric.best[1].Params.RatedRpm < Electric.best[1].Params.MaxRpm, "electric corner rpm must sit below maximum rpm")
 
+-- Fixed layout and cylinders are hard constraints: every design is a V8, and a combination
+-- the layout rules forbid (a seven-cylinder V) returns nothing instead of a quiet clamp.
+local FixedV8 = design({ Type = "Piston", Power = 300, Fixed = { Layout = "V", Cylinders = 8 } })
+check_result(FixedV8, "300 kW fixed V8")
+for _, Entry in ipairs(FixedV8.best) do
+	assert(Entry.Params.Layout == "V" and Entry.Params.Cylinders == 8,
+		"fixed V8: got " .. tostring(Entry.Params.Layout) .. Entry.Params.Cylinders)
+end
+
+local ImpossibleCombo = design({ Type = "Piston", Power = 300, Fixed = { Layout = "V", Cylinders = 7 } })
+assert(#(ImpossibleCombo.best or {}) == 0, "V with 7 cylinders must return no designs")
+
 -- Runtime sanity: a single design is a fraction of a second on this test machine; keep the
 -- threshold loose enough for a cold CI worker while still catching accidental grid explosions.
 assert(PetrolTime < 5 and DieselTime < 5 and ImpossibleTime < 5 and WeightTime < 5, "design solve took too long")

@@ -600,10 +600,11 @@ local Priorities = {
 
 -- The targets as the player last set them; kept while the menu is closed.
 Editor.DesignTargets = Editor.DesignTargets or {
-	Type = "Piston", Power = 150,
+	Type = "Piston", Power = 200,
 	UseTorque = false, Torque = 400,
 	UseBand = false, RpmMin = 1500, RpmMax = 5000,
 	Fuel = "", Aspiration = "",
+	Layout = "", Cylinders = 0,
 	Sliders = { Size = 0.5, Weight = 0.5, Price = 0.5, Efficiency = 0.5, Reliability = 0.5 },
 }
 
@@ -622,9 +623,10 @@ end
 -- Reads the design target controls into the solver's target table.
 local function GatherTargets()
 	local T = Editor.DesignTargets
+	-- The draft carries horsepower because nobody thinks in kW; the solver works in kW.
 	local Targets = {
 		Type  = T.Type,
-		Power = T.Power,
+		Power = ( T.Power or 0 ) / 1.34102,
 		Sliders = table.Copy( T.Sliders ),
 	}
 	if T.UseTorque then Targets.Torque = T.Torque end
@@ -639,6 +641,14 @@ local function GatherTargets()
 	for _, Field in ipairs( Def and Def.Params or {} ) do Has[Field.Name] = true end
 	if Has.Fuel and T.Fuel and T.Fuel ~= "" then Targets.Fuel = T.Fuel end
 	if Has.Aspiration and T.Aspiration and T.Aspiration ~= "" then Targets.Aspiration = T.Aspiration end
+	if Has.Layout and T.Layout and T.Layout ~= "" then
+		Targets.Fixed = Targets.Fixed or {}
+		Targets.Fixed.Layout = T.Layout
+	end
+	if Has.Cylinders and T.Layout ~= "Single" and ( T.Cylinders or 0 ) > 0 then
+		Targets.Fixed = Targets.Fixed or {}
+		Targets.Fixed.Cylinders = T.Cylinders
+	end
 	return Targets
 end
 
@@ -689,17 +699,17 @@ local function BuildDesignPage()
 	TargetForm:SetName( "Targets" )
 	TargetForm:DockMargin( 0, 4, 0, 0 )
 
-	local PowerSlider = TargetSlider( TargetForm, "Power (kW)", 5, 2000, 150,
+	local PowerSlider = TargetSlider( TargetForm, "Power (hp)", 10, 2700, 200,
 		function() return T.Power end, function( V ) T.Power = V end,
 		"The power the engine must make. This is the one target that is always required." )
 	do
-		-- kW means little to most people building an engine; mirror horsepower live.
+		-- The solver and the engine docs work in kW; mirror the conversion live.
 		local Base = PowerSlider.OnValueChanged
 		PowerSlider.OnValueChanged = function( Self, Value )
 			Base( Self, Value )
-			Self:SetText( string.format( "Power (kW) = %d hp", math.floor( Value * 1.34102 + 0.5 ) ) )
+			Self:SetText( string.format( "Power (hp) = %d kW", math.floor( Value / 1.34102 + 0.5 ) ) )
 		end
-		PowerSlider:OnValueChanged( T.Power or 150 )
+		PowerSlider:OnValueChanged( T.Power or 200 )
 	end
 
 	local TorqueCheck = vgui.Create( "DCheckBoxLabel" )
@@ -757,6 +767,46 @@ local function BuildDesignPage()
 		function() return T.Fuel end, function( V ) T.Fuel = V end )
 	OptionalCombo( "Aspiration:", { "NA", "Turbo", "Supercharged" },
 		function() return T.Aspiration end, function( V ) T.Aspiration = V end )
+
+	-- Block configuration; empty means the solver may choose. The letters are the param values,
+	-- the labels what the player knows them as.
+	do
+		local Label = vgui.Create( "DLabel" )
+		Label:SetText( "Layout:" )
+		Label:SetDark( true )
+		local Box = vgui.Create( "DComboBox" )
+		Box:SetTall( 20 )
+		Box:AddChoice( "Any", "" )
+		for _, Choice in ipairs( {
+			{ "I", "Inline" }, { "V", "V" }, { "B", "Boxer" }, { "W", "W" }, { "R", "Radial" }, { "Single", "Single cylinder" },
+		} ) do
+			Box:AddChoice( Choice[2], Choice[1], T.Layout == Choice[1] )
+		end
+		if T.Layout == "" then Box:SetValue( "Any" ) end
+		Box.OnSelect = function( _, _, _, Value ) T.Layout = Value or "" end
+		TargetForm:AddItem( Label, Box )
+		Box:SetSize( 130, 20 )
+		LevelRow( Box )
+		Box:SetTooltip( "How the cylinders are arranged. Leave on Any and the solver picks whatever scores best - which can be a radial where you never wanted one." )
+	end
+
+	do
+		local Label = vgui.Create( "DLabel" )
+		Label:SetText( "Cylinders:" )
+		Label:SetDark( true )
+		local Box = vgui.Create( "DComboBox" )
+		Box:SetTall( 20 )
+		Box:AddChoice( "Any", 0 )
+		for N = 1, 16 do
+			Box:AddChoice( tostring( N ), N, T.Cylinders == N )
+		end
+		if ( T.Cylinders or 0 ) == 0 then Box:SetValue( "Any" ) end
+		Box.OnSelect = function( _, _, _, Value ) T.Cylinders = tonumber( Value ) or 0 end
+		TargetForm:AddItem( Label, Box )
+		Box:SetSize( 130, 20 )
+		LevelRow( Box )
+		Box:SetTooltip( "Exact cylinder count, e.g. 8 for a V8. Has to fit the layout: V and boxer take even counts, a W 8, 12 or 16, a radial odd counts." )
+	end
 
 	Menu.CustomDisplay:AddItem( TargetForm )
 
@@ -865,6 +915,30 @@ local function BuildDesignPage()
 
 	Go.DoClick = function()
 		ClearResults()
+
+		-- A cylinder count the layout can't have would silently produce nothing: the solver
+		-- enforces fixed values hard, so the search would run its thousands of resolves and
+		-- return empty. Say what is wrong instead. The rule comes from the motor type's own
+		-- Cylinders field so the check stays true if the counts ever change.
+		if T.Layout ~= "" and T.Layout ~= "Single" and ( T.Cylinders or 0 ) > 0 then
+			local Def = ACE.MotorTypes[T.Type]
+			for _, Field in ipairs( Def and Def.Params or {} ) do
+				if Field.Name == "Cylinders" and type( Field.Limits ) == "function" then
+					local Rule = Field.Limits( { Layout = T.Layout } )
+					if Rule then
+						local N = T.Cylinders
+						local Out = N < ( Rule.Min or 1 ) or N > ( Rule.Max or 99 )
+							or ( Rule.Step or 1 ) > 1 and ( N - ( Rule.Min or 0 ) ) % Rule.Step ~= 0
+						if Out then
+							local Names = { I = "inline", V = "V", B = "boxer", W = "W", R = "radial" }
+							Message( "DeMsg", "A " .. ( Names[T.Layout] or T.Layout ) .. " engine can't have " .. N .. " cylinders." )
+							return
+						end
+					end
+					break
+				end
+			end
+		end
 
 		-- The search is thousands of resolves: far too much for one frame even on a fast
 		-- client. It runs inside a coroutine (the solver yields every few resolves) pumped
